@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using NoorSound.Models;
+using NoorSound.Models.AudioPlayer;
 using NoorSound.Services;
 using NoorSound.Services.Interfaces;
 

@@ -1,5 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using NoorSound.Models;
+using NoorSound.Models.AudioPlayer;
 using NoorSound.Services.Interfaces;
 using System.Collections.ObjectModel;
 using System.Reactive.Linq;

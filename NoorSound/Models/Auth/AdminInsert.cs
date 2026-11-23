@@ -1,27 +1,23 @@
 ﻿// ** BismiIllah Ar-Rahmaan Ar-Raheem ** \\
-
 using Postgrest.Attributes;
 using Postgrest.Models;
 
-
-namespace NoorSound.Models
+namespace NoorSound.Models.Auth
 {
+
+    // ** Seems that this class isn't used in this project **
     [Table("admin")]
-    public class Admin : BaseModel
+    public class AdminInsert : BaseModel
     {
-     
-        [PrimaryKey("id", false)]
+
+        [Column("id")] 
         public string Id { get; set; } = string.Empty;
 
         [Column("admin_name")]
         public string Name { get; set; } = string.Empty;
 
         [Column("admin_image_url")]
-        public string? AdminImageUrl { get; set; }
+        public string? AdminImageUrl { get; set; } 
 
-
-        [Column("made_at", ignoreOnInsert: true)]
-        public DateTime MadeAt { get; set; }
-        
     }
 }

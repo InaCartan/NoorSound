@@ -3,7 +3,7 @@
 using Postgrest.Attributes;
 using Postgrest.Models;
 
-namespace NoorSound.Models
+namespace NoorSound.Models.Playlist
 {
     [Table("playlist")]
     public class PlaylistInsert : BaseModel

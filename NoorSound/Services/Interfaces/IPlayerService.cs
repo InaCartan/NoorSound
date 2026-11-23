@@ -1,5 +1,5 @@
 ﻿using CommunityToolkit.Maui.Views;
-using NoorSound.Models;
+using NoorSound.Models.AudioPlayer;
 
 namespace NoorSound.Services.Interfaces
 {

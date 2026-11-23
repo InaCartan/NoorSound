@@ -3,7 +3,7 @@
 using CommunityToolkit.Maui.Core;
 using CommunityToolkit.Maui.Core.Primitives;
 using CommunityToolkit.Maui.Views;
-using NoorSound.Models;
+using NoorSound.Models.AudioPlayer;
 using NoorSound.Services.Interfaces;
 
 namespace NoorSound.Services

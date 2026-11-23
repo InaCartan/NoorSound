@@ -3,16 +3,15 @@
 using Postgrest.Attributes;
 using Postgrest.Models;
 
-
-namespace NoorSound.Models
+namespace NoorSound.Models.AudioPlayer
 {
     [Table("audio")]
-    public class Audio : BaseModel
+    public class AudioInsert : BaseModel
     {
-        
+
         [PrimaryKey("id", false)]
-        public long Id { get; set; } 
-        
+        public long Id { get; set; }
+
         [Column("audio_name")]
         public string AudioName { get; set; } = string.Empty;
 
@@ -25,7 +24,7 @@ namespace NoorSound.Models
         public string ImagePath { get; set; } = string.Empty;
 
 
-        
+
         [Column("audio_url")]
         public string AudioUrl { get; set; } = string.Empty;
 
@@ -37,12 +36,5 @@ namespace NoorSound.Models
         [Column("admin_id")]
         public string AdminId { get; set; } = string.Empty;
 
-        [Reference(typeof(Admin), includeInQuery: true)] // Foreign key to Admin
-        public Admin? Admin { get; set; } 
-
-
-
-        [Column("made_at", ignoreOnInsert: true)]
-        public DateTime MadeAt { get; set; }
     }
 }

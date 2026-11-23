@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using NoorSound.Models;
 using System.Collections.ObjectModel;
 using NoorSound.Services.Interfaces;
+using NoorSound.Models.AudioPlayer;
 
 namespace NoorSound.ViewModels
 {

@@ -1,9 +1,10 @@
 ﻿// ** BismiIllah Ar-Rahmaan Ar-Raheem ** \\
 
+using NoorSound.Models.Auth;
 using Postgrest.Attributes;
 using Postgrest.Models;
 
-namespace NoorSound.Models
+namespace NoorSound.Models.Playlist
 {
     [Table("playlist")]
     public class Playlist : BaseModel
