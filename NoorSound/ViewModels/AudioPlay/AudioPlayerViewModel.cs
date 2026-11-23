@@ -1,10 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using NoorSound.Models.AudioPlayer;
+using NoorSound.Models.Audio;
 using NoorSound.Services;
 using NoorSound.Services.Interfaces;
 
-namespace NoorSound.ViewModels
+namespace NoorSound.ViewModels.AudioPlay
 {
   
     // Used by BOTH the full player (AudioPlayerPage) and the mini player (MiniPlayerView).

@@ -1,6 +1,6 @@
-using NoorSound.ViewModels;
+using NoorSound.ViewModels.Auth;
 
-namespace NoorSound.Views;
+namespace NoorSound.Views.Auth;
 public partial class SignUpPage : ContentPage
 {
 	public SignUpPage(LoginViewModel vm)

@@ -1,6 +1,6 @@
-using NoorSound.ViewModels;
+using NoorSound.ViewModels.Playlists;
 
-namespace NoorSound.Views;
+namespace NoorSound.Views.Playlists;
 
 public partial class PlaylistPage : ContentPage
 {

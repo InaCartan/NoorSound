@@ -1,41 +1,15 @@
-﻿// using NoorSound.Services;
+﻿using NoorSound.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using NoorSound.Models.AudioPlayer;
-
-<<<<<<< TODO: Unmerged change from project 'NoorSound (net10.0-maccatalyst)', Before:
-using NoorSound.Services;
-=======
+using NoorSound.ViewModels.AudioPlay;
+using NoorSound.Models.Audio;
 using NoorSound.Models.Playlist;
-using NoorSound.Models.Playlist.Playlist;
-using NoorSound.Services;
->>>>>>> After
-
-<<<<<<< TODO: Unmerged change from project 'NoorSound (net10.0-windows10.0.19041.0)', Before:
-using NoorSound.Services;
-=======
-using NoorSound.Models.Playlist;
-using NoorSound.Models.Playlist.Playlist;
-using NoorSound.Models.Playlist.Playlist.Playlist;
-using NoorSound.Services;
->>>>>>> After
-
-<<<<<<< TODO: Unmerged change from project 'NoorSound (net10.0-android)', Before:
-using NoorSound.Services;
-=======
-using NoorSound.Models.Playlist;
-using NoorSound.Services;
->>>>>>> After
-using NoorSound.Models.Playlist;
-using NoorSound.Models.Playlist.Playlist;
-using NoorSound.Models.Playlist.Playlist.Playlist;
-using NoorSound.Models.Playlist.Playlist.Playlist.Playlist;
-using NoorSound.Services;
 using NoorSound.Services.Interfaces;
-using NoorSound.Views;
+using NoorSound.Views.Playlists;
 using System.Collections.ObjectModel;
 
-namespace NoorSound.ViewModels
+
+namespace NoorSound.ViewModels.NavigationBar
 {
     public partial class HomeViewModel : ObservableObject
     {

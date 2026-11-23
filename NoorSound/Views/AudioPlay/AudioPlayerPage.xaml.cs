@@ -1,6 +1,6 @@
-using NoorSound.ViewModels;
+using NoorSound.ViewModels.AudioPlay;
 
-namespace NoorSound.Views;
+namespace NoorSound.Views.AudioPlay;
 
 public partial class AudioPlayerPage : ContentPage
 {
@@ -8,7 +8,7 @@ public partial class AudioPlayerPage : ContentPage
 
     public AudioPlayerPage(AudioPlayerViewModel vm)
     {
-        InitializeComponent();
+        InitializeComponent(); 
         BindingContext = vm;
         _vm = vm;
     }

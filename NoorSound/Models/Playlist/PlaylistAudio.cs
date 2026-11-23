@@ -1,33 +1,8 @@
-﻿using NoorSound.Models.AudioPlayer;
-
-<<<<<<< TODO: Unmerged change from project 'NoorSound (net10.0-maccatalyst)', Before:
-using Postgrest.Attributes;
-=======
-using NoorSound.Models.Playlist;
-using NoorSound.Models.Playlist.Playlist;
-using Postgrest.Attributes;
->>>>>>> After
-
-<<<<<<< TODO: Unmerged change from project 'NoorSound (net10.0-windows10.0.19041.0)', Before:
-using Postgrest.Attributes;
-=======
-using NoorSound.Models.Playlist;
-using NoorSound.Models.Playlist.Playlist;
-using NoorSound.Models.Playlist.Playlist.Playlist;
-using Postgrest.Attributes;
->>>>>>> After
-
-<<<<<<< TODO: Unmerged change from project 'NoorSound (net10.0-android)', Before:
-using Postgrest.Attributes;
-=======
-using NoorSound.Models.Playlist;
-using Postgrest.Attributes;
->>>>>>> After
-using NoorSound.Models.Playlist.Playlist;
-using NoorSound.Models.Playlist.Playlist.Playlist;
-using NoorSound.Models.Playlist.Playlist.Playlist.Playlist;
+﻿using NoorSound.Models.Audio;
 using Postgrest.Attributes;
 using Postgrest.Models;
+
+
 
 namespace NoorSound.Models.Playlist
 {
@@ -54,8 +29,8 @@ namespace NoorSound.Models.Playlist
         [Column("audio_id")]
         public long audioId { get; set; } // ID
         
-        [Reference(typeof(Audio), includeInQuery: true)] // Foreign key to Audio
-        public Audio? Audio { get; set; }
+        [Reference(typeof(Audio.Audio), includeInQuery: true)] // Foreign key to Audio
+        public Audio.Audio? Audio { get; set; }
 
 
 

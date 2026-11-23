@@ -1,7 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
-using NoorSound.ViewModels;
+using NoorSound.ViewModels.AudioPlay;
 
-namespace NoorSound.Views;
+namespace NoorSound.Views.AudioPlay;
 
 public partial class MiniPlayerView : ContentView
 {

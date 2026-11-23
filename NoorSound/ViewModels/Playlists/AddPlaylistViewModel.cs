@@ -1,11 +1,11 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using NoorSound.Models;
+using NoorSound.Models.Playlist;
 using System.Collections.ObjectModel;
 using NoorSound.Services.Interfaces;
-using NoorSound.Models.AudioPlayer;
+using NoorSound.Models.Audio;
 
-namespace NoorSound.ViewModels
+namespace NoorSound.ViewModels.Playlists
 {
     public partial class SelectableAudio : ObservableObject
     {

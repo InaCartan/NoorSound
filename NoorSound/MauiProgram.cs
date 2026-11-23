@@ -3,8 +3,15 @@
 using Microsoft.Extensions.Logging;
 using CommunityToolkit.Maui;
 using NoorSound.Services;
-using NoorSound.ViewModels;
-using NoorSound.Views;
+using NoorSound.ViewModels.NavigationBar;
+using NoorSound.ViewModels.AudioPlay;
+using NoorSound.ViewModels.Playlists;
+using NoorSound.ViewModels.Auth;
+using NoorSound.Views.NavigationBar;
+using NoorSound.Views.Playlists;
+using NoorSound.Views.AudioPlay;
+using NoorSound.Views.Auth;
+
 using NoorSound.Confiq;
 using NoorSound.Services.Interfaces;
 namespace NoorSound

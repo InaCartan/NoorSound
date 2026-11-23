@@ -2,11 +2,12 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
 
-             xmlns:viewmodel="clr-namespace:NoorSound.ViewModels"
+             xmlns:viewmodel="clr-namespace:NoorSound.ViewModels.Playlists"
              x:DataType="viewmodel:PlaylistViewModel"
-             xmlns:model="clr-namespace:NoorSound.Models"
+             xmlns:audio="clr-namespace:NoorSound.Models.Audio"
+             xmlns:playlist="clr-namespace:NoorSound.Models.Playlist"
 
-             x:Class="NoorSound.Views.PlaylistPage"
+             x:Class="NoorSound.Views.Playlists.PlaylistPage"
              Title="{Binding PlaylistName}">
 
     <CollectionView Margin="20"
@@ -24,7 +25,7 @@
         </CollectionView.EmptyView>
 
         <CollectionView.ItemTemplate>
-            <DataTemplate x:DataType="model:Audio">
+            <DataTemplate x:DataType="audio:Audio">
                 <Border
                     Padding="12"
                     Background="#601d2021"

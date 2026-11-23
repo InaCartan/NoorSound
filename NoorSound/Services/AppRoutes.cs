@@ -1,5 +1,7 @@
-﻿using NoorSound.Views;
-
+﻿using NoorSound.Views.NavigationBar;
+using NoorSound.Views.Playlists;
+using NoorSound.Views.AudioPlay;
+using NoorSound.Views.Auth;
 
 namespace NoorSound.Services
 {

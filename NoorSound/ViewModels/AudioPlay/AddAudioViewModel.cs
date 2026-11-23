@@ -1,9 +1,9 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using NoorSound.Models.AudioPlayer;
+using NoorSound.Models.Audio;
 using NoorSound.Services.Interfaces;
 
-namespace NoorSound.ViewModels
+namespace NoorSound.ViewModels.AudioPlay
 {
     public partial class AddAudioViewModel : ObservableObject
     {

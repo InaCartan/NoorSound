@@ -1,8 +1,8 @@
 // ** BismiIllah Ar-Rahmaan Ar-Raheem ** \\
-using NoorSound.ViewModels;
+using NoorSound.ViewModels.NavigationBar;
 
 
-namespace NoorSound.Views;
+namespace NoorSound.Views.NavigationBar;
 
 public partial class SearchPage : ContentPage
 {

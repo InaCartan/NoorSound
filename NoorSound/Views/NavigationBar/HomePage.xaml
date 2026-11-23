@@ -6,7 +6,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
 
-             x:Class="NoorSound.Views.HomePage"
+             x:Class="NoorSound.Views.NavigationBar.HomePage"
              x:Name="homePage"
              Title="Home"
              BackgroundColor="#0F0E0B"
@@ -14,8 +14,9 @@
              SafeAreaEdges="Container"
              ControlTemplate="{StaticResource PageWithMiniPlayer}"
 
-             xmlns:model="clr-namespace:NoorSound.Models"
-             xmlns:viewmodel="clr-namespace:NoorSound.ViewModels"
+             xmlns:audio="clr-namespace:NoorSound.Models.Audio"
+             xmlns:playlist="clr-namespace:NoorSound.Models.Playlist"
+             xmlns:viewmodel="clr-namespace:NoorSound.ViewModels.NavigationBar"
 
              x:DataType="viewmodel:HomeViewModel">
 
@@ -119,7 +120,8 @@
                            FontAttributes="Bold"
                            Margin="0,-12,0,0" />
 
-                    <!-- ===== Quick tiles (the 4 newest audios, 2 per row) ===== -->
+                    <!-- ===== Quick tiles (the 4 newest audios, 2 per row) 
+                         ===== TODO: the function (QuickAudios) isn't implemented ===== -->
                     <FlexLayout BindableLayout.ItemsSource="{Binding QuickAudios}"
                                 Wrap="Wrap"
                                 JustifyContent="SpaceBetween"
@@ -128,7 +130,7 @@
                                 Margin="0,-8,0,0">
 
                         <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="model:Audio">
+                            <DataTemplate x:DataType="audio:Audio">
                                 <Border FlexLayout.Basis="48%"
                                         HeightRequest="56"
                                         Margin="0,0,0,8"
@@ -187,7 +189,7 @@
                             </CollectionView.EmptyView>
 
                             <CollectionView.ItemTemplate>
-                                <DataTemplate x:DataType="model:Audio">
+                                <DataTemplate x:DataType="audio:Audio">
                                     <VerticalStackLayout WidthRequest="128" Spacing="2">
 
                                         <VerticalStackLayout.GestureRecognizers>
@@ -237,7 +239,7 @@
                             </CollectionView.EmptyView>
 
                             <CollectionView.ItemTemplate>
-                                <DataTemplate x:DataType="model:Playlist">
+                                <DataTemplate x:DataType="playlist:Playlist">
                                     <VerticalStackLayout WidthRequest="128" Spacing="2">
 
                                         <VerticalStackLayout.GestureRecognizers>

@@ -4,7 +4,7 @@ using NoorSound.Services;
 using NoorSound.Services.Interfaces;
 
 
-namespace NoorSound.ViewModels
+namespace NoorSound.ViewModels.Auth
 {
     public partial class LoginViewModel : ObservableObject
     {

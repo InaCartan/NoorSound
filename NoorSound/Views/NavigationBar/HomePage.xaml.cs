@@ -1,9 +1,9 @@
 // ** BismiIllah Ar-Rahmaan Ar-Raheem ** \\
 using NoorSound.Services.Interfaces;
-using NoorSound.ViewModels;
+using NoorSound.ViewModels.NavigationBar;
 
 
-namespace NoorSound.Views;
+namespace NoorSound.Views.NavigationBar;
 
 public partial class HomePage : ContentPage
 {

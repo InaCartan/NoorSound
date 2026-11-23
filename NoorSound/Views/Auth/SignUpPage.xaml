@@ -4,8 +4,8 @@
 
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="NoorSound.Views.SignUpPage"
-             xmlns:viewmodel="clr-namespace:NoorSound.ViewModels"
+             x:Class="NoorSound.Views.Auth.SignUpPage"
+             xmlns:viewmodel="clr-namespace:NoorSound.ViewModels.Auth"
              x:DataType="viewmodel:LoginViewModel"
              xmlns:model="clr-namespace:NoorSound.Models"
              Title="SignUpPage">

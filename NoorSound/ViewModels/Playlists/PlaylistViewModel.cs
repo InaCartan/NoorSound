@@ -1,10 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using NoorSound.Models.AudioPlayer;
+using NoorSound.Models.Audio;
 using NoorSound.Services.Interfaces;
 using System.Collections.ObjectModel;
 
-namespace NoorSound.ViewModels
+namespace NoorSound.ViewModels.Playlists
 {
     
     public partial class PlaylistViewModel : ObservableObject, IQueryAttributable

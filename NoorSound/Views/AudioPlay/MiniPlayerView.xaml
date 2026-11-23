@@ -4,8 +4,8 @@
 
 <!-- The mini player. It is placed at the bottom of every tab page by the ControlTemplate in App.xaml,
      so it sits right above the tab bar. It hides itself when nothing is playing. -->
-<ContentView xmlns:viewmodel="clr-namespace:NoorSound.ViewModels"
-             x:Class="NoorSound.Views.MiniPlayerView"
+<ContentView xmlns:viewmodel="clr-namespace:NoorSound.ViewModels.AudioPlay"
+             x:Class="NoorSound.Views.AudioPlay.MiniPlayerView"
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:DataType="viewmodel:AudioPlayerViewModel"

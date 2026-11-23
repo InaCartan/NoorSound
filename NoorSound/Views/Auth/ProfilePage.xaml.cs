@@ -1,7 +1,6 @@
 // ** BismiIllah Ar-Rahmaan Ar-Raheem ** \\
-using NoorSound.ViewModels;
-
-namespace NoorSound.Views;
+using NoorSound.ViewModels.Auth;
+namespace NoorSound.Views.Auth;
 
 public partial class ProfilePage : ContentPage
 {
