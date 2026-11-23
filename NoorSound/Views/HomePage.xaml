@@ -84,22 +84,34 @@
 
                 <VerticalStackLayout Padding="16,16,16,24" Spacing="24">
 
-                    <!-- ===== Header: logo + profile ===== -->
-                    <Grid ColumnDefinitions="*,Auto" HeightRequest="44">
+                    <!-- ===== Header: logo + brand name + profile ===== -->
+                    <Grid ColumnDefinitions="*,Auto" HeightRequest="48">
 
-                        <Border Grid.Column="0"
-                                WidthRequest="36"
-                                HeightRequest="36"
-                                HorizontalOptions="Start"
-                                VerticalOptions="Center"
-                                StrokeThickness="0">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="18" />
-                            </Border.StrokeShape>
-                            <Image Source="noor_logo.png"
-                                   Aspect="AspectFill"
-                                   SemanticProperties.Description="NoorSound logo" />
-                        </Border>
+                        <HorizontalStackLayout Grid.Column="0"
+                                               Spacing="10"
+                                               HorizontalOptions="Start"
+                                               VerticalOptions="Center">
+
+                            <Border WidthRequest="44"
+                                    HeightRequest="44"
+                                    VerticalOptions="Center"
+                                    StrokeThickness="0">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="22" />
+                                </Border.StrokeShape>
+                                <Image Source="noor_logo.png"
+                                       Aspect="AspectFill"
+                                       SemanticProperties.Description="NoorSound logo" />
+                            </Border>
+
+                            <Label Text="NoorSound"
+                                   TextColor="{StaticResource HomeGold}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   CharacterSpacing="0.5"
+                                   VerticalOptions="Center"
+                                   SemanticProperties.HeadingLevel="Level1" />
+                        </HorizontalStackLayout>
 
                         <ImageButton Grid.Column="1"
                                      Source="ic_profile.png"
@@ -111,13 +123,6 @@
                                      Command="{Binding NavProfilePageCommand}"
                                      SemanticProperties.Description="Profile" />
                     </Grid>
-
-                    <!-- ===== Greeting ===== -->
-                    <Label Text="As-salamu alaykum"
-                           TextColor="{StaticResource HomeText}"
-                           FontSize="28"
-                           FontAttributes="Bold"
-                           Margin="0,-12,0,0" />
 
                     <!-- ===== Quick tiles (the 4 newest audios, 2 per row) ===== -->
                     <FlexLayout BindableLayout.ItemsSource="{Binding QuickAudios}"
