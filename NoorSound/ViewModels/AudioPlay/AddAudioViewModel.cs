@@ -135,11 +135,12 @@ namespace NoorSound.ViewModels.AudioPlay
 
         }
 
-        // Why private?
+        // ** Why private? **
         // ** This response is (almost) generated - Don't know if it's correct **
         // Because we don't want this method to be accessible from outside the class.
         // It's only meant to be called by the UI when the user clicks a button or something like that.
-        // By making it private, we can ensure that it can only be called from within the class, In Shaa Allah the code will then be organized and maintainable.
+        // In Shaa Allah the code will then be organized and maintainable, by making it private, 
+        // so we can ensure that it can only be called from within the class, 
         [RelayCommand]
         private async Task AddAudio()
         {
@@ -164,6 +165,9 @@ namespace NoorSound.ViewModels.AudioPlay
 
             try
             {
+
+                IsBusy = true; 
+
                 AudioInsert audio = new AudioInsert()
                 {
                     AudioName = NewAudioName,
@@ -182,8 +186,8 @@ namespace NoorSound.ViewModels.AudioPlay
             }
             catch
             {
-                // Image and Audio files may be uploaded to Supabase storage, while the nothing has been added to audio table in database.
-                // In Shaa Allah ta'ala, thus these two files need to be deleted from Supabase storage.
+                // Image and Audio files may be uploaded to Supabase storage, while nothing has been added to audio table in database.
+                // In Shaa Allah ta'ala, thus these two types of files (Image & Audio) needs to be deleted from Supabase storage.
                 if (!string.IsNullOrWhiteSpace(NewAudioPath))
                 {
                     await _dataService.DeleteFileFromStorage("audio-files", NewAudioPath);
@@ -196,6 +200,10 @@ namespace NoorSound.ViewModels.AudioPlay
 
                 await _dialogService.ShowAlert("Error", "Something didn't work, try again");
                 return;
+            }
+            finally
+            {
+                IsBusy = false;
             }
 
             try
