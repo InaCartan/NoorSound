@@ -56,6 +56,45 @@
                 <Setter Property="VerticalOptions" Value="Center" />
             </Style>
 
+            <!-- Warm dark gold gradient for playlist covers (matches the gold / dark theme) -->
+            <LinearGradientBrush x:Key="PlaylistCoverBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#2E2614" Offset="0.0" />
+                <GradientStop Color="#16130C" Offset="1.0" />
+            </LinearGradientBrush>
+
+            <!-- Shown behind cover images; visible only when an audio has no image -->
+            <Style x:Key="CoverPlaceholder" TargetType="Image">
+                <Setter Property="Source" Value="noor_logo.png" />
+                <Setter Property="Aspect" Value="AspectFit" />
+                <Setter Property="Opacity" Value="0.35" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <!-- Hover feedback for tappable cards (mouse on Windows / Mac) -->
+            <Style x:Key="TappableCard" TargetType="View">
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="Scale" Value="1" />
+                                    <Setter Property="Opacity" Value="1" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Property="Scale" Value="1.03" />
+                                    <Setter Property="Opacity" Value="0.9" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+
+            <toolkit:IntToBoolConverter x:Key="IntToBool" />
+
         </ResourceDictionary>
     </ContentPage.Resources>
 
@@ -125,12 +164,16 @@
                     </Grid>
 
                     <!-- ===== Quick tiles (the 4 newest audios, 2 per row) ===== -->
-                    <FlexLayout BindableLayout.ItemsSource="{Binding QuickAudios}"
+                    <VerticalStackLayout Spacing="12"
+                                         IsVisible="{Binding LatestAudios.Count, Converter={StaticResource IntToBool}}">
+
+                    <Label Text="Recently added" Style="{StaticResource ShelfTitle}" />
+
+                    <FlexLayout BindableLayout.ItemsSource="{Binding LatestAudios}"
                                 Wrap="Wrap"
                                 JustifyContent="SpaceBetween"
                                 AlignItems="Start"
-                                AlignContent="Start"
-                                Margin="0,-8,0,0">
+                                AlignContent="Start">
 
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="model:Audio">
@@ -139,6 +182,7 @@
                                         Margin="0,0,0,8"
                                         Padding="0"
                                         StrokeThickness="0"
+                                        Style="{StaticResource TappableCard}"
                                         BackgroundColor="{StaticResource HomeSurface}">
 
                                     <Border.StrokeShape>
@@ -147,16 +191,24 @@
 
                                     <Border.GestureRecognizers>
                                         <TapGestureRecognizer
+                                            Tapped="OnCardTapped"
                                             Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:HomeViewModel}}, Path=NavAudioPlayerPageCommand}"
                                             CommandParameter="{Binding .}" />
                                     </Border.GestureRecognizers>
 
                                     <Grid ColumnDefinitions="56,*" ColumnSpacing="10">
-                                        <Image Grid.Column="0"
-                                               Source="{Binding ImageUrl}"
-                                               Aspect="AspectFill"
-                                               WidthRequest="56"
-                                               HeightRequest="56" />
+                                        <Grid Grid.Column="0"
+                                              WidthRequest="56"
+                                              HeightRequest="56"
+                                              BackgroundColor="{StaticResource HomeSurface}">
+                                            <Image Style="{StaticResource CoverPlaceholder}"
+                                                   WidthRequest="28"
+                                                   HeightRequest="28" />
+                                            <Image Source="{Binding ImageUrl}"
+                                                   Aspect="AspectFill"
+                                                   WidthRequest="56"
+                                                   HeightRequest="56" />
+                                        </Grid>
 
                                         <Label Grid.Column="1"
                                                Text="{Binding AudioName}"
@@ -172,6 +224,7 @@
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </FlexLayout>
+                    </VerticalStackLayout>
 
                     <!-- ===== Shelf: New uploads ===== -->
                     <VerticalStackLayout Spacing="12">
@@ -193,10 +246,13 @@
 
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="model:Audio">
-                                    <VerticalStackLayout WidthRequest="128" Spacing="2">
+                                    <VerticalStackLayout WidthRequest="128"
+                                                         Spacing="2"
+                                                         Style="{StaticResource TappableCard}">
 
                                         <VerticalStackLayout.GestureRecognizers>
                                             <TapGestureRecognizer
+                                                Tapped="OnCardTapped"
                                                 Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:HomeViewModel}}, Path=NavAudioPlayerPageCommand}"
                                                 CommandParameter="{Binding .}" />
                                         </VerticalStackLayout.GestureRecognizers>
@@ -208,7 +264,12 @@
                                             <Border.StrokeShape>
                                                 <RoundRectangle CornerRadius="8" />
                                             </Border.StrokeShape>
-                                            <Image Source="{Binding ImageUrl}" Aspect="AspectFill" />
+                                            <Grid>
+                                                <Image Style="{StaticResource CoverPlaceholder}"
+                                                       WidthRequest="56"
+                                                       HeightRequest="56" />
+                                                <Image Source="{Binding ImageUrl}" Aspect="AspectFill" />
+                                            </Grid>
                                         </Border>
 
                                         <Label Text="{Binding AudioName}"
@@ -243,10 +304,13 @@
 
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="model:Playlist">
-                                    <VerticalStackLayout WidthRequest="128" Spacing="2">
+                                    <VerticalStackLayout WidthRequest="128"
+                                                         Spacing="2"
+                                                         Style="{StaticResource TappableCard}">
 
                                         <VerticalStackLayout.GestureRecognizers>
                                             <TapGestureRecognizer
+                                                Tapped="OnCardTapped"
                                                 Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:HomeViewModel}}, Path=OpenPlaylistCommand}"
                                                 CommandParameter="{Binding .}" />
                                         </VerticalStackLayout.GestureRecognizers>
@@ -255,7 +319,7 @@
                                         <Border WidthRequest="128"
                                                 HeightRequest="128"
                                                 StrokeThickness="0"
-                                                BackgroundColor="#101C36">
+                                                Background="{StaticResource PlaylistCoverBrush}">
                                             <Border.StrokeShape>
                                                 <RoundRectangle CornerRadius="8" />
                                             </Border.StrokeShape>

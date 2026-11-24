@@ -28,4 +28,22 @@ public partial class HomePage : ContentPage
         base.OnAppearing();
         await _vm.LoadHome();
     }
+
+    // Small "press" pulse on a tapped card, so the user sees the tap registered.
+    // The card's Command still does the real work (navigation / playing).
+    private async void OnCardTapped(object? sender, TappedEventArgs e)
+    {
+        if (sender is not VisualElement card) return;
+
+        try
+        {
+            await card.ScaleToAsync(0.95, 70, Easing.CubicOut);
+            await card.ScaleToAsync(1.0, 90, Easing.CubicIn);
+        }
+        catch
+        {
+            // An animation glitch must never crash the app
+            card.Scale = 1;
+        }
+    }
 }
