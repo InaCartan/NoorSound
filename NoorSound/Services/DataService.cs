@@ -187,14 +187,21 @@ namespace NoorSound.Services
         {
             var path = $"{Guid.NewGuid()}_{fileName}";
 
-            // Converting Stream to byte array
-            // In Shaa Allah, hover over the code to see explanations
-            using var memoryStram = new MemoryStream();
-            await fileStream.CopyToAsync(memoryStram);
-            
+            var tempPath = Path.Combine(FileSystem.CacheDirectory, Guid.NewGuid().ToString());
+            try
+            {
+                await using (var fs = File.Create(tempPath))
+                    await fileStream.CopyToAsync(fs);
 
-            // In Shaa Allah, this will uploade the file to Supabase
-            await _supabaseClient.Storage.From(bucket).Upload(memoryStram.ToArray(), path);
+                // In Shaa Allah, this will uploade the file to Supabase
+                await _supabaseClient.Storage
+                    .From(bucket)
+                    .UploadOrResume(tempPath, path, new Supabase.Storage.FileOptions { Upsert = true });
+            }
+            finally
+            {
+                File.Delete(tempPath);
+            }
 
             // In Shaa Allah, getting the public URL of the uploaded file
             var publicUrl = _supabaseClient.Storage.From(bucket).GetPublicUrl(path);
@@ -203,6 +210,9 @@ namespace NoorSound.Services
         }
 
 
-        
+
     }
+
+
+
 }
