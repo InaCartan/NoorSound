@@ -1,8 +1,9 @@
 ﻿using NoorSound.Services;
 using NoorSound.Services.Interfaces;
-using NoorSound.ViewModels;
-using NoorSound.Views;
-using Microsoft.Extensions.DependencyInjection;
+using NoorSound.ViewModels.AudioPlay;
+using NoorSound.Views.AudioPlay;
+using NoorSound.Views.Playlists;
+using NoorSound.Views.Auth;
 
 namespace NoorSound
 {

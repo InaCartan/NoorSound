@@ -1,4 +1,6 @@
-﻿using NoorSound.Models;
+﻿using NoorSound.Models.Audio;
+using NoorSound.Models.Auth;
+using NoorSound.Models.Playlist;
 
 namespace NoorSound.Services.Interfaces
 {
