@@ -182,7 +182,7 @@ namespace NoorSound.Services
             await _supabaseClient.Storage.From(bucket).Remove(new List<string>() { path });
         }
 
-        // TODO: Change function, so it have Resumable and Streamed uploading (using the TUS protocol)
+        
         public async Task<(string Path, string PublicUrl)> UploadFile(Stream fileStream, string fileName, string bucket)
         {
             var path = $"{Guid.NewGuid()}_{fileName}";
