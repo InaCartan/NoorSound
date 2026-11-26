@@ -94,6 +94,25 @@
             </Style>
 
             <toolkit:IntToBoolConverter x:Key="IntToBool" />
+            <toolkit:IsNotNullConverter x:Key="IsNotNull" />
+
+            <!-- Featured banner background: warm gold glow fading into the dark page -->
+            <LinearGradientBrush x:Key="FeaturedBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#4A3B17" Offset="0.0" />
+                <GradientStop Color="#241D10" Offset="0.55" />
+                <GradientStop Color="#15120C" Offset="1.0" />
+            </LinearGradientBrush>
+
+            <!-- Gold "See all ›" link on the right of each section title -->
+            <Style x:Key="SeeAllLink" TargetType="Label">
+                <Setter Property="Text" Value="See all ›" />
+                <Setter Property="TextColor" Value="{StaticResource HomeGold}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="VerticalOptions" Value="Center" />
+                <Setter Property="Padding" Value="8,4,0,4" />
+                <Setter Property="SemanticProperties.Description" Value="See all in Library" />
+            </Style>
 
         </ResourceDictionary>
     </ContentPage.Resources>
@@ -164,10 +183,97 @@
                     </Grid>
 
                     <!-- ===== Quick tiles (the 4 newest audios, 2 per row) ===== -->
+                    <!-- ===== Featured banner (the newest audio) ===== -->
+                    <Border HeightRequest="156"
+                            Padding="14"
+                            StrokeThickness="1"
+                            Stroke="#3A3018"
+                            Background="{StaticResource FeaturedBrush}"
+                            Style="{StaticResource TappableCard}"
+                            IsVisible="{Binding FeaturedAudio, Converter={StaticResource IsNotNull}}">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14" />
+                        </Border.StrokeShape>
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCardTapped"
+                                                  Command="{Binding NavAudioPlayerPageCommand}"
+                                                  CommandParameter="{Binding FeaturedAudio}" />
+                        </Border.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="128,*" ColumnSpacing="14">
+
+                            <!-- Cover (logo placeholder shows when there is no image) -->
+                            <Border Grid.Column="0"
+                                    WidthRequest="128"
+                                    HeightRequest="128"
+                                    StrokeThickness="0"
+                                    VerticalOptions="Center"
+                                    BackgroundColor="{StaticResource HomeSurface}">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10" />
+                                </Border.StrokeShape>
+                                <Grid>
+                                    <Image Style="{StaticResource CoverPlaceholder}"
+                                           WidthRequest="56"
+                                           HeightRequest="56" />
+                                    <Image Source="{Binding FeaturedAudio.ImageUrl}" Aspect="AspectFill" />
+                                </Grid>
+                            </Border>
+
+                            <!-- Text + Play button -->
+                            <Grid Grid.Column="1" RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="2">
+
+                                <Label Grid.Row="0"
+                                       Text="FEATURED"
+                                       TextColor="{StaticResource HomeGold}"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       CharacterSpacing="1.5" />
+
+                                <Label Grid.Row="1"
+                                       Text="{Binding FeaturedAudio.AudioName}"
+                                       TextColor="{StaticResource HomeText}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="2"
+                                       Margin="0,4,0,0" />
+
+                                <Label Grid.Row="2"
+                                       Text="{Binding FeaturedAudio.Admin.Name}"
+                                       Style="{StaticResource CardSubtitle}" />
+
+                                <Border Grid.Row="4"
+                                        HorizontalOptions="Start"
+                                        Padding="16,8"
+                                        StrokeThickness="0"
+                                        BackgroundColor="{StaticResource HomeGold}"
+                                        SemanticProperties.Description="Play featured audio">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="18" />
+                                    </Border.StrokeShape>
+                                    <Label Text="▶  Play"
+                                           TextColor="#0F0E0B"
+                                           FontSize="14"
+                                           FontAttributes="Bold" />
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
                     <VerticalStackLayout Spacing="12"
                                          IsVisible="{Binding LatestAudios.Count, Converter={StaticResource IntToBool}}">
 
-                    <Label Text="Recently added" Style="{StaticResource ShelfTitle}" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="Recently added" Style="{StaticResource ShelfTitle}" />
+                        <Label Grid.Column="1" Style="{StaticResource SeeAllLink}">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding NavLibraryCommand}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
 
                     <FlexLayout BindableLayout.ItemsSource="{Binding LatestAudios}"
                                 Wrap="Wrap"
@@ -229,7 +335,14 @@
                     <!-- ===== Shelf: New uploads ===== -->
                     <VerticalStackLayout Spacing="12">
 
-                        <Label Text="New uploads" Style="{StaticResource ShelfTitle}" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="New uploads" Style="{StaticResource ShelfTitle}" />
+                            <Label Grid.Column="1" Style="{StaticResource SeeAllLink}">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding NavLibraryCommand}" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
 
                         <CollectionView ItemsSource="{Binding Audios}"
                                         HeightRequest="176"
@@ -287,7 +400,14 @@
                     <!-- ===== Shelf: Playlists ===== -->
                     <VerticalStackLayout Spacing="12">
 
-                        <Label Text="Playlists" Style="{StaticResource ShelfTitle}" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="Playlists" Style="{StaticResource ShelfTitle}" />
+                            <Label Grid.Column="1" Style="{StaticResource SeeAllLink}">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding NavLibraryCommand}" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
 
                         <CollectionView ItemsSource="{Binding Playlists}"
                                         HeightRequest="176"
