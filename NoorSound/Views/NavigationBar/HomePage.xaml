@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<!-- BismiIllah Ar-Rahmaan Ar-Raheem -->
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:layouts="clr-namespace:Microsoft.Maui.Layouts;assembly=Microsoft.Maui"
+
+             x:Class="NoorSound.Views.NavigationBar.HomePage"
+             x:Name="homePage"
+             Title="Home"
+             BackgroundColor="#0F0E0B"
+             Shell.NavBarIsVisible="False"
+             SafeAreaEdges="Container"
+             ControlTemplate="{StaticResource PageWithMiniPlayer}"
+
+             xmlns:audio="clr-namespace:NoorSound.Models.Audio"
+             xmlns:playlist="clr-namespace:NoorSound.Models.Playlist"
+             xmlns:viewmodel="clr-namespace:NoorSound.ViewModels.NavigationBar"
+
+             x:DataType="viewmodel:HomeViewModel">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <!-- Colors (gold / dark theme) -->
+            <Color x:Key="HomeSurface">#1B1913</Color>
+            <Color x:Key="HomeText">#F4F0E6</Color>
+            <Color x:Key="HomeMuted">#A39B86</Color>
+            <Color x:Key="HomeGold">#E3BD5A</Color>
+
+            <!-- Text styles -->
+            <Style x:Key="ShelfTitle" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource HomeText}" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <Style x:Key="CardTitle" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource HomeText}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="LineBreakMode" Value="TailTruncation" />
+                <Setter Property="MaxLines" Value="1" />
+            </Style>
+
+            <Style x:Key="CardSubtitle" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource HomeMuted}" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="LineBreakMode" Value="TailTruncation" />
+                <Setter Property="MaxLines" Value="1" />
+            </Style>
+
+            <Style x:Key="EmptyText" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource HomeMuted}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <!-- Warm dark gold gradient for playlist covers (matches the gold / dark theme) -->
+            <LinearGradientBrush x:Key="PlaylistCoverBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#2E2614" Offset="0.0" />
+                <GradientStop Color="#16130C" Offset="1.0" />
+            </LinearGradientBrush>
+
+            <!-- Shown behind cover images; visible only when an audio has no image -->
+            <Style x:Key="CoverPlaceholder" TargetType="Image">
+                <Setter Property="Source" Value="noor_logo.png" />
+                <Setter Property="Aspect" Value="AspectFit" />
+                <Setter Property="Opacity" Value="0.35" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <!-- Hover feedback for tappable cards (mouse on Windows / Mac) -->
+            <Style x:Key="TappableCard" TargetType="View">
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="Scale" Value="1" />
+                                    <Setter Property="Opacity" Value="1" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Property="Scale" Value="1.03" />
+                                    <Setter Property="Opacity" Value="0.9" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+
+            <!-- Responsive sizes: phones keep the compact size, desktop (Windows / Mac) gets bigger cards -->
+            <OnIdiom x:Key="CardSize" x:TypeArguments="x:Double" Default="128" Desktop="168" />
+            <OnIdiom x:Key="ShelfHeight" x:TypeArguments="x:Double" Default="176" Desktop="220" />
+            <OnIdiom x:Key="BannerHeight" x:TypeArguments="x:Double" Default="156" Desktop="196" />
+            <OnIdiom x:Key="BannerCover" x:TypeArguments="x:Double" Default="128" Desktop="168" />
+            <OnIdiom x:Key="StarScale" x:TypeArguments="x:Double" Default="1" Desktop="1.3" />
+            <!-- Quick tiles: 2 per row on phones, 4 per row on desktop -->
+            <OnIdiom x:Key="TileBasis" x:TypeArguments="layouts:FlexBasis" Default="48%" Desktop="23.5%" />
+
+            <toolkit:IntToBoolConverter x:Key="IntToBool" />
+            <toolkit:IsNotNullConverter x:Key="IsNotNull" />
+
+            <!-- Featured banner background: warm gold glow fading into the dark page -->
+            <LinearGradientBrush x:Key="FeaturedBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#4A3B17" Offset="0.0" />
+                <GradientStop Color="#241D10" Offset="0.55" />
+                <GradientStop Color="#15120C" Offset="1.0" />
+            </LinearGradientBrush>
+
+            <!-- Gold "See all ›" link on the right of each section title -->
+            <Style x:Key="SeeAllLink" TargetType="Label">
+                <Setter Property="Text" Value="See all ›" />
+                <Setter Property="TextColor" Value="{StaticResource HomeGold}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="VerticalOptions" Value="Center" />
+                <Setter Property="Padding" Value="8,4,0,4" />
+                <Setter Property="SemanticProperties.Description" Value="See all in Library" />
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid>
+
+        <!-- ===== The ONE MediaElement of the whole app =====
+             It is hidden (1x1 and see-through), and PlayerService controls it (see HomePage.xaml.cs).
+             It lives here so the audio keeps playing when the user leaves the full player page. -->
+        <toolkit:MediaElement x:Name="MediaHost"
+                              WidthRequest="1"
+                              HeightRequest="1"
+                              HorizontalOptions="Start"
+                              VerticalOptions="Start"
+                              Opacity="0"
+                              InputTransparent="True"
+                              ShouldAutoPlay="False"
+                              ShouldShowPlaybackControls="False" />
+
+        <!-- Pull down to refresh -->
+        <RefreshView Command="{Binding RefreshCommand}"
+                     IsRefreshing="{Binding IsRefreshing}"
+                     RefreshColor="{StaticResource HomeGold}"
+                     BackgroundColor="Transparent">
+
+            <ScrollView VerticalScrollBarVisibility="Never">
+
+                <VerticalStackLayout Padding="16,16,16,24" Spacing="24">
+
+                    <!-- ===== Header: logo + brand name + profile ===== -->
+                    <Grid ColumnDefinitions="*,Auto" HeightRequest="48">
+
+                        <HorizontalStackLayout Grid.Column="0"
+                                               Spacing="10"
+                                               HorizontalOptions="Start"
+                                               VerticalOptions="Center">
+
+                            <Border WidthRequest="44"
+                                    HeightRequest="44"
+                                    VerticalOptions="Center"
+                                    StrokeThickness="0">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="22" />
+                                </Border.StrokeShape>
+                                <Image Source="noor_logo.png"
+                                       Aspect="AspectFill"
+                                       SemanticProperties.Description="NoorSound logo" />
+                            </Border>
+
+                            <Label Text="NoorSound"
+                                   TextColor="{StaticResource HomeGold}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   CharacterSpacing="0.5"
+                                   VerticalOptions="Center"
+                                   SemanticProperties.HeadingLevel="Level1" />
+                        </HorizontalStackLayout>
+
+                        <ImageButton Grid.Column="1"
+                                     Source="ic_profile.png"
+                                     WidthRequest="44"
+                                     HeightRequest="44"
+                                     CornerRadius="22"
+                                     Padding="10"
+                                     BackgroundColor="{StaticResource HomeSurface}"
+                                     Command="{Binding NavProfilePageCommand}"
+                                     SemanticProperties.Description="Profile" />
+                    </Grid>
+
+                    <!-- ===== Quick tiles (the 4 newest audios, 2 per row) ===== -->
+                    <!-- ===== Featured banner (the newest audio) ===== -->
+                    <Border HeightRequest="{StaticResource BannerHeight}"
+                            Padding="14"
+                            StrokeThickness="1"
+                            Stroke="#3A3018"
+                            Background="{StaticResource FeaturedBrush}"
+                            Style="{StaticResource TappableCard}"
+                            IsVisible="{Binding FeaturedAudio, Converter={StaticResource IsNotNull}}">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14" />
+                        </Border.StrokeShape>
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCardTapped"
+                                                  Command="{Binding NavAudioPlayerPageCommand}"
+                                                  CommandParameter="{Binding FeaturedAudio}" />
+                        </Border.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+
+                            <!-- Cover (logo placeholder shows when there is no image) -->
+                            <Border Grid.Column="0"
+                                    WidthRequest="{StaticResource BannerCover}"
+                                    HeightRequest="{StaticResource BannerCover}"
+                                    StrokeThickness="0"
+                                    VerticalOptions="Center"
+                                    BackgroundColor="{StaticResource HomeSurface}">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10" />
+                                </Border.StrokeShape>
+                                <Grid>
+                                    <Image Style="{StaticResource CoverPlaceholder}"
+                                           WidthRequest="56"
+                                           HeightRequest="56" />
+                                    <Image Source="{Binding FeaturedAudio.ImageUrl}" Aspect="AspectFill" />
+                                </Grid>
+                            </Border>
+
+                            <!-- Text + Play button -->
+                            <Grid Grid.Column="1" RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="2">
+
+                                <Label Grid.Row="0"
+                                       Text="FEATURED"
+                                       TextColor="{StaticResource HomeGold}"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       CharacterSpacing="1.5" />
+
+                                <Label Grid.Row="1"
+                                       Text="{Binding FeaturedAudio.AudioName}"
+                                       TextColor="{StaticResource HomeText}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="2"
+                                       Margin="0,4,0,0" />
+
+                                <Label Grid.Row="2"
+                                       Text="{Binding FeaturedAudio.Admin.Name}"
+                                       Style="{StaticResource CardSubtitle}" />
+
+                                <Border Grid.Row="4"
+                                        HorizontalOptions="Start"
+                                        Padding="16,8"
+                                        StrokeThickness="0"
+                                        BackgroundColor="{StaticResource HomeGold}"
+                                        SemanticProperties.Description="Play featured audio">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="18" />
+                                    </Border.StrokeShape>
+                                    <Label Text="▶  Play"
+                                           TextColor="#0F0E0B"
+                                           FontSize="14"
+                                           FontAttributes="Bold" />
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <VerticalStackLayout Spacing="12"
+                                         IsVisible="{Binding LatestAudios.Count, Converter={StaticResource IntToBool}}">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="Recently added" Style="{StaticResource ShelfTitle}" />
+                        <Label Grid.Column="1" Style="{StaticResource SeeAllLink}">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding NavLibraryCommand}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+
+                    <FlexLayout BindableLayout.ItemsSource="{Binding LatestAudios}"
+                                Wrap="Wrap"
+                                JustifyContent="SpaceBetween"
+                                AlignItems="Start"
+                                AlignContent="Start">
+
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="audio:Audio">
+                                <Border FlexLayout.Basis="{StaticResource TileBasis}"
+                                        HeightRequest="56"
+                                        Margin="0,0,0,8"
+                                        Padding="0"
+                                        StrokeThickness="0"
+                                        Style="{StaticResource TappableCard}"
+                                        BackgroundColor="{StaticResource HomeSurface}">
+
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="8" />
+                                    </Border.StrokeShape>
+
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Tapped="OnCardTapped"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:HomeViewModel}}, Path=NavAudioPlayerPageCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+
+                                    <Grid ColumnDefinitions="56,*" ColumnSpacing="10">
+                                        <Grid Grid.Column="0"
+                                              WidthRequest="56"
+                                              HeightRequest="56"
+                                              BackgroundColor="{StaticResource HomeSurface}">
+                                            <Image Style="{StaticResource CoverPlaceholder}"
+                                                   WidthRequest="28"
+                                                   HeightRequest="28" />
+                                            <Image Source="{Binding ImageUrl}"
+                                                   Aspect="AspectFill"
+                                                   WidthRequest="56"
+                                                   HeightRequest="56" />
+                                        </Grid>
+
+                                        <Label Grid.Column="1"
+                                               Text="{Binding AudioName}"
+                                               TextColor="{StaticResource HomeText}"
+                                               FontSize="13"
+                                               FontAttributes="Bold"
+                                               LineBreakMode="TailTruncation"
+                                               MaxLines="2"
+                                               VerticalOptions="Center"
+                                               Margin="0,0,8,0" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                    </VerticalStackLayout>
+
+                    <!-- ===== Shelf: New uploads ===== -->
+                    <VerticalStackLayout Spacing="12">
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="New uploads" Style="{StaticResource ShelfTitle}" />
+                            <Label Grid.Column="1" Style="{StaticResource SeeAllLink}">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding NavLibraryCommand}" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
+
+                        <CollectionView ItemsSource="{Binding Audios}"
+                                        HeightRequest="{StaticResource ShelfHeight}"
+                                        HorizontalScrollBarVisibility="Never">
+
+                            <CollectionView.ItemsLayout>
+                                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="12" />
+                            </CollectionView.ItemsLayout>
+
+                            <CollectionView.EmptyView>
+                                <Label Text="No audios yet. Be the first to upload one!"
+                                       Style="{StaticResource EmptyText}" />
+                            </CollectionView.EmptyView>
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="audio:Audio">
+                                    <VerticalStackLayout WidthRequest="{StaticResource CardSize}"
+                                                         Spacing="2"
+                                                         Style="{StaticResource TappableCard}">
+
+                                        <VerticalStackLayout.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Tapped="OnCardTapped"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:HomeViewModel}}, Path=NavAudioPlayerPageCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </VerticalStackLayout.GestureRecognizers>
+
+                                        <Border WidthRequest="{StaticResource CardSize}"
+                                                HeightRequest="{StaticResource CardSize}"
+                                                StrokeThickness="0"
+                                                BackgroundColor="{StaticResource HomeSurface}">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="8" />
+                                            </Border.StrokeShape>
+                                            <Grid>
+                                                <Image Style="{StaticResource CoverPlaceholder}"
+                                                       WidthRequest="56"
+                                                       HeightRequest="56" />
+                                                <Image Source="{Binding ImageUrl}" Aspect="AspectFill" />
+                                            </Grid>
+                                        </Border>
+
+                                        <Label Text="{Binding AudioName}"
+                                               Style="{StaticResource CardTitle}"
+                                               Margin="0,6,0,0" />
+
+                                        <Label Text="{Binding Admin.Name}"
+                                               Style="{StaticResource CardSubtitle}" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <!-- ===== Shelf: Playlists ===== -->
+                    <VerticalStackLayout Spacing="12">
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="Playlists" Style="{StaticResource ShelfTitle}" />
+                            <Label Grid.Column="1" Style="{StaticResource SeeAllLink}">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding NavLibraryCommand}" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
+
+                        <CollectionView ItemsSource="{Binding Playlists}"
+                                        HeightRequest="{StaticResource ShelfHeight}"
+                                        HorizontalScrollBarVisibility="Never">
+
+                            <CollectionView.ItemsLayout>
+                                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="12" />
+                            </CollectionView.ItemsLayout>
+
+                            <CollectionView.EmptyView>
+                                <Label Text="No playlists yet."
+                                       Style="{StaticResource EmptyText}" />
+                            </CollectionView.EmptyView>
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="playlist:Playlist">
+                                    <VerticalStackLayout WidthRequest="{StaticResource CardSize}"
+                                                         Spacing="2"
+                                                         Style="{StaticResource TappableCard}">
+
+                                        <VerticalStackLayout.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Tapped="OnCardTapped"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:HomeViewModel}}, Path=OpenPlaylistCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </VerticalStackLayout.GestureRecognizers>
+
+                                        <!-- Playlists have no cover image, so a gold geometric star is drawn instead -->
+                                        <Border WidthRequest="{StaticResource CardSize}"
+                                                HeightRequest="{StaticResource CardSize}"
+                                                StrokeThickness="0"
+                                                Background="{StaticResource PlaylistCoverBrush}">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="8" />
+                                            </Border.StrokeShape>
+
+                                            <Grid HorizontalOptions="Center" VerticalOptions="Center" Scale="{StaticResource StarScale}">
+                                                <Ellipse WidthRequest="104" HeightRequest="104"
+                                                         HorizontalOptions="Center" VerticalOptions="Center"
+                                                         Stroke="{StaticResource HomeGold}" StrokeThickness="1" />
+                                                <Rectangle WidthRequest="66" HeightRequest="66"
+                                                           HorizontalOptions="Center" VerticalOptions="Center"
+                                                           Stroke="{StaticResource HomeGold}" StrokeThickness="1.6" />
+                                                <Rectangle WidthRequest="66" HeightRequest="66" Rotation="45"
+                                                           HorizontalOptions="Center" VerticalOptions="Center"
+                                                           Stroke="{StaticResource HomeGold}" StrokeThickness="1.6" />
+                                                <Ellipse WidthRequest="8" HeightRequest="8"
+                                                         HorizontalOptions="Center" VerticalOptions="Center"
+                                                         Fill="{StaticResource HomeGold}" />
+                                            </Grid>
+                                        </Border>
+
+                                        <Label Text="{Binding PlaylistName}"
+                                               Style="{StaticResource CardTitle}"
+                                               Margin="0,6,0,0" />
+
+                                        <Label Text="{Binding Admin.Name}"
+                                               Style="{StaticResource CardSubtitle}" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

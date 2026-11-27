@@ -6,7 +6,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     
     xmlns:local="clr-namespace:NoorSound"
-    xmlns:views="clr-namespace:NoorSound.Views"
+    xmlns:navigation="clr-namespace:NoorSound.Views.NavigationBar"
+    xmlns:auth="clr-namespace:NoorSound.Views.Auth"
     
     Shell.FlyoutBehavior="Disabled"
     Shell.TabBarBackgroundColor="#0F0E0B"
@@ -19,11 +20,11 @@
     <!-- Login & SignUp -->
     <ShellContent
         Route="LoginPage"
-        ContentTemplate="{DataTemplate views:LoginPage}" />
+        ContentTemplate="{DataTemplate auth:LoginPage}" />
 
     <ShellContent
         Route="SignUpPage"
-        ContentTemplate="{DataTemplate views:SignUpPage}" />
+        ContentTemplate="{DataTemplate auth:SignUpPage}" />
 
 
 
@@ -33,21 +34,21 @@
         <ShellContent
             Title="Home"
             Icon="tab_home.png"
-            ContentTemplate="{DataTemplate views:HomePage}"
+            ContentTemplate="{DataTemplate navigation:HomePage}"
             Route="HomePage"/>
 
         <!-- Library -->
         <ShellContent
             Title="Library"
             Icon="tab_library.png"
-            ContentTemplate="{DataTemplate views:LibraryPage}"
+            ContentTemplate="{DataTemplate navigation:LibraryPage}"
             Route="LibraryPage"/>
 
         <!-- Search -->
         <ShellContent
             Title="Search"
             Icon="tab_search.png"
-            ContentTemplate="{DataTemplate views:SearchPage}"
+            ContentTemplate="{DataTemplate navigation:SearchPage}"
             Route="SearchPage/"/>
 
 
