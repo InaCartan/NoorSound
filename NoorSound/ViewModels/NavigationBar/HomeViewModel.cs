@@ -21,7 +21,11 @@ namespace NoorSound.ViewModels.NavigationBar
         // (gives notification when items get added or removed). 
         public ObservableCollection<Audio> Audios { get; set; } = new ObservableCollection<Audio>();
 
-        // The 4 newest audios (the small tiles at the top)
+        // The newest audio, shown in the big featured banner at the top
+        [ObservableProperty]
+        public partial Audio? FeaturedAudio { get; set; }
+
+        // The next 4 newest audios (the small tiles under the banner)
         public ObservableCollection<Audio> LatestAudios { get; } = new();
 
         // All playlists (the "Playlists" shelf)
@@ -64,8 +68,11 @@ namespace NoorSound.ViewModels.NavigationBar
                     Audios.Add(audio);
                 }
 
-                // GetAudios is already sorted newest first
-                foreach (var audio in audios.Take(4))
+                // GetAudios is already sorted newest first.
+                // The newest one goes in the banner, the next 4 in the tiles (so nothing shows twice).
+                FeaturedAudio = audios.FirstOrDefault();
+
+                foreach (var audio in audios.Skip(1).Take(4))
                 {
                     LatestAudios.Add(audio);
                 }
@@ -120,6 +127,13 @@ namespace NoorSound.ViewModels.NavigationBar
             if (audio is null) return;
 
             await _player.PlayAndExpandAsync(audio);
+        }
+
+        // In Shaa Allah ta'ala, this func navigates to the Library tab ("See all" links)
+        [RelayCommand]
+        private async Task NavLibrary()
+        {
+            await _navigationService.GoToAsync(AppRoutes.Library);
         }
 
         // In Shaa Allah ta'ala, this func navigates to ProfilePage
