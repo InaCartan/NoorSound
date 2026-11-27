@@ -51,6 +51,7 @@ namespace NoorSound.ViewModels.AudioPlay
         private static bool IsTooLarge(FileResult file, long maxBytes)
         {
             // The picker gives a real file path, so the size can be read without loading the file.
+            // The picker is the screen the user sees when they tap "Choose file"
             if (!string.IsNullOrEmpty(file.FullPath) && File.Exists(file.FullPath))
                 return new FileInfo(file.FullPath).Length > maxBytes;
 
@@ -160,7 +161,7 @@ namespace NoorSound.ViewModels.AudioPlay
             {
                 IsBusy = false;
             }
-
+            
         }
 
         // ** Why private? **
@@ -187,7 +188,7 @@ namespace NoorSound.ViewModels.AudioPlay
 
             if (string.IsNullOrWhiteSpace(NewAudioName) || string.IsNullOrWhiteSpace(NewAudioUrl))
             {
-                await _dialogService.ShowAlert("Whoops...", "Remember to fill all required fields");
+                await _dialogService.ShowAlert("Something missing..", "Did you upload both an image and audio file?");
                 return;
             }
 

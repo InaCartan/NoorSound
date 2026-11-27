@@ -185,9 +185,32 @@ namespace NoorSound.Services
         
         public async Task<(string Path, string PublicUrl)> UploadFile(Stream fileStream, string fileName, string bucket)
         {
-            var path = $"{Guid.NewGuid()}_{fileName}";
 
-            var tempPath = Path.Combine(FileSystem.CacheDirectory, Guid.NewGuid().ToString());
+            // In Shaa Allah ta'ala, the 4 lines reads the original name only to get the ending (like .mp3).
+            // It then builds a new random name with that ending and uploads the file under the new name, to avoids
+            // name/characters/space errors (maybe also similar erros).
+            var ext = Path.GetExtension(fileName).ToLowerInvariant();
+            if (ext.Length < 2 || ext.Length > 6 || !ext.Skip(1).All(char.IsAsciiLetterOrDigit))
+                ext = "";
+
+            var path = $"{Guid.NewGuid()}{ext}";
+
+            var contentType = ext switch
+            {
+                ".mp3" => "audio/mpeg",
+                ".wav" => "audio/wav",
+                ".m4a" => "audio/mp4",
+                ".aac" => "audio/aac",
+                ".jpg" or ".jpeg" => "image/jpeg",
+                ".png" => "image/png",
+                ".webp" => "image/webp",
+                ".gif" => "image/gif",
+                _ => "application/octet-stream"
+            };
+
+
+
+            var tempPath = Path.Combine(FileSystem.CacheDirectory, $"{Guid.NewGuid()}{ext}");
             try
             {
                 await using (var fs = File.Create(tempPath))
@@ -196,7 +219,7 @@ namespace NoorSound.Services
                 // In Shaa Allah, this will uploade the file to Supabase
                 await _supabaseClient.Storage
                     .From(bucket)
-                    .UploadOrResume(tempPath, path, new Supabase.Storage.FileOptions { Upsert = true });
+                    .UploadOrResume(tempPath, path, new Supabase.Storage.FileOptions { Upsert = true, ContentType = contentType });
             }
             finally
             {
