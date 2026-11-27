@@ -5,6 +5,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:layouts="clr-namespace:Microsoft.Maui.Layouts;assembly=Microsoft.Maui"
 
              x:Class="NoorSound.Views.HomePage"
              x:Name="homePage"
@@ -92,6 +93,15 @@
                     </VisualStateGroupList>
                 </Setter>
             </Style>
+
+            <!-- Responsive sizes: phones keep the compact size, desktop (Windows / Mac) gets bigger cards -->
+            <OnIdiom x:Key="CardSize" x:TypeArguments="x:Double" Default="128" Desktop="168" />
+            <OnIdiom x:Key="ShelfHeight" x:TypeArguments="x:Double" Default="176" Desktop="220" />
+            <OnIdiom x:Key="BannerHeight" x:TypeArguments="x:Double" Default="156" Desktop="196" />
+            <OnIdiom x:Key="BannerCover" x:TypeArguments="x:Double" Default="128" Desktop="168" />
+            <OnIdiom x:Key="StarScale" x:TypeArguments="x:Double" Default="1" Desktop="1.3" />
+            <!-- Quick tiles: 2 per row on phones, 4 per row on desktop -->
+            <OnIdiom x:Key="TileBasis" x:TypeArguments="layouts:FlexBasis" Default="48%" Desktop="23.5%" />
 
             <toolkit:IntToBoolConverter x:Key="IntToBool" />
             <toolkit:IsNotNullConverter x:Key="IsNotNull" />
@@ -184,7 +194,7 @@
 
                     <!-- ===== Quick tiles (the 4 newest audios, 2 per row) ===== -->
                     <!-- ===== Featured banner (the newest audio) ===== -->
-                    <Border HeightRequest="156"
+                    <Border HeightRequest="{StaticResource BannerHeight}"
                             Padding="14"
                             StrokeThickness="1"
                             Stroke="#3A3018"
@@ -202,12 +212,12 @@
                                                   CommandParameter="{Binding FeaturedAudio}" />
                         </Border.GestureRecognizers>
 
-                        <Grid ColumnDefinitions="128,*" ColumnSpacing="14">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
 
                             <!-- Cover (logo placeholder shows when there is no image) -->
                             <Border Grid.Column="0"
-                                    WidthRequest="128"
-                                    HeightRequest="128"
+                                    WidthRequest="{StaticResource BannerCover}"
+                                    HeightRequest="{StaticResource BannerCover}"
                                     StrokeThickness="0"
                                     VerticalOptions="Center"
                                     BackgroundColor="{StaticResource HomeSurface}">
@@ -283,7 +293,7 @@
 
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="model:Audio">
-                                <Border FlexLayout.Basis="48%"
+                                <Border FlexLayout.Basis="{StaticResource TileBasis}"
                                         HeightRequest="56"
                                         Margin="0,0,0,8"
                                         Padding="0"
@@ -345,7 +355,7 @@
                         </Grid>
 
                         <CollectionView ItemsSource="{Binding Audios}"
-                                        HeightRequest="176"
+                                        HeightRequest="{StaticResource ShelfHeight}"
                                         HorizontalScrollBarVisibility="Never">
 
                             <CollectionView.ItemsLayout>
@@ -359,7 +369,7 @@
 
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="model:Audio">
-                                    <VerticalStackLayout WidthRequest="128"
+                                    <VerticalStackLayout WidthRequest="{StaticResource CardSize}"
                                                          Spacing="2"
                                                          Style="{StaticResource TappableCard}">
 
@@ -370,8 +380,8 @@
                                                 CommandParameter="{Binding .}" />
                                         </VerticalStackLayout.GestureRecognizers>
 
-                                        <Border WidthRequest="128"
-                                                HeightRequest="128"
+                                        <Border WidthRequest="{StaticResource CardSize}"
+                                                HeightRequest="{StaticResource CardSize}"
                                                 StrokeThickness="0"
                                                 BackgroundColor="{StaticResource HomeSurface}">
                                             <Border.StrokeShape>
@@ -410,7 +420,7 @@
                         </Grid>
 
                         <CollectionView ItemsSource="{Binding Playlists}"
-                                        HeightRequest="176"
+                                        HeightRequest="{StaticResource ShelfHeight}"
                                         HorizontalScrollBarVisibility="Never">
 
                             <CollectionView.ItemsLayout>
@@ -424,7 +434,7 @@
 
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="model:Playlist">
-                                    <VerticalStackLayout WidthRequest="128"
+                                    <VerticalStackLayout WidthRequest="{StaticResource CardSize}"
                                                          Spacing="2"
                                                          Style="{StaticResource TappableCard}">
 
@@ -436,15 +446,15 @@
                                         </VerticalStackLayout.GestureRecognizers>
 
                                         <!-- Playlists have no cover image, so a gold geometric star is drawn instead -->
-                                        <Border WidthRequest="128"
-                                                HeightRequest="128"
+                                        <Border WidthRequest="{StaticResource CardSize}"
+                                                HeightRequest="{StaticResource CardSize}"
                                                 StrokeThickness="0"
                                                 Background="{StaticResource PlaylistCoverBrush}">
                                             <Border.StrokeShape>
                                                 <RoundRectangle CornerRadius="8" />
                                             </Border.StrokeShape>
 
-                                            <Grid HorizontalOptions="Center" VerticalOptions="Center">
+                                            <Grid HorizontalOptions="Center" VerticalOptions="Center" Scale="{StaticResource StarScale}">
                                                 <Ellipse WidthRequest="104" HeightRequest="104"
                                                          HorizontalOptions="Center" VerticalOptions="Center"
                                                          Stroke="{StaticResource HomeGold}" StrokeThickness="1" />
