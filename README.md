@@ -12,7 +12,7 @@ NoorSound is a cross-platform audio app where users can upload their own audios,
 - Play audios
 - Manage your library (view and delete your audios)
 
-## Coming soon
+## In Shaa Allah ta'ala, future features
 
 - Search
 - Viewing other users' profiles
