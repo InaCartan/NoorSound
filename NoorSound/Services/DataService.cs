@@ -182,7 +182,7 @@ namespace NoorSound.Services
             await _supabaseClient.Storage.From(bucket).Remove(new List<string>() { path });
         }
 
-        
+
         public async Task<(string Path, string PublicUrl)> UploadFile(Stream fileStream, string fileName, string bucket)
         {
 
@@ -231,7 +231,6 @@ namespace NoorSound.Services
 
             return (path, publicUrl);
         }
-
 
 
     }
