@@ -31,6 +31,9 @@ namespace NoorSound.ViewModels.AudioPlay
         [ObservableProperty]
         public partial bool IsBusy { get; set; }
 
+        private const long MaxAudioBytes = 50L * 1024 * 1024; // 50 MB
+        private const long MaxImageBytes = 5L * 1024 * 1024; // 5 MB
+
         public AddAudioViewModel(
             IDataService dataService, 
             IAuthService authService, 
@@ -43,6 +46,18 @@ namespace NoorSound.ViewModels.AudioPlay
             _navigationService = navigationService;
         }
 
+
+
+        private static bool IsTooLarge(FileResult file, long maxBytes)
+        {
+            // The picker gives a real file path, so the size can be read without loading the file.
+            // The picker is the screen the user sees when they tap "Choose file"
+            if (!string.IsNullOrEmpty(file.FullPath) && File.Exists(file.FullPath))
+                return new FileInfo(file.FullPath).Length > maxBytes;
+
+            // size unknown, then In Shaa Allah ta'ala the supabase bucket will handle the size limit.
+            return false;
+        }
 
 
         [RelayCommand]
@@ -58,6 +73,7 @@ namespace NoorSound.ViewModels.AudioPlay
                     { DevicePlatform.macOS, new[] { "public.audio" } }
                 });
 
+                
                 var result = await FilePicker.Default.PickAsync(new PickOptions
                 {
                     PickerTitle = "Select Audio",
@@ -66,6 +82,12 @@ namespace NoorSound.ViewModels.AudioPlay
 
                 if (result != null)
                 {
+
+                    if (IsTooLarge(result, MaxAudioBytes))
+                    {
+                        await _dialogService.ShowAlert("Too large", "Choose an audio file under 50 MB.");
+                        return;
+                    }
 
                     // In Shaa Allah, IsBusy = true, UI shows loading icon - IsBusy = false, loading icon dissaperes.
                     // In Shaa Allah, the variable is used in a XAML file
@@ -89,7 +111,7 @@ namespace NoorSound.ViewModels.AudioPlay
 
                 await _dialogService.ShowAlert(
                     "Whoops...", 
-                    "Unable to load the audio. Did you choose a valid file? (must be MP3, WAV, M4A or AAC)"
+                    "Unable to load the audio. Did you choose a valid file?"
                     );
             }
             finally 
@@ -112,6 +134,13 @@ namespace NoorSound.ViewModels.AudioPlay
 
                 if (result != null)
                 {
+
+                    if (IsTooLarge(result, MaxImageBytes))
+                    {
+                        await _dialogService.ShowAlert("Too large", "Choose an image file under 5 MB.");
+                        return;
+                    }
+
                     IsBusy = true;
 
                     using var stream = await result.OpenReadAsync();
@@ -132,7 +161,7 @@ namespace NoorSound.ViewModels.AudioPlay
             {
                 IsBusy = false;
             }
-
+            
         }
 
         // ** Why private? **
@@ -159,7 +188,7 @@ namespace NoorSound.ViewModels.AudioPlay
 
             if (string.IsNullOrWhiteSpace(NewAudioName) || string.IsNullOrWhiteSpace(NewAudioUrl))
             {
-                await _dialogService.ShowAlert("Whoops...", "Remember to fill all required fields");
+                await _dialogService.ShowAlert("Something missing..", "Did you upload both an image and audio file?");
                 return;
             }
 

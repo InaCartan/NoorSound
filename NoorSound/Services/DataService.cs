@@ -182,19 +182,49 @@ namespace NoorSound.Services
             await _supabaseClient.Storage.From(bucket).Remove(new List<string>() { path });
         }
 
-        // TODO: Change function, so it have Resumable and Streamed uploading (using the TUS protocol)
+
         public async Task<(string Path, string PublicUrl)> UploadFile(Stream fileStream, string fileName, string bucket)
         {
-            var path = $"{Guid.NewGuid()}_{fileName}";
 
-            // Converting Stream to byte array
-            // In Shaa Allah, hover over the code to see explanations
-            using var memoryStram = new MemoryStream();
-            await fileStream.CopyToAsync(memoryStram);
-            
+            // In Shaa Allah ta'ala, the 4 lines reads the original name only to get the ending (like .mp3).
+            // It then builds a new random name with that ending and uploads the file under the new name, to avoids
+            // name/characters/space errors (maybe also similar erros).
+            var ext = Path.GetExtension(fileName).ToLowerInvariant();
+            if (ext.Length < 2 || ext.Length > 6 || !ext.Skip(1).All(char.IsAsciiLetterOrDigit))
+                ext = "";
 
-            // In Shaa Allah, this will uploade the file to Supabase
-            await _supabaseClient.Storage.From(bucket).Upload(memoryStram.ToArray(), path);
+            var path = $"{Guid.NewGuid()}{ext}";
+
+            var contentType = ext switch
+            {
+                ".mp3" => "audio/mpeg",
+                ".wav" => "audio/wav",
+                ".m4a" => "audio/mp4",
+                ".aac" => "audio/aac",
+                ".jpg" or ".jpeg" => "image/jpeg",
+                ".png" => "image/png",
+                ".webp" => "image/webp",
+                ".gif" => "image/gif",
+                _ => "application/octet-stream"
+            };
+
+
+
+            var tempPath = Path.Combine(FileSystem.CacheDirectory, $"{Guid.NewGuid()}{ext}");
+            try
+            {
+                await using (var fs = File.Create(tempPath))
+                    await fileStream.CopyToAsync(fs);
+
+                // In Shaa Allah, this will uploade the file to Supabase
+                await _supabaseClient.Storage
+                    .From(bucket)
+                    .UploadOrResume(tempPath, path, new Supabase.Storage.FileOptions { Upsert = true, ContentType = contentType });
+            }
+            finally
+            {
+                File.Delete(tempPath);
+            }
 
             // In Shaa Allah, getting the public URL of the uploaded file
             var publicUrl = _supabaseClient.Storage.From(bucket).GetPublicUrl(path);
@@ -203,6 +233,8 @@ namespace NoorSound.Services
         }
 
 
-        
     }
+
+
+
 }
