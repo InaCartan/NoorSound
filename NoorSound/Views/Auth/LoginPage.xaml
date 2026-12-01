@@ -6,6 +6,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="NoorSound.Views.Auth.LoginPage"
              xmlns:viewmodel="clr-namespace:NoorSound.ViewModels.Auth"
+             xmlns:controls="clr-namespace:NoorSound.Controls"
              x:DataType="viewmodel:LoginViewModel"
              BackgroundColor="#0F0E0B"
              Shell.NavBarIsVisible="False"
@@ -41,7 +42,7 @@
                 <Setter Property="Padding" Value="14,2" />
             </Style>
 
-            <Style x:Key="FieldEntry" TargetType="Entry">
+            <Style x:Key="FieldEntry" TargetType="controls:BorderlessEntry">
                 <Setter Property="TextColor" Value="{StaticResource LoginText}" />
                 <Setter Property="PlaceholderColor" Value="#6E6757" />
                 <Setter Property="BackgroundColor" Value="Transparent" />
@@ -101,7 +102,7 @@
                     Style="{StaticResource FieldLabel}" />
 
                     <Border Style="{StaticResource FieldBox}">
-                        <Entry
+                        <controls:BorderlessEntry
                         Placeholder="Enter email"
                         Keyboard="Email"
                         Style="{StaticResource FieldEntry}"
@@ -124,7 +125,7 @@
                     Style="{StaticResource FieldLabel}" />
 
                     <Border Style="{StaticResource FieldBox}">
-                        <Entry
+                        <controls:BorderlessEntry
                         Placeholder="Enter password"
                         IsPassword="True"
                         Style="{StaticResource FieldEntry}"

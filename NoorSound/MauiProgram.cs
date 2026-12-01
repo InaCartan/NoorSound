@@ -14,6 +14,7 @@ using NoorSound.Views.Auth;
 
 using NoorSound.Confiq;
 using NoorSound.Services.Interfaces;
+using NoorSound.Controls;
 namespace NoorSound
 {
     public static class MauiProgram
@@ -30,6 +31,9 @@ namespace NoorSound
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
+
+            // Native border/underline off for BorderlessEntry (Login fields)
+            BorderlessEntry.Register();
 
             // In Shaa Allah these are the following steps that the program will start with:
 
