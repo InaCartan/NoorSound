@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage x:Class="NoorSound.Views.NavigationBar.SearchPage"
              x:Name="searchPage"
              Title="Search"
@@ -5,14 +6,105 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:model="clr-namespace:NoorSound.Models"
              xmlns:viewmodel="clr-namespace:NoorSound.ViewModels.NavigationBar"
+             xmlns:controls="clr-namespace:NoorSound.Controls"
              x:DataType="viewmodel:SearchViewModel"
+             BackgroundColor="#0F0E0B"
              ControlTemplate="{StaticResource PageWithMiniPlayer}">
 
+    <ContentPage.Resources>
+        <ResourceDictionary>
 
-    <VerticalStackLayout>
-        <SearchBar Placeholder="Search items..." />
-    </VerticalStackLayout>
+            <!-- Colors (gold / dark theme, same as HomePage) -->
+            <Color x:Key="SearchSurface">#1B1913</Color>
+            <Color x:Key="SearchText">#F4F0E6</Color>
+            <Color x:Key="SearchMuted">#A39B86</Color>
+            <Color x:Key="SearchGold">#E3BD5A</Color>
+            <Color x:Key="SearchBorder">#3A3018</Color>
+
+            <Style x:Key="SearchPageTitle" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource SearchGold}" />
+                <Setter Property="FontSize" Value="24" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CharacterSpacing" Value="0.5" />
+            </Style>
+
+            <Style x:Key="SearchField" TargetType="controls:BorderlessEntry">
+                <Setter Property="TextColor" Value="{StaticResource SearchText}" />
+                <Setter Property="PlaceholderColor" Value="#6E6757" />
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="20,24,20,0" RowSpacing="18">
+
+        <!-- Page title -->
+        <Label Grid.Row="0" Text="Search" Style="{StaticResource SearchPageTitle}" />
+
+        <!-- Search box -->
+        <Border Grid.Row="1"
+                BackgroundColor="{StaticResource SearchSurface}"
+                Stroke="{StaticResource SearchBorder}"
+                StrokeThickness="1"
+                Padding="14,4"
+                HeightRequest="50">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="25" />
+            </Border.StrokeShape>
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <Image Source="tab_search.png"
+                       WidthRequest="20" HeightRequest="20"
+                       Opacity="0.6"
+                       VerticalOptions="Center" />
+                <controls:BorderlessEntry Grid.Column="1"
+                                          Placeholder="Search nasheeds, lectures, playlists..."
+                                          ReturnType="Search"
+                                          Style="{StaticResource SearchField}"
+                                          SemanticProperties.Description="Search" />
+            </Grid>
+        </Border>
+
+        <!-- Empty state with the star pattern -->
+        <VerticalStackLayout Grid.Row="2"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="14"
+                             Margin="0,0,0,80">
+            <Border WidthRequest="120" HeightRequest="120"
+                    StrokeThickness="1"
+                    Stroke="{StaticResource SearchBorder}"
+                    HorizontalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="60" />
+                </Border.StrokeShape>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#2E2614" Offset="0.0" />
+                        <GradientStop Color="#16130C" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Image Source="pattern_girih.png" Aspect="AspectFill"
+                           Opacity="0.12" InputTransparent="True" />
+                    <Image Source="tab_search.png"
+                           WidthRequest="40" HeightRequest="40"
+                           Opacity="0.8"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+            <Label Text="Find something to listen to"
+                   TextColor="{StaticResource SearchText}"
+                   FontSize="18" FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" />
+            <Label Text="Search by title, reciter or playlist"
+                   TextColor="{StaticResource SearchMuted}"
+                   FontSize="14"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+    </Grid>
 
 </ContentPage>
-
-
