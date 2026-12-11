@@ -8,162 +8,302 @@
              xmlns:playlist="clr-namespace:NoorSound.Models.Playlist"
 			 xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              Title="LibraryPage"
+             BackgroundColor="#0F0E0B"
              ControlTemplate="{StaticResource PageWithMiniPlayer}">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="16">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <!-- Colors (gold / dark theme, same as HomePage) -->
+            <Color x:Key="LibSurface">#1B1913</Color>
+            <Color x:Key="LibText">#F4F0E6</Color>
+            <Color x:Key="LibMuted">#A39B86</Color>
+            <Color x:Key="LibGold">#E3BD5A</Color>
+            <Color x:Key="LibBorder">#3A3018</Color>
+
+            <!-- Text styles -->
+            <Style x:Key="LibPageTitle" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource LibGold}" />
+                <Setter Property="FontSize" Value="24" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CharacterSpacing" Value="0.5" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <Style x:Key="LibShelfTitle" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource LibText}" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <Style x:Key="LibCardTitle" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource LibText}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="LineBreakMode" Value="TailTruncation" />
+                <Setter Property="MaxLines" Value="1" />
+            </Style>
+
+            <Style x:Key="LibCardSubtitle" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource LibMuted}" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="LineBreakMode" Value="TailTruncation" />
+                <Setter Property="MaxLines" Value="1" />
+            </Style>
+
+            <Style x:Key="LibEmptyText" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource LibMuted}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <!-- Warm dark gold gradient for playlist covers (matches HomePage) -->
+            <LinearGradientBrush x:Key="LibPlaylistCoverBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#2E2614" Offset="0.0" />
+                <GradientStop Color="#16130C" Offset="1.0" />
+            </LinearGradientBrush>
+
+            <!-- Shown behind cover images; visible only when an audio has no image -->
+            <Style x:Key="LibCoverPlaceholder" TargetType="Image">
+                <Setter Property="Source" Value="noor_logo.png" />
+                <Setter Property="Aspect" Value="AspectFit" />
+                <Setter Property="Opacity" Value="0.35" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <!-- Hover feedback for tappable cards (mouse on Windows / Mac) -->
+            <Style x:Key="LibTappableCard" TargetType="View">
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="Scale" Value="1" />
+                                    <Setter Property="Opacity" Value="1" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Property="Scale" Value="1.03" />
+                                    <Setter Property="Opacity" Value="0.9" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+
+            <!-- Responsive sizes: phones keep the compact size, desktop (Windows / Mac) gets bigger cards -->
+            <OnIdiom x:Key="LibPlaylistSize" x:TypeArguments="x:Double" Default="128" Desktop="168" />
+            <OnIdiom x:Key="LibPlaylistShelf" x:TypeArguments="x:Double" Default="176" Desktop="220" />
+            <OnIdiom x:Key="LibAudioWidth" x:TypeArguments="x:Double" Default="168" Desktop="208" />
+            <!-- Audio cover = card width minus the 10px padding on each side, so it stays square -->
+            <OnIdiom x:Key="LibAudioCover" x:TypeArguments="x:Double" Default="148" Desktop="188" />
+            <OnIdiom x:Key="LibAudioShelf" x:TypeArguments="x:Double" Default="276" Desktop="316" />
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="16,16,16,24" Spacing="24">
 
             <!-- Buttons (unchanged) -->
             <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                <Label
+                    Grid.Column="0"
+                    Style="{StaticResource LibPageTitle}"
+                    Text="Library"
+                    SemanticProperties.HeadingLevel="Level1" />
+
                 <Button
                     Grid.Column="1"
-                    Background="DarkOrange"
+                    BackgroundColor="{StaticResource LibGold}"
                     Command="{Binding NavToAddAudioPageCommand}"
                     CornerRadius="20"
-                    FontSize="Small"
+                    FontAttributes="Bold"
+                    FontSize="14"
                     HeightRequest="40"
                     Padding="16,0"
                     Text="+ Audio"
-                    TextColor="#eff5f3" />
+                    TextColor="#0F0E0B"
+                    SemanticProperties.Description="Add a new audio" />
 
                 <Button
                     Grid.Column="2"
-                    Background="Transparent"
-                    BorderColor="DarkOrange"
-                    BorderWidth="2"
+                    BackgroundColor="Transparent"
+                    BorderColor="{StaticResource LibGold}"
+                    BorderWidth="1.5"
                     Command="{Binding NavToAddPlaylistPageCommand}"
                     CornerRadius="20"
-                    FontSize="Small"
+                    FontAttributes="Bold"
+                    FontSize="14"
                     HeightRequest="40"
                     Padding="16,0"
                     Text="+ Playlist"
-                    TextColor="DarkOrange" />
+                    TextColor="{StaticResource LibGold}"
+                    SemanticProperties.Description="Create a new playlist" />
             </Grid>
 
             <!-- ===== Playlists ===== -->
-            <Label
-                FontAttributes="Bold"
-                FontSize="Medium"
-                Text="Your Playlists" />
+            <VerticalStackLayout Spacing="12">
+                <Label
+                    Style="{StaticResource LibShelfTitle}"
+                    Text="Your Playlists"
+                    SemanticProperties.HeadingLevel="Level2" />
 
-            <CollectionView
-                ItemsSource="{Binding Playlists}"
-                HorizontalScrollBarVisibility="Never"
-                HeightRequest="130">
+                <CollectionView
+                    ItemsSource="{Binding Playlists}"
+                    HorizontalScrollBarVisibility="Never"
+                    HeightRequest="{StaticResource LibPlaylistShelf}">
 
-                <CollectionView.ItemsLayout>
-                    <LinearItemsLayout ItemSpacing="12" Orientation="Horizontal" />
-                </CollectionView.ItemsLayout>
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout ItemSpacing="12" Orientation="Horizontal" />
+                    </CollectionView.ItemsLayout>
 
-                <CollectionView.EmptyView>
-                    <Label Text="No playlists yet. Tap + Playlist to make one."
-                           TextColor="Gray"
-                           VerticalOptions="Center" />
-                </CollectionView.EmptyView>
+                    <CollectionView.EmptyView>
+                        <Label Text="No playlists yet. Tap + Playlist to make one."
+                               Style="{StaticResource LibEmptyText}" />
+                    </CollectionView.EmptyView>
 
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="playlist:Playlist">
-                        <Border
-                            Padding="15"
-                            Background="#601d2021"
-                            Stroke="Dimgray"
-                            StrokeThickness="2"
-                            WidthRequest="180"
-                            HeightRequest="110">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="playlist:Playlist">
+                            <VerticalStackLayout
+                                WidthRequest="{StaticResource LibPlaylistSize}"
+                                Spacing="2"
+                                Style="{StaticResource LibTappableCard}"
+                                SemanticProperties.Description="{Binding PlaylistName}">
 
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="10,10,10,10" />
-                            </Border.StrokeShape>
+                                <!-- Tap a playlist to open PlaylistPage -->
+                                <VerticalStackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:LibraryViewModel}}, Path=OpenPlaylistCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </VerticalStackLayout.GestureRecognizers>
 
-                            <!-- Tap a playlist to open PlaylistPage -->
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:LibraryViewModel}}, Path=OpenPlaylistCommand}"
-                                    CommandParameter="{Binding .}" />
-                            </Border.GestureRecognizers>
+                                <!-- Playlists have no cover image, so a gold geometric star is drawn instead (same as HomePage) -->
+                                <Border
+                                    WidthRequest="{StaticResource LibPlaylistSize}"
+                                    HeightRequest="{StaticResource LibPlaylistSize}"
+                                    StrokeThickness="0"
+                                    Background="{StaticResource LibPlaylistCoverBrush}">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="8" />
+                                    </Border.StrokeShape>
 
-                            <Label
-                                FontAttributes="Bold"
-                                FontSize="Medium"
-                                HorizontalOptions="Center"
-                                LineBreakMode="TailTruncation"
-                                MaxLines="2"
-                                Text="{Binding PlaylistName}"
-                                VerticalOptions="Center" />
-                        </Border>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+                                    <Grid HorizontalOptions="Center" VerticalOptions="Center">
+                                        <Ellipse WidthRequest="104" HeightRequest="104"
+                                                 HorizontalOptions="Center" VerticalOptions="Center"
+                                                 Stroke="{StaticResource LibGold}" StrokeThickness="1" />
+                                        <Rectangle WidthRequest="66" HeightRequest="66"
+                                                   HorizontalOptions="Center" VerticalOptions="Center"
+                                                   Stroke="{StaticResource LibGold}" StrokeThickness="1.6" />
+                                        <Rectangle WidthRequest="66" HeightRequest="66" Rotation="45"
+                                                   HorizontalOptions="Center" VerticalOptions="Center"
+                                                   Stroke="{StaticResource LibGold}" StrokeThickness="1.6" />
+                                        <Ellipse WidthRequest="8" HeightRequest="8"
+                                                 HorizontalOptions="Center" VerticalOptions="Center"
+                                                 Fill="{StaticResource LibGold}" />
+                                    </Grid>
+                                </Border>
+
+                                <Label
+                                    Margin="0,6,0,0"
+                                    Style="{StaticResource LibCardTitle}"
+                                    Text="{Binding PlaylistName}" />
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
 
             <!-- ===== Audios (your existing list, unchanged) ===== -->
-            <Label
-                FontAttributes="Bold"
-                FontSize="Medium"
-                Text="Your Audios" />
+            <VerticalStackLayout Spacing="12">
+                <Label
+                    Style="{StaticResource LibShelfTitle}"
+                    Text="Your Audios"
+                    SemanticProperties.HeadingLevel="Level2" />
 
-            <CollectionView
-                ItemsSource="{Binding Audios}"
-                HorizontalScrollBarVisibility="Never"
-                HeightRequest="420">
+                <CollectionView
+                    ItemsSource="{Binding Audios}"
+                    HorizontalScrollBarVisibility="Never"
+                    HeightRequest="{StaticResource LibAudioShelf}">
 
-                <CollectionView.ItemsLayout>
-                    <LinearItemsLayout ItemSpacing="12" Orientation="Horizontal" />
-                </CollectionView.ItemsLayout>
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout ItemSpacing="12" Orientation="Horizontal" />
+                    </CollectionView.ItemsLayout>
 
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="audio:Audio">
-                        <Border
-                            Padding="15"
-                            Background="#601d2021"
-                            Stroke="Dimgray"
-                            StrokeThickness="2"
-                            WidthRequest="240"
-                            HeightRequest="400">
+                    <CollectionView.EmptyView>
+                        <Label Text="No audios yet. Tap + Audio to upload one."
+                               Style="{StaticResource LibEmptyText}" />
+                    </CollectionView.EmptyView>
 
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="10,10,10,10" />
-                            </Border.StrokeShape>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="audio:Audio">
+                            <Border
+                                Padding="10"
+                                BackgroundColor="{StaticResource LibSurface}"
+                                Stroke="{StaticResource LibBorder}"
+                                StrokeThickness="1"
+                                WidthRequest="{StaticResource LibAudioWidth}"
+                                VerticalOptions="Start">
 
-                            <Grid RowDefinitions="Auto,*" RowSpacing="8">
-                                <Image
-                                    Grid.Row="0"
-                                    Aspect="AspectFill"
-                                    HeightRequest="200"
-                                    HorizontalOptions="Fill"
-                                    Source="{Binding ImageUrl}"
-                                    VerticalOptions="Center" />
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="12" />
+                                </Border.StrokeShape>
 
-                                <Grid Grid.Row="1" RowDefinitions="Auto,Auto,Auto">
-                                    <Label
+                                <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="2">
+
+                                    <!-- Cover (logo placeholder shows when there is no image) -->
+                                    <Border
                                         Grid.Row="0"
-                                        FontAttributes="Bold"
-                                        FontSize="Medium"
-                                        LineBreakMode="TailTruncation"
-                                        MaxLines="1"
-                                        Text="{Binding AudioName}" />
+                                        HeightRequest="{StaticResource LibAudioCover}"
+                                        StrokeThickness="0"
+                                        BackgroundColor="#0F0E0B">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="8" />
+                                        </Border.StrokeShape>
+                                        <Grid>
+                                            <Image Style="{StaticResource LibCoverPlaceholder}"
+                                                   WidthRequest="56"
+                                                   HeightRequest="56" />
+                                            <Image Aspect="AspectFill"
+                                                   Source="{Binding ImageUrl}" />
+                                        </Grid>
+                                    </Border>
 
                                     <Label
                                         Grid.Row="1"
-                                        Margin="0,2"
-                                        FontSize="Small"
-                                        LineBreakMode="TailTruncation"
-                                        MaxLines="1"
+                                        Margin="0,8,0,0"
+                                        Style="{StaticResource LibCardTitle}"
+                                        Text="{Binding AudioName}" />
+
+                                    <Label
+                                        Grid.Row="2"
+                                        Style="{StaticResource LibCardSubtitle}"
                                         Text="{Binding Admin.Name}" />
 
                                     <Button
-                                        Grid.Row="2"
-                                        Margin="0,5,0,0"
-                                        BackgroundColor="OrangeRed"
+                                        Grid.Row="3"
+                                        Margin="0,8,0,0"
+                                        BackgroundColor="Transparent"
+                                        BorderColor="#7A3B2E"
+                                        BorderWidth="1"
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:LibraryViewModel}}, Path=DeleteAudioCommand}"
                                         CommandParameter="{Binding .}"
+                                        CornerRadius="16"
+                                        FontSize="13"
+                                        HeightRequest="34"
+                                        Padding="0"
                                         Text="Delete"
-                                        TextColor="#eff5f3" />
+                                        TextColor="#E08A74"
+                                        SemanticProperties.Description="{Binding AudioName, StringFormat='Delete {0}'}" />
                                 </Grid>
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
 
         </VerticalStackLayout>
     </ScrollView>
