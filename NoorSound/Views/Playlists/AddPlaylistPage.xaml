@@ -1,81 +1,237 @@
 <?xml version="1.0" encoding="utf-8" ?>
+
+<!-- BismiIllah Ar-Rahmaan Ar-Raheem -->
+
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             
+
              xmlns:viewmodel="clr-namespace:NoorSound.ViewModels.Playlists"
              x:DataType="viewmodel:AddPlaylistViewModel"
              xmlns:model="clr-namespace:NoorSound.Models"
-             
+             xmlns:controls="clr-namespace:NoorSound.Controls"
+
              x:Class="NoorSound.Views.Playlists.AddPlaylistPage"
+             BackgroundColor="#0F0E0B"
              Title="Add Playlist">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="24" Spacing="16">
+    <ContentPage.Resources>
+        <ResourceDictionary>
 
-            <Label Text="Name of playlist" FontAttributes="Bold" />
-            <Entry Placeholder="Enter the name of the playlist"
-                   Text="{Binding NewPlaylistName}" />
+            <!-- Colors (gold / dark theme, same as HomePage) -->
+            <Color x:Key="AddPlaylistSurface">#1B1913</Color>
+            <Color x:Key="AddPlaylistBorder">#2E2A20</Color>
+            <Color x:Key="AddPlaylistText">#F4F0E6</Color>
+            <Color x:Key="AddPlaylistMuted">#A39B86</Color>
+            <Color x:Key="AddPlaylistGold">#E3BD5A</Color>
+
+            <!-- Desktop (Windows / Mac): keep the form a comfortable width instead of stretching -->
+            <x:Double x:Key="FormMaxWidth">560</x:Double>
+            <OnIdiom x:Key="SectionTitleSize" x:TypeArguments="x:Double" Default="17" Desktop="19" />
+            <OnIdiom x:Key="PagePadding" x:TypeArguments="Thickness" Default="20,16" Desktop="32,24" />
+
+            <Style x:Key="SectionTitle" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource AddPlaylistText}" />
+                <Setter Property="FontSize" Value="{StaticResource SectionTitleSize}" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <Style x:Key="FieldLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource AddPlaylistMuted}" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <Style x:Key="MutedText" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource AddPlaylistMuted}" />
+                <Setter Property="FontSize" Value="13" />
+            </Style>
+
+            <!-- Rounded surface around each Entry -->
+            <Style x:Key="FieldBox" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource AddPlaylistSurface}" />
+                <Setter Property="Stroke" Value="{StaticResource AddPlaylistBorder}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+                <Setter Property="Padding" Value="14,2" />
+            </Style>
+
+            <Style x:Key="FieldEntry" TargetType="controls:BorderlessEntry">
+                <Setter Property="TextColor" Value="{StaticResource AddPlaylistText}" />
+                <Setter Property="PlaceholderColor" Value="#6E6757" />
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="FontSize" Value="15" />
+            </Style>
+
+            <!-- Card that groups a section (audio list / upload form) -->
+            <Style x:Key="SectionCard" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource AddPlaylistSurface}" />
+                <Setter Property="Stroke" Value="{StaticResource AddPlaylistBorder}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+                <Setter Property="Padding" Value="16" />
+            </Style>
+
+            <!-- Outlined gold button for secondary actions (pick files, toggle form) -->
+            <Style x:Key="SecondaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="BorderColor" Value="{StaticResource AddPlaylistGold}" />
+                <Setter Property="BorderWidth" Value="1" />
+                <Setter Property="TextColor" Value="{StaticResource AddPlaylistGold}" />
+                <Setter Property="CornerRadius" Value="22" />
+                <Setter Property="HeightRequest" Value="44" />
+                <Setter Property="FontSize" Value="14" />
+            </Style>
+
+            <!-- Filled gold button for the main actions -->
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource AddPlaylistGold}" />
+                <Setter Property="TextColor" Value="#0F0E0B" />
+                <Setter Property="CornerRadius" Value="25" />
+                <Setter Property="HeightRequest" Value="50" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="FontSize" Value="16" />
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}"
+                             Spacing="18"
+                             MaximumWidthRequest="{StaticResource FormMaxWidth}">
+
+            <!-- Header with a gold accent bar (same as PlaylistPage) -->
+            <HorizontalStackLayout Spacing="10">
+                <BoxView WidthRequest="4"
+                         HeightRequest="24"
+                         CornerRadius="2"
+                         Color="{StaticResource AddPlaylistGold}"
+                         VerticalOptions="Center" />
+                <Label Text="New playlist"
+                       TextColor="{StaticResource AddPlaylistText}"
+                       FontSize="{OnIdiom Default=22, Desktop=26}"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center"
+                       SemanticProperties.HeadingLevel="Level1" />
+            </HorizontalStackLayout>
+
+            <!-- Playlist name -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Name of playlist" Style="{StaticResource FieldLabel}" />
+                <Border Style="{StaticResource FieldBox}">
+                    <controls:BorderlessEntry Placeholder="Enter the name of the playlist"
+                                              Style="{StaticResource FieldEntry}"
+                                              SemanticProperties.Description="Name of playlist"
+                                              Text="{Binding NewPlaylistName}" />
+                </Border>
+            </VerticalStackLayout>
 
             <!-- Pick from the user's own audios -->
-            <Label Text="Add from your audios" FontAttributes="Bold" />
+            <Border Style="{StaticResource SectionCard}">
+                <VerticalStackLayout Spacing="10">
 
-            <Label Text="You haven't uploaded any audios yet. Upload one below."
-                   TextColor="Gray"
-                   IsVisible="{Binding HasNoAudios}" />
+                    <Label Text="Add from your audios" Style="{StaticResource SectionTitle}" />
 
-            <!-- BindableLayout (not CollectionView), because a CollectionView inside a ScrollView breaks scrolling -->
-            <VerticalStackLayout BindableLayout.ItemsSource="{Binding MyAudios}">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="viewmodel:SelectableAudio">
-                        <HorizontalStackLayout Spacing="12">
-                            <CheckBox IsChecked="{Binding IsSelected}"
-                                      VerticalOptions="Center" />
-                            <Label Text="{Binding Audio.AudioName}"
-                                   VerticalOptions="Center" />
-                        </HorizontalStackLayout>
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
-            </VerticalStackLayout>
+                    <!-- Empty state -->
+                    <VerticalStackLayout Spacing="8"
+                                         Padding="0,8"
+                                         IsVisible="{Binding HasNoAudios}">
+                        <Image Source="noor_logo.png"
+                               Aspect="AspectFit"
+                               WidthRequest="40"
+                               HeightRequest="40"
+                               Opacity="0.35"
+                               HorizontalOptions="Center" />
+                        <Label Text="You haven't uploaded any audios yet. Upload one below."
+                               Style="{StaticResource MutedText}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+
+                    <!-- BindableLayout (not CollectionView), because a CollectionView inside a ScrollView breaks scrolling -->
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding MyAudios}"
+                                         Spacing="4">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="viewmodel:SelectableAudio">
+                                <HorizontalStackLayout Spacing="12">
+                                    <CheckBox IsChecked="{Binding IsSelected}"
+                                              Color="{StaticResource AddPlaylistGold}"
+                                              VerticalOptions="Center"
+                                              SemanticProperties.Description="{Binding Audio.AudioName}" />
+                                    <Label Text="{Binding Audio.AudioName}"
+                                           TextColor="{StaticResource AddPlaylistText}"
+                                           FontSize="15"
+                                           LineBreakMode="TailTruncation"
+                                           VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
 
             <!-- Upload a new audio -->
             <Button Text="Upload a new audio"
+                    Style="{StaticResource SecondaryButton}"
                     Command="{Binding ToggleUploadFormCommand}" />
 
-            <VerticalStackLayout Spacing="12"
-                                 IsVisible="{Binding ShowUploadForm}">
+            <Border Style="{StaticResource SectionCard}"
+                    IsVisible="{Binding ShowUploadForm}">
+                <VerticalStackLayout Spacing="12">
 
-                <Label Text="Audio Name" FontAttributes="Bold" />
-                <Entry Placeholder="Enter audio name"
-                       Text="{Binding NewAudioName}" />
+                    <Label Text="Upload a new audio" Style="{StaticResource SectionTitle}" />
 
-                <Label Text="Cover Image" FontAttributes="Bold" />
-                <Button Text="Pick Image"
-                        Command="{Binding PickImageCommand}" />
-                <Image Source="{Binding NewImageUrl}"
-                       HeightRequest="120"
-                       Aspect="AspectFit"
-                       IsVisible="{Binding NewImageUrl, Converter={StaticResource StringToBoolConverter}}" />
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Audio Name" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource FieldBox}">
+                            <controls:BorderlessEntry Placeholder="Enter audio name"
+                                                      Style="{StaticResource FieldEntry}"
+                                                      SemanticProperties.Description="Audio name"
+                                                      Text="{Binding NewAudioName}" />
+                        </Border>
+                    </VerticalStackLayout>
 
-                <Label Text="Audio File" FontAttributes="Bold" />
-                <Button Text="Pick Audio File"
-                        Command="{Binding PickAudioCommand}" />
-                <Label Text="{Binding NewAudioUrl}"
-                       FontSize="12"
-                       TextColor="Gray"
-                       LineBreakMode="TailTruncation"
-                       IsVisible="{Binding NewAudioUrl, Converter={StaticResource StringToBoolConverter}}" />
+                    <Label Text="Cover Image" Style="{StaticResource FieldLabel}" />
+                    <Button Text="Pick Image"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding PickImageCommand}" />
+                    <Border StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            HorizontalOptions="Center"
+                            IsVisible="{Binding NewImageUrl, Converter={StaticResource StringToBoolConverter}}">
+                        <Image Source="{Binding NewImageUrl}"
+                               HeightRequest="120"
+                               Aspect="AspectFit"
+                               SemanticProperties.Description="Selected cover image" />
+                    </Border>
 
-                <Button Text="Upload audio"
-                        Command="{Binding UploadAudioCommand}" />
-            </VerticalStackLayout>
+                    <Label Text="Audio File" Style="{StaticResource FieldLabel}" />
+                    <Button Text="Pick Audio File"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding PickAudioCommand}" />
+                    <Label Text="{Binding NewAudioUrl}"
+                           FontSize="12"
+                           TextColor="{StaticResource AddPlaylistMuted}"
+                           LineBreakMode="TailTruncation"
+                           IsVisible="{Binding NewAudioUrl, Converter={StaticResource StringToBoolConverter}}" />
+
+                    <Button Text="Upload audio"
+                            Style="{StaticResource PrimaryButton}"
+                            HeightRequest="44"
+                            FontSize="15"
+                            Command="{Binding UploadAudioCommand}" />
+                </VerticalStackLayout>
+            </Border>
 
             <!-- Submit -->
             <Button Text="Add Playlist"
+                    Style="{StaticResource PrimaryButton}"
                     Command="{Binding AddPlaylistCommand}"
-                    Margin="0,16,0,0" />
+                    Margin="0,8,0,0" />
 
             <ActivityIndicator IsRunning="{Binding IsBusy}"
                                IsVisible="{Binding IsBusy}"
+                               Color="{StaticResource AddPlaylistGold}"
                                HorizontalOptions="Center" />
 
         </VerticalStackLayout>
