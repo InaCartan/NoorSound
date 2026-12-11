@@ -2,35 +2,111 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="NoorSound.Views.Auth.ProfilePage"
-             
+
              xmlns:viewmodel="clr-namespace:NoorSound.ViewModels.Auth"
              x:DataType="viewmodel:ProfileViewModel"
              xmlns:model="clr-namespace:NoorSound.Models"
-             
+
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-             Title="ProfilePage">
+             BackgroundColor="#0F0E0B"
+             Title="Profile">
 
-    
+    <ContentPage.Resources>
+        <ResourceDictionary>
 
-    <VerticalStackLayout>
-        <Label 
-        Text="BismiIllah Ar-Rahmaan Ar-Raheem"
-        FontSize="24"
-        VerticalOptions="Center" 
-        HorizontalOptions="Center" />
+            <!-- Colors (gold / dark theme, same as HomePage) -->
+            <Color x:Key="ProfileSurface">#1B1913</Color>
+            <Color x:Key="ProfileBorder">#2E2A20</Color>
+            <Color x:Key="ProfileText">#F4F0E6</Color>
+            <Color x:Key="ProfileMuted">#A39B86</Color>
+            <Color x:Key="ProfileGold">#E3BD5A</Color>
 
-        <!--<Image
-        Source="{Binding **ImageUrl**}"
-        HeightRequest="300"
-        WidthRequest="300"/>
-        -->
+            <!-- Desktop (Windows / Mac): keep the card a comfortable width instead of stretching -->
+            <OnIdiom x:Key="ProfileMaxWidth" x:TypeArguments="x:Double" Default="480" Desktop="420" />
+            <OnIdiom x:Key="AvatarSize" x:TypeArguments="x:Double" Default="112" Desktop="128" />
 
-        <Label
-            Text="{Binding AdminName}"
-        VerticalOptions="Center"
-        HorizontalOptions="Center" />
-        
-    </VerticalStackLayout>
+            <toolkit:IsStringNotNullOrEmptyConverter x:Key="HasText" />
+            <toolkit:IsStringNullOrEmptyConverter x:Key="NoText" />
 
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="24"
+            MaximumWidthRequest="{StaticResource ProfileMaxWidth}"
+            VerticalOptions="Center">
+
+            <Label
+                Text="BismiIllah Ar-Rahmaan Ar-Raheem"
+                TextColor="{StaticResource ProfileGold}"
+                FontSize="16"
+                HorizontalTextAlignment="Center"
+                HorizontalOptions="Center" />
+
+            <!--<Image
+            Source="{Binding **ImageUrl**}"
+            HeightRequest="300"
+            WidthRequest="300"/>
+            -->
+
+            <!-- Avatar: gold ring around the logo placeholder (until profile images exist) -->
+            <Border
+                WidthRequest="{StaticResource AvatarSize}"
+                HeightRequest="{StaticResource AvatarSize}"
+                HorizontalOptions="Center"
+                BackgroundColor="{StaticResource ProfileSurface}"
+                Stroke="{StaticResource ProfileGold}"
+                StrokeThickness="2"
+                StrokeShape="Ellipse"
+                Padding="22">
+                <Image
+                    Source="noor_logo.png"
+                    Aspect="AspectFit"
+                    Opacity="0.6"
+                    SemanticProperties.Description="Profile picture placeholder" />
+            </Border>
+
+            <!-- Profile card -->
+            <Border
+                BackgroundColor="{StaticResource ProfileSurface}"
+                Stroke="{StaticResource ProfileBorder}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 18"
+                Padding="20,18">
+
+                <VerticalStackLayout Spacing="6">
+
+                    <Label
+                        Text="Name"
+                        TextColor="{StaticResource ProfileMuted}"
+                        FontSize="13"
+                        FontAttributes="Bold" />
+
+                    <Label
+                        Text="{Binding AdminName}"
+                        IsVisible="{Binding AdminName, Converter={StaticResource HasText}}"
+                        TextColor="{StaticResource ProfileText}"
+                        FontSize="22"
+                        FontAttributes="Bold"
+                        LineBreakMode="TailTruncation"
+                        SemanticProperties.HeadingLevel="Level1" />
+
+                    <!-- Empty state: no name loaded (not signed in, or no profile yet) -->
+                    <Label
+                        Text="No profile name yet"
+                        IsVisible="{Binding AdminName, Converter={StaticResource NoText}}"
+                        TextColor="{StaticResource ProfileMuted}"
+                        FontSize="16"
+                        FontAttributes="Italic" />
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
 
 </ContentPage>
