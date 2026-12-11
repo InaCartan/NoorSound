@@ -465,6 +465,14 @@
                                                 <RoundRectangle CornerRadius="8" />
                                             </Border.StrokeShape>
 
+                                            <Grid>
+
+                                            <!-- Faint 8-point star pattern behind the big star (Resources/Images/pattern_girih.svg) -->
+                                            <Image Source="pattern_girih.png"
+                                                   Aspect="AspectFill"
+                                                   Opacity="0.08"
+                                                   InputTransparent="True" />
+
                                             <Grid HorizontalOptions="Center" VerticalOptions="Center" Scale="{StaticResource StarScale}">
                                                 <Ellipse WidthRequest="104" HeightRequest="104"
                                                          HorizontalOptions="Center" VerticalOptions="Center"
@@ -478,6 +486,7 @@
                                                 <Ellipse WidthRequest="8" HeightRequest="8"
                                                          HorizontalOptions="Center" VerticalOptions="Center"
                                                          Fill="{StaticResource HomeGold}" />
+                                            </Grid>
                                             </Grid>
                                         </Border>
 
