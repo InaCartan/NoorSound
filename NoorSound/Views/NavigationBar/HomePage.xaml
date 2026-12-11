@@ -213,6 +213,15 @@
                                                   CommandParameter="{Binding FeaturedAudio}" />
                         </Border.GestureRecognizers>
 
+                        <Grid>
+
+                        <!-- Faint 8-point star pattern behind the banner (Resources/Images/pattern_girih.svg) -->
+                        <Image Source="pattern_girih.png"
+                               Aspect="AspectFill"
+                               Opacity="0.08"
+                               Margin="-14"
+                               InputTransparent="True" />
+
                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
 
                             <!-- Cover (logo placeholder shows when there is no image) -->
@@ -271,6 +280,7 @@
                                            FontAttributes="Bold" />
                                 </Border>
                             </Grid>
+                        </Grid>
                         </Grid>
                     </Border>
 
