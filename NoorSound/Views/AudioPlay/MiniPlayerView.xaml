@@ -16,7 +16,9 @@
             HeightRequest="56"
             BackgroundColor="{StaticResource BgElevated}"
             Stroke="{StaticResource BorderGold}"
-            StrokeThickness="1">
+            StrokeThickness="1"
+            SemanticProperties.Description="{Binding CurrentAudio.AudioName, StringFormat='Now playing: {0}'}"
+            SemanticProperties.Hint="Opens the full player">
 
         <Border.StrokeShape>
             <RoundRectangle CornerRadius="16" />
@@ -35,8 +37,9 @@
                   ColumnSpacing="10"
                   Padding="8,0,4,0">
 
-                <!-- Cover -->
+                <!-- Cover (decorative: hidden from screen readers, the title is read instead) -->
                 <Border Grid.Column="0"
+                        AutomationProperties.IsInAccessibleTree="False"
                         WidthRequest="40"
                         HeightRequest="40"
                         StrokeThickness="0"
@@ -82,11 +85,21 @@
                              Padding="10"
                              BackgroundColor="Transparent"
                              VerticalOptions="Center"
-                             SemanticProperties.Description="Play or pause" />
+                             SemanticProperties.Description="Play">
+                    <!-- Screen readers say what the button will do right now -->
+                    <ImageButton.Triggers>
+                        <DataTrigger TargetType="ImageButton"
+                                     Binding="{Binding IsPlaying}"
+                                     Value="True">
+                            <Setter Property="SemanticProperties.Description" Value="Pause" />
+                        </DataTrigger>
+                    </ImageButton.Triggers>
+                </ImageButton>
             </Grid>
 
             <!-- Thin progress line at the bottom -->
             <ProgressBar Grid.Row="1"
+                         SemanticProperties.Description="Playback progress"
                          Progress="{Binding Progress}"
                          ProgressColor="{StaticResource Gold}"
                          BackgroundColor="{StaticResource TrackBg}"
