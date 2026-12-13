@@ -14,11 +14,12 @@
     <Border Margin="8,4,8,8"
             Padding="0"
             HeightRequest="56"
-            BackgroundColor="#2A261B"
-            StrokeThickness="0">
+            BackgroundColor="{StaticResource BgElevated}"
+            Stroke="{StaticResource BorderGold}"
+            StrokeThickness="1">
 
         <Border.StrokeShape>
-            <RoundRectangle CornerRadius="10" />
+            <RoundRectangle CornerRadius="16" />
         </Border.StrokeShape>
 
         <!-- Tap anywhere on the mini player to open the full player -->
@@ -39,10 +40,10 @@
                         WidthRequest="40"
                         HeightRequest="40"
                         StrokeThickness="0"
-                        BackgroundColor="#1B1913"
+                        BackgroundColor="{StaticResource BgSurface}"
                         VerticalOptions="Center">
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="6" />
+                        <RoundRectangle CornerRadius="8" />
                     </Border.StrokeShape>
                     <!-- Logo placeholder shows through when the audio has no image -->
                     <Grid>
@@ -60,13 +61,13 @@
                 <!-- Title + uploader -->
                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
                     <Label Text="{Binding CurrentAudio.AudioName}"
-                           TextColor="#F4F0E6"
+                           TextColor="{StaticResource TextPrimary}"
                            FontSize="13"
                            FontAttributes="Bold"
                            LineBreakMode="TailTruncation"
                            MaxLines="1" />
                     <Label Text="{Binding CurrentAudio.Admin.Name}"
-                           TextColor="#A39B86"
+                           TextColor="{StaticResource TextMuted}"
                            FontSize="12"
                            LineBreakMode="TailTruncation"
                            MaxLines="1" />
@@ -87,8 +88,8 @@
             <!-- Thin progress line at the bottom -->
             <ProgressBar Grid.Row="1"
                          Progress="{Binding Progress}"
-                         ProgressColor="#E3BD5A"
-                         BackgroundColor="#4A4430"
+                         ProgressColor="{StaticResource Gold}"
+                         BackgroundColor="{StaticResource TrackBg}"
                          HeightRequest="2" />
         </Grid>
     </Border>

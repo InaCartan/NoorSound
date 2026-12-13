@@ -7,15 +7,8 @@
              xmlns:viewmodel="clr-namespace:NoorSound.ViewModels.AudioPlay"
              x:DataType="viewmodel:AudioPlayerViewModel"
 
-             Title="">
-
-    <!-- Dark green fading into black, like the mockup -->
-    <ContentPage.Background>
-        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#16302F" Offset="0.0" />
-            <GradientStop Color="#0F0E0B" Offset="0.62" />
-        </LinearGradientBrush>
-    </ContentPage.Background>
+             Title=""
+             Background="{StaticResource PlayerBrush}">
 
     <!-- The audio itself is played by PlayerService (its MediaElement lives on HomePage),
          so this page only shows the state and has the controls. -->
@@ -23,16 +16,15 @@
         <VerticalStackLayout Padding="24,8,24,24" Spacing="20">
 
             <Label Text="بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
-                   TextColor="#E3BD5A"
-                   FontSize="26"
-                   HorizontalOptions="Center" />
+                   Style="{StaticResource ArabicText}" />
 
             <!-- Cover -->
             <Border HeightRequest="320"
-                    StrokeThickness="0"
-                    BackgroundColor="#1B1913">
+                    StrokeThickness="1"
+                    Stroke="{StaticResource BorderGold}"
+                    BackgroundColor="{StaticResource BgSurface}">
                 <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="14" />
+                    <RoundRectangle CornerRadius="24" />
                 </Border.StrokeShape>
                 <!-- Logo placeholder shows through when the audio has no image -->
                 <Grid>
@@ -50,13 +42,13 @@
             <!-- Title + uploader -->
             <VerticalStackLayout Spacing="2">
                 <Label Text="{Binding CurrentAudio.AudioName}"
-                       TextColor="#F4F0E6"
-                       FontSize="24"
-                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}"
+                       FontFamily="SerifSemibold"
+                       FontSize="26"
                        LineBreakMode="TailTruncation"
                        MaxLines="2" />
                 <Label Text="{Binding CurrentAudio.Admin.Name}"
-                       TextColor="#A39B86"
+                       TextColor="{StaticResource TextMuted}"
                        FontSize="15" />
             </VerticalStackLayout>
 
@@ -66,20 +58,20 @@
                         Minimum="0"
                         Maximum="1"
                         Value="{Binding Progress, Mode=OneWay}"
-                        MinimumTrackColor="#E3BD5A"
-                        MaximumTrackColor="#3A3526"
-                        ThumbColor="#E3BD5A"
+                        MinimumTrackColor="{StaticResource Gold}"
+                        MaximumTrackColor="{StaticResource TrackBg}"
+                        ThumbColor="{StaticResource Gold}"
                         DragStarted="OnDragStarted"
                         DragCompleted="OnDragCompleted" />
 
                 <Grid ColumnDefinitions="*,*">
                     <Label Grid.Column="0"
                            Text="{Binding PositionText}"
-                           TextColor="#A39B86"
+                           TextColor="{StaticResource TextMuted}"
                            FontSize="12" />
                     <Label Grid.Column="1"
                            Text="{Binding DurationText}"
-                           TextColor="#A39B86"
+                           TextColor="{StaticResource TextMuted}"
                            FontSize="12"
                            HorizontalOptions="End" />
                 </Grid>
@@ -88,12 +80,7 @@
             <!-- Play / pause -->
             <ImageButton Source="{Binding PlayPauseDarkIcon}"
                          Command="{Binding TogglePlayPauseCommand}"
-                         WidthRequest="68"
-                         HeightRequest="68"
-                         CornerRadius="34"
-                         Padding="18"
-                         BackgroundColor="#E3BD5A"
-                         HorizontalOptions="Center"
+                         Style="{StaticResource GoldPlayButton}"
                          SemanticProperties.Description="Play or pause" />
 
         </VerticalStackLayout>

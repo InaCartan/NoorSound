@@ -10,10 +10,10 @@
     xmlns:auth="clr-namespace:NoorSound.Views.Auth"
     
     Shell.FlyoutBehavior="Disabled"
-    Shell.TabBarBackgroundColor="#0F0E0B"
-    Shell.TabBarForegroundColor="#E3BD5A"
-    Shell.TabBarTitleColor="#E3BD5A"
-    Shell.TabBarUnselectedColor="#8F8873"
+    Shell.TabBarBackgroundColor="{StaticResource BgBase}"
+    Shell.TabBarForegroundColor="{StaticResource Gold}"
+    Shell.TabBarTitleColor="{StaticResource Gold}"
+    Shell.TabBarUnselectedColor="{StaticResource TextMuted}"
     
     Title="NoorSound">
 

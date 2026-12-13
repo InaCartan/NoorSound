@@ -8,36 +8,20 @@
              xmlns:playlist="clr-namespace:NoorSound.Models.Playlist"
 			 xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              Title="LibraryPage"
-             BackgroundColor="#0F0E0B"
+             BackgroundColor="{StaticResource BgBase}"
              ControlTemplate="{StaticResource PageWithMiniPlayer}">
 
     <ContentPage.Resources>
         <ResourceDictionary>
 
-            <!-- Colors (gold / dark theme, same as HomePage) -->
-            <Color x:Key="LibSurface">#1B1913</Color>
-            <Color x:Key="LibText">#F4F0E6</Color>
-            <Color x:Key="LibMuted">#A39B86</Color>
-            <Color x:Key="LibGold">#E3BD5A</Color>
-            <Color x:Key="LibBorder">#3A3018</Color>
 
             <!-- Text styles -->
-            <Style x:Key="LibPageTitle" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource LibGold}" />
-                <Setter Property="FontSize" Value="24" />
-                <Setter Property="FontAttributes" Value="Bold" />
-                <Setter Property="CharacterSpacing" Value="0.5" />
-                <Setter Property="VerticalOptions" Value="Center" />
-            </Style>
+            <Style x:Key="LibPageTitle" TargetType="Label" BasedOn="{StaticResource PageTitle}" />
 
-            <Style x:Key="LibShelfTitle" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource LibText}" />
-                <Setter Property="FontSize" Value="20" />
-                <Setter Property="FontAttributes" Value="Bold" />
-            </Style>
+            <Style x:Key="LibShelfTitle" TargetType="Label" BasedOn="{StaticResource SectionHeading}" />
 
             <Style x:Key="LibCardTitle" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource LibText}" />
+                <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
                 <Setter Property="FontSize" Value="14" />
                 <Setter Property="FontAttributes" Value="Bold" />
                 <Setter Property="LineBreakMode" Value="TailTruncation" />
@@ -45,23 +29,17 @@
             </Style>
 
             <Style x:Key="LibCardSubtitle" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource LibMuted}" />
+                <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
                 <Setter Property="FontSize" Value="12" />
                 <Setter Property="LineBreakMode" Value="TailTruncation" />
                 <Setter Property="MaxLines" Value="1" />
             </Style>
 
             <Style x:Key="LibEmptyText" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource LibMuted}" />
+                <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
                 <Setter Property="FontSize" Value="14" />
                 <Setter Property="VerticalOptions" Value="Center" />
             </Style>
-
-            <!-- Warm dark gold gradient for playlist covers (matches HomePage) -->
-            <LinearGradientBrush x:Key="LibPlaylistCoverBrush" StartPoint="0,0" EndPoint="1,1">
-                <GradientStop Color="#2E2614" Offset="0.0" />
-                <GradientStop Color="#16130C" Offset="1.0" />
-            </LinearGradientBrush>
 
             <!-- Shown behind cover images; visible only when an audio has no image -->
             <Style x:Key="LibCoverPlaceholder" TargetType="Image">
@@ -118,7 +96,7 @@
 
                 <Button
                     Grid.Column="1"
-                    BackgroundColor="{StaticResource LibGold}"
+                    BackgroundColor="{StaticResource Gold}"
                     Command="{Binding NavToAddAudioPageCommand}"
                     CornerRadius="20"
                     FontAttributes="Bold"
@@ -126,13 +104,13 @@
                     HeightRequest="40"
                     Padding="16,0"
                     Text="+ Audio"
-                    TextColor="#0F0E0B"
+                    TextColor="{StaticResource BgBase}"
                     SemanticProperties.Description="Add a new audio" />
 
                 <Button
                     Grid.Column="2"
                     BackgroundColor="Transparent"
-                    BorderColor="{StaticResource LibGold}"
+                    BorderColor="{StaticResource Gold}"
                     BorderWidth="1.5"
                     Command="{Binding NavToAddPlaylistPageCommand}"
                     CornerRadius="20"
@@ -141,7 +119,7 @@
                     HeightRequest="40"
                     Padding="16,0"
                     Text="+ Playlist"
-                    TextColor="{StaticResource LibGold}"
+                    TextColor="{StaticResource Gold}"
                     SemanticProperties.Description="Create a new playlist" />
             </Grid>
 
@@ -186,7 +164,7 @@
                                     WidthRequest="{StaticResource LibPlaylistSize}"
                                     HeightRequest="{StaticResource LibPlaylistSize}"
                                     StrokeThickness="0"
-                                    Background="{StaticResource LibPlaylistCoverBrush}">
+                                    Background="{StaticResource CoverBrush}">
                                     <Border.StrokeShape>
                                         <RoundRectangle CornerRadius="8" />
                                     </Border.StrokeShape>
@@ -194,16 +172,16 @@
                                     <Grid HorizontalOptions="Center" VerticalOptions="Center">
                                         <Ellipse WidthRequest="104" HeightRequest="104"
                                                  HorizontalOptions="Center" VerticalOptions="Center"
-                                                 Stroke="{StaticResource LibGold}" StrokeThickness="1" />
+                                                 Stroke="{StaticResource Gold}" StrokeThickness="1" />
                                         <Rectangle WidthRequest="66" HeightRequest="66"
                                                    HorizontalOptions="Center" VerticalOptions="Center"
-                                                   Stroke="{StaticResource LibGold}" StrokeThickness="1.6" />
+                                                   Stroke="{StaticResource Gold}" StrokeThickness="1.6" />
                                         <Rectangle WidthRequest="66" HeightRequest="66" Rotation="45"
                                                    HorizontalOptions="Center" VerticalOptions="Center"
-                                                   Stroke="{StaticResource LibGold}" StrokeThickness="1.6" />
+                                                   Stroke="{StaticResource Gold}" StrokeThickness="1.6" />
                                         <Ellipse WidthRequest="8" HeightRequest="8"
                                                  HorizontalOptions="Center" VerticalOptions="Center"
-                                                 Fill="{StaticResource LibGold}" />
+                                                 Fill="{StaticResource Gold}" />
                                     </Grid>
                                 </Border>
 
@@ -242,8 +220,8 @@
                         <DataTemplate x:DataType="audio:Audio">
                             <Border
                                 Padding="10"
-                                BackgroundColor="{StaticResource LibSurface}"
-                                Stroke="{StaticResource LibBorder}"
+                                BackgroundColor="{StaticResource BgSurface}"
+                                Stroke="{StaticResource BorderGold}"
                                 StrokeThickness="1"
                                 WidthRequest="{StaticResource LibAudioWidth}"
                                 VerticalOptions="Start">
@@ -259,7 +237,7 @@
                                         Grid.Row="0"
                                         HeightRequest="{StaticResource LibAudioCover}"
                                         StrokeThickness="0"
-                                        BackgroundColor="#0F0E0B">
+                                        BackgroundColor="{StaticResource BgBase}">
                                         <Border.StrokeShape>
                                             <RoundRectangle CornerRadius="8" />
                                         </Border.StrokeShape>
@@ -287,7 +265,7 @@
                                         Grid.Row="3"
                                         Margin="0,8,0,0"
                                         BackgroundColor="Transparent"
-                                        BorderColor="#7A3B2E"
+                                        BorderColor="{StaticResource DangerBorder}"
                                         BorderWidth="1"
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:LibraryViewModel}}, Path=DeleteAudioCommand}"
                                         CommandParameter="{Binding .}"
@@ -296,7 +274,7 @@
                                         HeightRequest="34"
                                         Padding="0"
                                         Text="Delete"
-                                        TextColor="#E08A74"
+                                        TextColor="{StaticResource Danger}"
                                         SemanticProperties.Description="{Binding AudioName, StringFormat='Delete {0}'}" />
                                 </Grid>
                             </Border>

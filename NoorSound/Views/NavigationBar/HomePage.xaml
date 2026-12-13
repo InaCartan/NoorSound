@@ -10,7 +10,7 @@
              x:Class="NoorSound.Views.NavigationBar.HomePage"
              x:Name="homePage"
              Title="Home"
-             BackgroundColor="#0F0E0B"
+             BackgroundColor="{StaticResource BgBase}"
              Shell.NavBarIsVisible="False"
              SafeAreaEdges="Container"
              ControlTemplate="{StaticResource PageWithMiniPlayer}"
@@ -24,21 +24,11 @@
     <ContentPage.Resources>
         <ResourceDictionary>
 
-            <!-- Colors (gold / dark theme) -->
-            <Color x:Key="HomeSurface">#1B1913</Color>
-            <Color x:Key="HomeText">#F4F0E6</Color>
-            <Color x:Key="HomeMuted">#A39B86</Color>
-            <Color x:Key="HomeGold">#E3BD5A</Color>
-
             <!-- Text styles -->
-            <Style x:Key="ShelfTitle" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource HomeText}" />
-                <Setter Property="FontSize" Value="20" />
-                <Setter Property="FontAttributes" Value="Bold" />
-            </Style>
+            <Style x:Key="ShelfTitle" TargetType="Label" BasedOn="{StaticResource SectionHeading}" />
 
             <Style x:Key="CardTitle" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource HomeText}" />
+                <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
                 <Setter Property="FontSize" Value="14" />
                 <Setter Property="FontAttributes" Value="Bold" />
                 <Setter Property="LineBreakMode" Value="TailTruncation" />
@@ -46,23 +36,17 @@
             </Style>
 
             <Style x:Key="CardSubtitle" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource HomeMuted}" />
+                <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
                 <Setter Property="FontSize" Value="12" />
                 <Setter Property="LineBreakMode" Value="TailTruncation" />
                 <Setter Property="MaxLines" Value="1" />
             </Style>
 
             <Style x:Key="EmptyText" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource HomeMuted}" />
+                <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
                 <Setter Property="FontSize" Value="14" />
                 <Setter Property="VerticalOptions" Value="Center" />
             </Style>
-
-            <!-- Warm dark gold gradient for playlist covers (matches the gold / dark theme) -->
-            <LinearGradientBrush x:Key="PlaylistCoverBrush" StartPoint="0,0" EndPoint="1,1">
-                <GradientStop Color="#2E2614" Offset="0.0" />
-                <GradientStop Color="#16130C" Offset="1.0" />
-            </LinearGradientBrush>
 
             <!-- Shown behind cover images; visible only when an audio has no image -->
             <Style x:Key="CoverPlaceholder" TargetType="Image">
@@ -107,17 +91,10 @@
             <toolkit:IntToBoolConverter x:Key="IntToBool" />
             <toolkit:IsNotNullConverter x:Key="IsNotNull" />
 
-            <!-- Featured banner background: warm gold glow fading into the dark page -->
-            <LinearGradientBrush x:Key="FeaturedBrush" StartPoint="0,0" EndPoint="1,1">
-                <GradientStop Color="#4A3B17" Offset="0.0" />
-                <GradientStop Color="#241D10" Offset="0.55" />
-                <GradientStop Color="#15120C" Offset="1.0" />
-            </LinearGradientBrush>
-
             <!-- Gold "See all ›" link on the right of each section title -->
             <Style x:Key="SeeAllLink" TargetType="Label">
                 <Setter Property="Text" Value="See all ›" />
-                <Setter Property="TextColor" Value="{StaticResource HomeGold}" />
+                <Setter Property="TextColor" Value="{StaticResource Gold}" />
                 <Setter Property="FontSize" Value="14" />
                 <Setter Property="FontAttributes" Value="Bold" />
                 <Setter Property="VerticalOptions" Value="Center" />
@@ -146,7 +123,7 @@
         <!-- Pull down to refresh -->
         <RefreshView Command="{Binding RefreshCommand}"
                      IsRefreshing="{Binding IsRefreshing}"
-                     RefreshColor="{StaticResource HomeGold}"
+                     RefreshColor="{StaticResource Gold}"
                      BackgroundColor="Transparent">
 
             <ScrollView VerticalScrollBarVisibility="Never">
@@ -174,9 +151,9 @@
                             </Border>
 
                             <Label Text="NoorSound"
-                                   TextColor="{StaticResource HomeGold}"
-                                   FontSize="24"
-                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gold}"
+                                   FontFamily="SerifBold"
+                                   FontSize="26"
                                    CharacterSpacing="0.5"
                                    VerticalOptions="Center"
                                    SemanticProperties.HeadingLevel="Level1" />
@@ -188,7 +165,7 @@
                                      HeightRequest="44"
                                      CornerRadius="22"
                                      Padding="10"
-                                     BackgroundColor="{StaticResource HomeSurface}"
+                                     BackgroundColor="{StaticResource BgSurface}"
                                      Command="{Binding NavProfilePageCommand}"
                                      SemanticProperties.Description="Profile" />
                     </Grid>
@@ -198,7 +175,7 @@
                     <Border HeightRequest="{StaticResource BannerHeight}"
                             Padding="14"
                             StrokeThickness="1"
-                            Stroke="#3A3018"
+                            Stroke="{StaticResource BorderGold}"
                             Background="{StaticResource FeaturedBrush}"
                             Style="{StaticResource TappableCard}"
                             IsVisible="{Binding FeaturedAudio, Converter={StaticResource IsNotNull}}">
@@ -230,7 +207,7 @@
                                     HeightRequest="{StaticResource BannerCover}"
                                     StrokeThickness="0"
                                     VerticalOptions="Center"
-                                    BackgroundColor="{StaticResource HomeSurface}">
+                                    BackgroundColor="{StaticResource BgSurface}">
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="10" />
                                 </Border.StrokeShape>
@@ -247,14 +224,14 @@
 
                                 <Label Grid.Row="0"
                                        Text="FEATURED"
-                                       TextColor="{StaticResource HomeGold}"
+                                       TextColor="{StaticResource Gold}"
                                        FontSize="11"
                                        FontAttributes="Bold"
                                        CharacterSpacing="1.5" />
 
                                 <Label Grid.Row="1"
                                        Text="{Binding FeaturedAudio.AudioName}"
-                                       TextColor="{StaticResource HomeText}"
+                                       TextColor="{StaticResource TextPrimary}"
                                        FontSize="18"
                                        FontAttributes="Bold"
                                        LineBreakMode="TailTruncation"
@@ -269,13 +246,13 @@
                                         HorizontalOptions="Start"
                                         Padding="16,8"
                                         StrokeThickness="0"
-                                        BackgroundColor="{StaticResource HomeGold}"
+                                        BackgroundColor="{StaticResource Gold}"
                                         SemanticProperties.Description="Play featured audio">
                                     <Border.StrokeShape>
                                         <RoundRectangle CornerRadius="18" />
                                     </Border.StrokeShape>
                                     <Label Text="▶  Play"
-                                           TextColor="#0F0E0B"
+                                           TextColor="{StaticResource BgBase}"
                                            FontSize="14"
                                            FontAttributes="Bold" />
                                 </Border>
@@ -310,7 +287,7 @@
                                         Padding="0"
                                         StrokeThickness="0"
                                         Style="{StaticResource TappableCard}"
-                                        BackgroundColor="{StaticResource HomeSurface}">
+                                        BackgroundColor="{StaticResource BgSurface}">
 
                                     <Border.StrokeShape>
                                         <RoundRectangle CornerRadius="8" />
@@ -327,7 +304,7 @@
                                         <Grid Grid.Column="0"
                                               WidthRequest="56"
                                               HeightRequest="56"
-                                              BackgroundColor="{StaticResource HomeSurface}">
+                                              BackgroundColor="{StaticResource BgSurface}">
                                             <Image Style="{StaticResource CoverPlaceholder}"
                                                    WidthRequest="28"
                                                    HeightRequest="28" />
@@ -339,7 +316,7 @@
 
                                         <Label Grid.Column="1"
                                                Text="{Binding AudioName}"
-                                               TextColor="{StaticResource HomeText}"
+                                               TextColor="{StaticResource TextPrimary}"
                                                FontSize="13"
                                                FontAttributes="Bold"
                                                LineBreakMode="TailTruncation"
@@ -394,7 +371,7 @@
                                         <Border WidthRequest="{StaticResource CardSize}"
                                                 HeightRequest="{StaticResource CardSize}"
                                                 StrokeThickness="0"
-                                                BackgroundColor="{StaticResource HomeSurface}">
+                                                BackgroundColor="{StaticResource BgSurface}">
                                             <Border.StrokeShape>
                                                 <RoundRectangle CornerRadius="8" />
                                             </Border.StrokeShape>
@@ -460,7 +437,7 @@
                                         <Border WidthRequest="{StaticResource CardSize}"
                                                 HeightRequest="{StaticResource CardSize}"
                                                 StrokeThickness="0"
-                                                Background="{StaticResource PlaylistCoverBrush}">
+                                                Background="{StaticResource CoverBrush}">
                                             <Border.StrokeShape>
                                                 <RoundRectangle CornerRadius="8" />
                                             </Border.StrokeShape>
@@ -476,16 +453,16 @@
                                             <Grid HorizontalOptions="Center" VerticalOptions="Center" Scale="{StaticResource StarScale}">
                                                 <Ellipse WidthRequest="104" HeightRequest="104"
                                                          HorizontalOptions="Center" VerticalOptions="Center"
-                                                         Stroke="{StaticResource HomeGold}" StrokeThickness="1" />
+                                                         Stroke="{StaticResource Gold}" StrokeThickness="1" />
                                                 <Rectangle WidthRequest="66" HeightRequest="66"
                                                            HorizontalOptions="Center" VerticalOptions="Center"
-                                                           Stroke="{StaticResource HomeGold}" StrokeThickness="1.6" />
+                                                           Stroke="{StaticResource Gold}" StrokeThickness="1.6" />
                                                 <Rectangle WidthRequest="66" HeightRequest="66" Rotation="45"
                                                            HorizontalOptions="Center" VerticalOptions="Center"
-                                                           Stroke="{StaticResource HomeGold}" StrokeThickness="1.6" />
+                                                           Stroke="{StaticResource Gold}" StrokeThickness="1.6" />
                                                 <Ellipse WidthRequest="8" HeightRequest="8"
                                                          HorizontalOptions="Center" VerticalOptions="Center"
-                                                         Fill="{StaticResource HomeGold}" />
+                                                         Fill="{StaticResource Gold}" />
                                             </Grid>
                                             </Grid>
                                         </Border>
