@@ -44,7 +44,17 @@
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="6" />
                     </Border.StrokeShape>
-                    <Image Source="{Binding CurrentAudio.ImageUrl}" Aspect="AspectFill" />
+                    <!-- Logo placeholder shows through when the audio has no image -->
+                    <Grid>
+                        <Image Source="noor_logo.png"
+                               Aspect="AspectFit"
+                               Opacity="0.35"
+                               WidthRequest="24"
+                               HeightRequest="24"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                        <Image Source="{Binding CurrentAudio.ImageUrl}" Aspect="AspectFill" />
+                    </Grid>
                 </Border>
 
                 <!-- Title + uploader -->
