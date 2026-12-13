@@ -12,18 +12,12 @@
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              
              x:Class="NoorSound.Views.AudioPlay.AddAudioPage"
-             BackgroundColor="#0F0E0B"
+             BackgroundColor="{StaticResource BgBase}"
              Title="Add Audio">
 
     <ContentPage.Resources>
         <ResourceDictionary>
 
-            <!-- Colors (gold / dark theme, same as HomePage) -->
-            <Color x:Key="AddAudioSurface">#1B1913</Color>
-            <Color x:Key="AddAudioBorder">#2E2A20</Color>
-            <Color x:Key="AddAudioText">#F4F0E6</Color>
-            <Color x:Key="AddAudioMuted">#A39B86</Color>
-            <Color x:Key="AddAudioGold">#E3BD5A</Color>
 
             <!-- Shows the logo placeholder while no cover image has been picked -->
             <toolkit:IsStringNullOrEmptyConverter x:Key="StringIsEmptyConverter" />
@@ -32,58 +26,6 @@
             <x:Double x:Key="FormMaxWidth">560</x:Double>
             <OnIdiom x:Key="PagePadding" x:TypeArguments="Thickness" Default="20,16" Desktop="32,24" />
             <OnIdiom x:Key="CoverSize" x:TypeArguments="x:Double" Default="140" Desktop="168" />
-
-            <Style x:Key="FieldLabel" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource AddAudioMuted}" />
-                <Setter Property="FontSize" Value="13" />
-                <Setter Property="FontAttributes" Value="Bold" />
-            </Style>
-
-            <!-- Rounded surface around each Entry -->
-            <Style x:Key="FieldBox" TargetType="Border">
-                <Setter Property="BackgroundColor" Value="{StaticResource AddAudioSurface}" />
-                <Setter Property="Stroke" Value="{StaticResource AddAudioBorder}" />
-                <Setter Property="StrokeThickness" Value="1" />
-                <Setter Property="StrokeShape" Value="RoundRectangle 14" />
-                <Setter Property="Padding" Value="14,2" />
-            </Style>
-
-            <Style x:Key="FieldEntry" TargetType="controls:BorderlessEntry">
-                <Setter Property="TextColor" Value="{StaticResource AddAudioText}" />
-                <Setter Property="PlaceholderColor" Value="#6E6757" />
-                <Setter Property="BackgroundColor" Value="Transparent" />
-                <Setter Property="FontSize" Value="15" />
-            </Style>
-
-            <!-- Card that groups a section (cover / audio file) -->
-            <Style x:Key="SectionCard" TargetType="Border">
-                <Setter Property="BackgroundColor" Value="{StaticResource AddAudioSurface}" />
-                <Setter Property="Stroke" Value="{StaticResource AddAudioBorder}" />
-                <Setter Property="StrokeThickness" Value="1" />
-                <Setter Property="StrokeShape" Value="RoundRectangle 16" />
-                <Setter Property="Padding" Value="16" />
-            </Style>
-
-            <!-- Outlined gold button for secondary actions (pick files) -->
-            <Style x:Key="SecondaryButton" TargetType="Button">
-                <Setter Property="BackgroundColor" Value="Transparent" />
-                <Setter Property="BorderColor" Value="{StaticResource AddAudioGold}" />
-                <Setter Property="BorderWidth" Value="1" />
-                <Setter Property="TextColor" Value="{StaticResource AddAudioGold}" />
-                <Setter Property="CornerRadius" Value="22" />
-                <Setter Property="HeightRequest" Value="44" />
-                <Setter Property="FontSize" Value="14" />
-            </Style>
-
-            <!-- Filled gold button for the main action -->
-            <Style x:Key="PrimaryButton" TargetType="Button">
-                <Setter Property="BackgroundColor" Value="{StaticResource AddAudioGold}" />
-                <Setter Property="TextColor" Value="#0F0E0B" />
-                <Setter Property="CornerRadius" Value="25" />
-                <Setter Property="HeightRequest" Value="50" />
-                <Setter Property="FontAttributes" Value="Bold" />
-                <Setter Property="FontSize" Value="16" />
-            </Style>
 
         </ResourceDictionary>
     </ContentPage.Resources>
@@ -98,10 +40,10 @@
                 <BoxView WidthRequest="4"
                          HeightRequest="24"
                          CornerRadius="2"
-                         Color="{StaticResource AddAudioGold}"
+                         Color="{StaticResource Gold}"
                          VerticalOptions="Center" />
                 <Label Text="New audio"
-                       TextColor="{StaticResource AddAudioText}"
+                       TextColor="{StaticResource TextPrimary}"
                        FontSize="{OnIdiom Default=22, Desktop=26}"
                        FontAttributes="Bold"
                        VerticalOptions="Center"
@@ -129,8 +71,8 @@
                     <!-- Square cover preview; logo placeholder until an image is picked -->
                     <Border WidthRequest="{StaticResource CoverSize}"
                             HeightRequest="{StaticResource CoverSize}"
-                            BackgroundColor="#0F0E0B"
-                            Stroke="{StaticResource AddAudioBorder}"
+                            BackgroundColor="{StaticResource BgBase}"
+                            Stroke="{StaticResource BorderGold}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 14"
                             HorizontalOptions="Center">
@@ -166,11 +108,11 @@
 
                     <Label Text="No file selected yet"
                            FontSize="13"
-                           TextColor="{StaticResource AddAudioMuted}"
+                           TextColor="{StaticResource TextMuted}"
                            IsVisible="{Binding NewAudioUrl, Converter={StaticResource StringIsEmptyConverter}}" />
                     <Label Text="{Binding NewAudioUrl}"
                            FontSize="12"
-                           TextColor="{StaticResource AddAudioGold}"
+                           TextColor="{StaticResource Gold}"
                            LineBreakMode="TailTruncation"
                            IsVisible="{Binding NewAudioUrl, Converter={StaticResource StringToBoolConverter}}" />
 
@@ -189,7 +131,7 @@
 
             <ActivityIndicator IsRunning="{Binding IsBusy}"
                                IsVisible="{Binding IsBusy}"
-                               Color="{StaticResource AddAudioGold}"
+                               Color="{StaticResource Gold}"
                                HorizontalOptions="Center" />
 
         </VerticalStackLayout>

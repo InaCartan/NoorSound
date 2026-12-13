@@ -19,18 +19,12 @@
           TranslationY="3000"
           RowDefinitions="Auto,Auto,*,Auto,Auto,Auto"
           RowSpacing="16"
-          Padding="24,0,24,24">
-
-        <Grid.Background>
-            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                <GradientStop Color="#16302F" Offset="0.0" />
-                <GradientStop Color="#0F0E0B" Offset="0.62" />
-            </LinearGradientBrush>
-        </Grid.Background>
+          Padding="24,0,24,24"
+          Background="{StaticResource PlayerBrush}">
 
         <!-- Top row: handle in the middle, close button on the right -->
         <Grid Grid.Row="0" HeightRequest="44">
-            <BoxView WidthRequest="40" HeightRequest="4" CornerRadius="2" Color="#6B6450"
+            <BoxView WidthRequest="40" HeightRequest="4" CornerRadius="2" Color="{StaticResource TextFaint}"
              HorizontalOptions="Center" VerticalOptions="Center" />
 
             <ImageButton Source="ic_close_light.png"
@@ -42,11 +36,11 @@
         </Grid>
 
         <Label Grid.Row="1" Text="بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
-               TextColor="#E3BD5A" FontSize="24" HorizontalOptions="Center" />
+               Style="{StaticResource ArabicText}" FontSize="24" />
 
-        <Border Grid.Row="2" StrokeThickness="0" BackgroundColor="#1B1913">
+        <Border Grid.Row="2" StrokeThickness="1" Stroke="{StaticResource BorderGold}" BackgroundColor="{StaticResource BgSurface}">
             <Border.StrokeShape>
-                <RoundRectangle CornerRadius="14" />
+                <RoundRectangle CornerRadius="24" />
             </Border.StrokeShape>
             <!-- Logo placeholder shows through when the audio has no image -->
             <Grid>
@@ -58,27 +52,26 @@
         </Border>
 
         <VerticalStackLayout Grid.Row="3" Spacing="2">
-            <Label Text="{Binding CurrentAudio.AudioName}" TextColor="#F4F0E6" FontSize="24"
-                   FontAttributes="Bold" LineBreakMode="TailTruncation" MaxLines="2" />
-            <Label Text="{Binding CurrentAudio.Admin.Name}" TextColor="#A39B86" FontSize="15" />
+            <Label Text="{Binding CurrentAudio.AudioName}" TextColor="{StaticResource TextPrimary}" FontSize="26"
+                   FontFamily="SerifSemibold" LineBreakMode="TailTruncation" MaxLines="2" />
+            <Label Text="{Binding CurrentAudio.Admin.Name}" TextColor="{StaticResource TextMuted}" FontSize="15" />
         </VerticalStackLayout>
 
         <VerticalStackLayout Grid.Row="4" Spacing="0">
             <Slider x:Name="ProgressSlider" Minimum="0" Maximum="1"
                     Value="{Binding Progress, Mode=OneWay}"
-                    MinimumTrackColor="#E3BD5A" MaximumTrackColor="#3A3526" ThumbColor="#E3BD5A"
+                    MinimumTrackColor="{StaticResource Gold}" MaximumTrackColor="{StaticResource TrackBg}" ThumbColor="{StaticResource Gold}"
                     DragStarted="OnDragStarted" DragCompleted="OnDragCompleted" />
             <Grid ColumnDefinitions="*,*">
-                <Label Grid.Column="0" Text="{Binding PositionText}" TextColor="#A39B86" FontSize="12" />
-                <Label Grid.Column="1" Text="{Binding DurationText}" TextColor="#A39B86" FontSize="12"
+                <Label Grid.Column="0" Text="{Binding PositionText}" TextColor="{StaticResource TextMuted}" FontSize="12" />
+                <Label Grid.Column="1" Text="{Binding DurationText}" TextColor="{StaticResource TextMuted}" FontSize="12"
                        HorizontalOptions="End" />
             </Grid>
         </VerticalStackLayout>
 
         <ImageButton Grid.Row="5" Source="{Binding PlayPauseDarkIcon}"
                      Command="{Binding TogglePlayPauseCommand}"
-                     WidthRequest="68" HeightRequest="68" CornerRadius="34" Padding="18"
-                     BackgroundColor="#E3BD5A" HorizontalOptions="Center"
+                     Style="{StaticResource GoldPlayButton}"
                      SemanticProperties.Description="Play or pause" />
     </Grid>
 </ContentView>

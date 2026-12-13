@@ -11,36 +11,25 @@
              xmlns:playlist="clr-namespace:NoorSound.Models.Playlist"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:DataType="viewmodel:SearchViewModel"
-             BackgroundColor="#0F0E0B"
+             BackgroundColor="{StaticResource BgBase}"
              ControlTemplate="{StaticResource PageWithMiniPlayer}">
 
     <ContentPage.Resources>
         <ResourceDictionary>
 
-            <!-- Colors (gold / dark theme, same as HomePage) -->
-            <Color x:Key="SearchSurface">#1B1913</Color>
-            <Color x:Key="SearchText">#F4F0E6</Color>
-            <Color x:Key="SearchMuted">#A39B86</Color>
-            <Color x:Key="SearchGold">#E3BD5A</Color>
-            <Color x:Key="SearchBorder">#3A3018</Color>
 
-            <Style x:Key="SearchPageTitle" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource SearchGold}" />
-                <Setter Property="FontSize" Value="24" />
-                <Setter Property="FontAttributes" Value="Bold" />
-                <Setter Property="CharacterSpacing" Value="0.5" />
-            </Style>
+            <Style x:Key="SearchPageTitle" TargetType="Label" BasedOn="{StaticResource PageTitle}" />
 
             <Style x:Key="SearchField" TargetType="controls:BorderlessEntry">
-                <Setter Property="TextColor" Value="{StaticResource SearchText}" />
-                <Setter Property="PlaceholderColor" Value="#6E6757" />
+                <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource TextFaint}" />
                 <Setter Property="BackgroundColor" Value="Transparent" />
                 <Setter Property="FontSize" Value="15" />
                 <Setter Property="VerticalOptions" Value="Center" />
             </Style>
 
             <Style x:Key="SearchSectionTitle" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource SearchMuted}" />
+                <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
                 <Setter Property="FontSize" Value="13" />
                 <Setter Property="FontAttributes" Value="Bold" />
                 <Setter Property="CharacterSpacing" Value="1" />
@@ -48,7 +37,7 @@
             </Style>
 
             <Style x:Key="SearchRowTitle" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource SearchText}" />
+                <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
                 <Setter Property="FontSize" Value="15" />
                 <Setter Property="FontAttributes" Value="Bold" />
                 <Setter Property="LineBreakMode" Value="TailTruncation" />
@@ -56,7 +45,7 @@
             </Style>
 
             <Style x:Key="SearchRowSubtitle" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource SearchMuted}" />
+                <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
                 <Setter Property="FontSize" Value="13" />
                 <Setter Property="LineBreakMode" Value="TailTruncation" />
                 <Setter Property="MaxLines" Value="1" />
@@ -74,7 +63,7 @@
                             <VisualState x:Name="Normal" />
                             <VisualState x:Name="PointerOver">
                                 <VisualState.Setters>
-                                    <Setter Property="BackgroundColor" Value="{StaticResource SearchSurface}" />
+                                    <Setter Property="BackgroundColor" Value="{StaticResource BgSurface}" />
                                 </VisualState.Setters>
                             </VisualState>
                         </VisualStateGroup>
@@ -94,8 +83,8 @@
 
         <!-- Search box -->
         <Border Grid.Row="1"
-                BackgroundColor="{StaticResource SearchSurface}"
-                Stroke="{StaticResource SearchBorder}"
+                BackgroundColor="{StaticResource BgSurface}"
+                Stroke="{StaticResource BorderGold}"
                 StrokeThickness="1"
                 Padding="14,4"
                 HeightRequest="50">
@@ -117,7 +106,7 @@
                 <Button Grid.Column="2"
                         Text="✕"
                         FontSize="14"
-                        TextColor="{StaticResource SearchMuted}"
+                        TextColor="{StaticResource TextMuted}"
                         BackgroundColor="Transparent"
                         Padding="6,0"
                         MinimumWidthRequest="32"
@@ -137,15 +126,15 @@
                              Margin="0,0,0,80">
             <Border WidthRequest="120" HeightRequest="120"
                     StrokeThickness="1"
-                    Stroke="{StaticResource SearchBorder}"
+                    Stroke="{StaticResource BorderGold}"
                     HorizontalOptions="Center">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="60" />
                 </Border.StrokeShape>
                 <Border.Background>
                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                        <GradientStop Color="#2E2614" Offset="0.0" />
-                        <GradientStop Color="#16130C" Offset="1.0" />
+                        <GradientStop Color="{StaticResource CoverGlow}" Offset="0.0" />
+                        <GradientStop Color="{StaticResource BgInset}" Offset="1.0" />
                     </LinearGradientBrush>
                 </Border.Background>
                 <Grid>
@@ -158,11 +147,11 @@
                 </Grid>
             </Border>
             <Label Text="Find something to listen to"
-                   TextColor="{StaticResource SearchText}"
+                   TextColor="{StaticResource TextPrimary}"
                    FontSize="18" FontAttributes="Bold"
                    HorizontalTextAlignment="Center" />
             <Label Text="Search by title, reciter or playlist"
-                   TextColor="{StaticResource SearchMuted}"
+                   TextColor="{StaticResource TextMuted}"
                    FontSize="14"
                    HorizontalTextAlignment="Center" />
         </VerticalStackLayout>
@@ -175,11 +164,11 @@
                              Spacing="8"
                              Margin="0,0,0,80">
             <Label Text="No results"
-                   TextColor="{StaticResource SearchText}"
+                   TextColor="{StaticResource TextPrimary}"
                    FontSize="18" FontAttributes="Bold"
                    HorizontalTextAlignment="Center" />
             <Label Text="Try another title, reciter or playlist name"
-                   TextColor="{StaticResource SearchMuted}"
+                   TextColor="{StaticResource TextMuted}"
                    FontSize="14"
                    HorizontalTextAlignment="Center" />
         </VerticalStackLayout>
@@ -208,7 +197,7 @@
                                     <!-- Cover (logo placeholder shows when there is no image) -->
                                     <Border WidthRequest="52" HeightRequest="52"
                                             StrokeThickness="0"
-                                            BackgroundColor="#16130C">
+                                            BackgroundColor="{StaticResource BgInset}">
                                         <Border.StrokeShape>
                                             <RoundRectangle CornerRadius="8" />
                                         </Border.StrokeShape>
@@ -253,8 +242,8 @@
                                         </Border.StrokeShape>
                                         <Border.Background>
                                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                                <GradientStop Color="#2E2614" Offset="0.0" />
-                                                <GradientStop Color="#16130C" Offset="1.0" />
+                                                <GradientStop Color="{StaticResource CoverGlow}" Offset="0.0" />
+                                                <GradientStop Color="{StaticResource BgInset}" Offset="1.0" />
                                             </LinearGradientBrush>
                                         </Border.Background>
                                         <Image Source="pattern_girih.png" Aspect="AspectFill"

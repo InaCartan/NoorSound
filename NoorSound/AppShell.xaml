@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+<!-- The tab bar colours below are Midnight Gold hex values (BgBase, Gold, TextMuted from Colors.xaml).
+     They are written as hex on purpose: {StaticResource} here crashes the app at startup on Windows. -->
 <Shell
     x:Class="NoorSound.AppShell"
     
@@ -10,10 +12,10 @@
     xmlns:auth="clr-namespace:NoorSound.Views.Auth"
     
     Shell.FlyoutBehavior="Disabled"
-    Shell.TabBarBackgroundColor="#0F0E0B"
-    Shell.TabBarForegroundColor="#E3BD5A"
-    Shell.TabBarTitleColor="#E3BD5A"
-    Shell.TabBarUnselectedColor="#8F8873"
+    Shell.TabBarBackgroundColor="#0E0E12"
+    Shell.TabBarForegroundColor="#D4AF37"
+    Shell.TabBarTitleColor="#D4AF37"
+    Shell.TabBarUnselectedColor="#9A958C"
     
     Title="NoorSound">
 

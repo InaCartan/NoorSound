@@ -30,6 +30,11 @@ namespace NoorSound
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                    // Midnight Gold theme: serif headings + Arabic script
+                    fonts.AddFont("NoorSerif-SemiBold.ttf", "SerifSemibold");
+                    fonts.AddFont("NoorSerif-Bold.ttf", "SerifBold");
+                    fonts.AddFont("Amiri-Regular.ttf", "AmiriRegular");
+                    fonts.AddFont("Amiri-Bold.ttf", "AmiriBold");
                 });
 
             // Native border/underline off for BorderlessEntry (Login fields)

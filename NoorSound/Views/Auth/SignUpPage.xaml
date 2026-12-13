@@ -9,51 +9,17 @@
              xmlns:controls="clr-namespace:NoorSound.Controls"
              x:DataType="viewmodel:LoginViewModel"
              xmlns:model="clr-namespace:NoorSound.Models"
-             BackgroundColor="#0F0E0B"
+             BackgroundColor="{StaticResource BgBase}"
              Shell.NavBarIsVisible="False"
              Title="SignUpPage">
 
     <ContentPage.Resources>
         <ResourceDictionary>
 
-            <!-- Colors (gold / dark theme, same as HomePage & LoginPage) -->
-            <Color x:Key="SignUpSurface">#1B1913</Color>
-            <Color x:Key="SignUpBorder">#2E2A20</Color>
-            <Color x:Key="SignUpText">#F4F0E6</Color>
-            <Color x:Key="SignUpMuted">#A39B86</Color>
-            <Color x:Key="SignUpGold">#E3BD5A</Color>
-            <Color x:Key="SignUpError">#E57373</Color>
 
             <!-- Desktop (Windows / Mac): keep the form a comfortable width instead of stretching -->
             <OnIdiom x:Key="FormMaxWidth" x:TypeArguments="x:Double" Default="480" Desktop="420" />
             <OnIdiom x:Key="LogoSize" x:TypeArguments="x:Double" Default="88" Desktop="104" />
-
-            <Style x:Key="FieldLabel" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource SignUpMuted}" />
-                <Setter Property="FontSize" Value="13" />
-                <Setter Property="FontAttributes" Value="Bold" />
-            </Style>
-
-            <!-- Rounded surface around each Entry -->
-            <Style x:Key="FieldBox" TargetType="Border">
-                <Setter Property="BackgroundColor" Value="{StaticResource SignUpSurface}" />
-                <Setter Property="Stroke" Value="{StaticResource SignUpBorder}" />
-                <Setter Property="StrokeThickness" Value="1" />
-                <Setter Property="StrokeShape" Value="RoundRectangle 14" />
-                <Setter Property="Padding" Value="14,2" />
-            </Style>
-
-            <Style x:Key="FieldEntry" TargetType="controls:BorderlessEntry">
-                <Setter Property="TextColor" Value="{StaticResource SignUpText}" />
-                <Setter Property="PlaceholderColor" Value="#6E6757" />
-                <Setter Property="BackgroundColor" Value="Transparent" />
-                <Setter Property="FontSize" Value="15" />
-            </Style>
-
-            <Style x:Key="ErrorText" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource SignUpError}" />
-                <Setter Property="FontSize" Value="12" />
-            </Style>
 
         </ResourceDictionary>
     </ContentPage.Resources>
@@ -79,15 +45,15 @@
 
                 <Label
                 Text="NoorSound"
-                TextColor="{StaticResource SignUpGold}"
-                FontSize="32"
-                FontAttributes="Bold"
+                TextColor="{StaticResource Gold}"
+                FontFamily="SerifBold"
+                FontSize="34"
                 HorizontalOptions="Center"
                 SemanticProperties.HeadingLevel="Level1" />
 
                 <Label
                 Text="Sign up"
-                TextColor="{StaticResource SignUpMuted}"
+                TextColor="{StaticResource TextMuted}"
                 FontSize="18"
                 HorizontalOptions="Center" />
 
@@ -166,8 +132,8 @@
             Text="Make Account"
             HeightRequest="50"
             CornerRadius="25"
-            BackgroundColor="{StaticResource SignUpGold}"
-            TextColor="#0F0E0B"
+            BackgroundColor="{StaticResource Gold}"
+            TextColor="{StaticResource BgBase}"
             FontAttributes="Bold"
             FontSize="16"
             Command="{Binding SignUpCommand}" />
@@ -176,7 +142,7 @@
             Text="Already have an account?"
             Command="{Binding LogInRedirectCommand}"
             BackgroundColor="Transparent"
-            TextColor="{StaticResource SignUpGold}" />
+            TextColor="{StaticResource Gold}" />
 
         </VerticalStackLayout>
 
