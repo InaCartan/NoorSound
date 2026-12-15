@@ -70,11 +70,10 @@
                          CornerRadius="2"
                          Color="{StaticResource Gold}"
                          VerticalOptions="Center" />
+                <!-- Shared serif gold page title, same as Library / Home -->
                 <Label Text="{Binding PlaylistName}"
-                       TextColor="{StaticResource TextPrimary}"
-                       FontSize="{OnIdiom Default=22, Desktop=26}"
-                       FontAttributes="Bold"
-                       VerticalOptions="Center"
+                       Style="{StaticResource PageTitle}"
+                       FontSize="{OnIdiom Default=24, Desktop=28}"
                        LineBreakMode="TailTruncation"
                        SemanticProperties.HeadingLevel="Level1" />
             </HorizontalStackLayout>
@@ -90,8 +89,9 @@
                         HeightRequest="72"
                         HorizontalOptions="Center"
                         StrokeThickness="1"
-                        Stroke="{StaticResource Gold}"
-                        BackgroundColor="{StaticResource BgSurface}">
+                        Stroke="{StaticResource BorderGoldStrong}"
+                        BackgroundColor="{StaticResource BgSurface}"
+                        SemanticProperties.Description="Empty playlist">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="36" />
                     </Border.StrokeShape>
@@ -100,13 +100,12 @@
                            HeightRequest="40" />
                 </Border>
                 <Label Text="This playlist has no audios yet."
-                       TextColor="{StaticResource TextPrimary}"
-                       FontSize="16"
-                       FontAttributes="Bold"
-                       HorizontalTextAlignment="Center" />
+                       Style="{StaticResource SectionHeading}"
+                       FontSize="18"
+                       HorizontalTextAlignment="Center"
+                       SemanticProperties.HeadingLevel="Level2" />
                 <Label Text="Audios you add to this playlist will show up here."
-                       TextColor="{StaticResource TextMuted}"
-                       FontSize="13"
+                       Style="{StaticResource MutedText}"
                        HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
         </CollectionView.EmptyView>
@@ -116,7 +115,8 @@
                 <Border
                     Padding="10"
                     BackgroundColor="{StaticResource BgSurface}"
-                    StrokeThickness="0"
+                    Stroke="{StaticResource BorderSubtle}"
+                    StrokeThickness="1"
                     SemanticProperties.Description="{Binding AudioName}">
 
                     <Border.StrokeShape>
