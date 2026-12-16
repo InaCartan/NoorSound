@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
+
+<!-- BismiIllah Ar-Rahmaan Ar-Raheem -->
+
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="NoorSound.Views.Auth.ProfilePage"
@@ -33,12 +36,12 @@
             MaximumWidthRequest="{StaticResource ProfileMaxWidth}"
             VerticalOptions="Center">
 
+            <!-- Bismillah in Arabic (Amiri), same as the player pages -->
             <Label
-                Text="BismiIllah Ar-Rahmaan Ar-Raheem"
-                TextColor="{StaticResource Gold}"
-                FontSize="16"
-                HorizontalTextAlignment="Center"
-                HorizontalOptions="Center" />
+                Text="بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+                Style="{StaticResource ArabicText}"
+                FontSize="22"
+                SemanticProperties.Description="Bismillah ir-Rahman ir-Raheem" />
 
             <!--<Image
             Source="{Binding **ImageUrl**}"
@@ -65,19 +68,14 @@
 
             <!-- Profile card -->
             <Border
-                BackgroundColor="{StaticResource BgSurface}"
-                Stroke="{StaticResource BorderGold}"
-                StrokeThickness="1"
-                StrokeShape="RoundRectangle 18"
+                Style="{StaticResource SectionCard}"
                 Padding="20,18">
 
                 <VerticalStackLayout Spacing="6">
 
                     <Label
                         Text="Name"
-                        TextColor="{StaticResource TextMuted}"
-                        FontSize="13"
-                        FontAttributes="Bold" />
+                        Style="{StaticResource FieldLabel}" />
 
                     <Label
                         Text="{Binding AdminName}"
@@ -92,7 +90,7 @@
                     <Label
                         Text="No profile name yet"
                         IsVisible="{Binding AdminName, Converter={StaticResource NoText}}"
-                        TextColor="{StaticResource TextMuted}"
+                        Style="{StaticResource MutedText}"
                         FontSize="16"
                         FontAttributes="Italic" />
 
