@@ -16,7 +16,8 @@
         <VerticalStackLayout Padding="24,8,24,24" Spacing="20">
 
             <Label Text="بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
-                   Style="{StaticResource ArabicText}" />
+                   Style="{StaticResource ArabicText}"
+                   SemanticProperties.Description="Bismillah ir-Rahman ir-Raheem" />
 
             <!-- Cover -->
             <Border HeightRequest="320"
@@ -31,11 +32,14 @@
                     <Image Source="noor_logo.png"
                            Aspect="AspectFit"
                            Opacity="0.35"
+                           AutomationProperties.IsInAccessibleTree="False"
                            WidthRequest="120"
                            HeightRequest="120"
                            HorizontalOptions="Center"
                            VerticalOptions="Center" />
-                    <Image Source="{Binding CurrentAudio.ImageUrl}" Aspect="AspectFill" />
+                    <Image Source="{Binding CurrentAudio.ImageUrl}"
+                           Aspect="AspectFill"
+                           SemanticProperties.Description="{Binding CurrentAudio.AudioName, StringFormat='Cover art for {0}'}" />
                 </Grid>
             </Border>
 
@@ -46,10 +50,12 @@
                        FontFamily="SerifSemibold"
                        FontSize="26"
                        LineBreakMode="TailTruncation"
-                       MaxLines="2" />
+                       MaxLines="2"
+                       SemanticProperties.HeadingLevel="Level1" />
                 <Label Text="{Binding CurrentAudio.Admin.Name}"
                        TextColor="{StaticResource TextMuted}"
-                       FontSize="15" />
+                       FontSize="15"
+                       SemanticProperties.Description="{Binding CurrentAudio.Admin.Name, StringFormat='Uploaded by {0}'}" />
             </VerticalStackLayout>
 
             <!-- Progress -->
@@ -62,7 +68,9 @@
                         MaximumTrackColor="{StaticResource TrackBg}"
                         ThumbColor="{StaticResource Gold}"
                         DragStarted="OnDragStarted"
-                        DragCompleted="OnDragCompleted" />
+                        DragCompleted="OnDragCompleted"
+                        SemanticProperties.Description="Playback position"
+                        SemanticProperties.Hint="Drag to seek through the audio" />
 
                 <Grid ColumnDefinitions="*,*">
                     <Label Grid.Column="0"
@@ -81,7 +89,16 @@
             <ImageButton Source="{Binding PlayPauseDarkIcon}"
                          Command="{Binding TogglePlayPauseCommand}"
                          Style="{StaticResource GoldPlayButton}"
-                         SemanticProperties.Description="Play or pause" />
+                         SemanticProperties.Description="Play">
+                <!-- Screen readers say what the button will do right now -->
+                <ImageButton.Triggers>
+                    <DataTrigger TargetType="ImageButton"
+                                 Binding="{Binding IsPlaying}"
+                                 Value="True">
+                        <Setter Property="SemanticProperties.Description" Value="Pause" />
+                    </DataTrigger>
+                </ImageButton.Triggers>
+            </ImageButton>
 
         </VerticalStackLayout>
     </ScrollView>
