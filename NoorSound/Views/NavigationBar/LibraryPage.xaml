@@ -7,7 +7,8 @@
 			 xmlns:audio="clr-namespace:NoorSound.Models.Audio"
              xmlns:playlist="clr-namespace:NoorSound.Models.Playlist"
 			 xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-             Title="LibraryPage"
+             Title="Library"
+             Shell.NavBarIsVisible="False"
              BackgroundColor="{StaticResource BgBase}"
              ControlTemplate="{StaticResource PageWithMiniPlayer}">
 
