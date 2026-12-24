@@ -62,6 +62,29 @@
         <GradientStop Color="#121217" Offset="1.0" />
     </LinearGradientBrush>
 
+    <!-- Home: the big cover at the top melts into the page background (BgBase).
+         #000E0E12 is BgBase but fully see-through, so the fade has no grey edge. -->
+
+    <!-- Top fade: keeps the logo and profile button readable on bright covers -->
+    <LinearGradientBrush x:Key="HeroTopFade" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#D90E0E12" Offset="0.0" />
+        <GradientStop Color="#D90E0E12" Offset="0.08" />
+        <GradientStop Color="#000E0E12" Offset="0.36" />
+    </LinearGradientBrush>
+
+    <!-- Bottom fade: the title stands on this part -->
+    <LinearGradientBrush x:Key="HeroBottomFade" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#000E0E12" Offset="0.45" />
+        <GradientStop Color="#CC0E0E12" Offset="0.78" />
+        <GradientStop Color="#0E0E12" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Side fade: only on wide screens, where the text is left of the cover -->
+    <LinearGradientBrush x:Key="HeroSideFade" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#0E0E12" Offset="0.0" />
+        <GradientStop Color="#000E0E12" Offset="0.6" />
+    </LinearGradientBrush>
+
     <!-- Full player background: lamp-lit gold at the top fading into midnight -->
     <LinearGradientBrush x:Key="PlayerBrush" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#2A2312" Offset="0.0" />

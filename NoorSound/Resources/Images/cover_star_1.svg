@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BismiIllah Ar-Rahmaan Ar-Raheem -->
+<!-- NoorSound: geometric cover 1 of 4 (8-point star), for playlists and audios without an image -->
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <defs>
+    <radialGradient id="night" gradientUnits="userSpaceOnUse" cx="160" cy="160" r="225">
+      <stop offset="0" stop-color="#4A3B17"/>
+      <stop offset="1" stop-color="#15130F"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="320" fill="url(#night)"/>
+  <g fill="none" stroke="#E3BD5A" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke-width="1" stroke-opacity="0.22"><path d="M160.0 -66.0 L386.0 160.0"/><path d="M319.8 0.2 L319.8 319.8"/><path d="M386.0 160.0 L160.0 386.0"/><path d="M319.8 319.8 L0.2 319.8"/><path d="M160.0 386.0 L-66.0 160.0"/><path d="M0.2 319.8 L0.2 0.2"/><path d="M-66.0 160.0 L160.0 -66.0"/><path d="M0.2 0.2 L319.8 0.2"/><circle cx="160" cy="160" r="226"/></g>
+    <g stroke-width="1.4" stroke-opacity="0.5"><path d="M160.0 42.0 L278.0 160.0"/><path d="M243.4 76.6 L243.4 243.4"/><path d="M278.0 160.0 L160.0 278.0"/><path d="M243.4 243.4 L76.6 243.4"/><path d="M160.0 278.0 L42.0 160.0"/><path d="M76.6 243.4 L76.6 76.6"/><path d="M42.0 160.0 L160.0 42.0"/><path d="M76.6 76.6 L243.4 76.6"/></g>
+    <circle cx="160" cy="160" r="118" stroke-width="1.4" stroke-opacity="0.5"/>
+    <polygon points="187.6,93.2 199.1,120.9 226.8,132.4 215.3,160.0 226.8,187.6 199.1,199.1 187.6,226.8 160.0,215.3 132.4,226.8 120.9,199.1 93.2,187.6 104.7,160.0 93.2,132.4 120.9,120.9 132.4,93.2 160.0,104.7" stroke-width="1.4" stroke-opacity="0.7"/>
+    <polygon points="160.0,42.0 194.6,76.6 243.4,76.6 243.4,125.4 278.0,160.0 243.4,194.6 243.4,243.4 194.6,243.4 160.0,278.0 125.4,243.4 76.6,243.4 76.6,194.6 42.0,160.0 76.6,125.4 76.6,76.6 125.4,76.6" stroke-width="2.2" stroke-opacity="0.75" fill="#E3BD5A" fill-opacity="0.05"/>
+  </g>
+  <circle cx="160" cy="160" r="5" fill="#E3BD5A"/>
+</svg>
