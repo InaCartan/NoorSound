@@ -35,6 +35,8 @@
 
     <!-- Tracks (sliders, progress lines) -->
     <Color x:Key="TrackBg">#2E2E37</Color>
+    <!-- Track on a raised surface (BgElevated), where TrackBg would be hard to see -->
+    <Color x:Key="TrackRaised">#484854</Color>
 
     <!-- Feedback -->
     <Color x:Key="Danger">#E57373</Color>
@@ -89,6 +91,12 @@
     <LinearGradientBrush x:Key="PlayerBrush" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#2A2312" Offset="0.0" />
         <GradientStop Color="#0E0E12" Offset="0.62" />
+    </LinearGradientBrush>
+
+    <!-- Mini player: the same lamp light, from behind the cover fading out to the right -->
+    <LinearGradientBrush x:Key="MiniPlayerLamp" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#362C12" Offset="0.0" />
+        <GradientStop Color="#00362C12" Offset="0.65" />
     </LinearGradientBrush>
 
 </ResourceDictionary>
