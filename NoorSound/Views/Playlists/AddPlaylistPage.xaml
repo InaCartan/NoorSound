@@ -20,14 +20,7 @@
 
             <!-- Desktop (Windows / Mac): keep the form a comfortable width instead of stretching -->
             <x:Double x:Key="FormMaxWidth">560</x:Double>
-            <OnIdiom x:Key="SectionTitleSize" x:TypeArguments="x:Double" Default="17" Desktop="19" />
             <OnIdiom x:Key="PagePadding" x:TypeArguments="Thickness" Default="20,16" Desktop="32,24" />
-
-            <Style x:Key="SectionTitle" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
-                <Setter Property="FontFamily" Value="SerifSemibold" />
-                <Setter Property="FontSize" Value="{StaticResource SectionTitleSize}" />
-            </Style>
 
         </ResourceDictionary>
     </ContentPage.Resources>
@@ -44,11 +37,10 @@
                          CornerRadius="2"
                          Color="{StaticResource Gold}"
                          VerticalOptions="Center" />
+                <!-- Shared serif gold page title, same as Library / Home -->
                 <Label Text="New playlist"
-                       TextColor="{StaticResource TextPrimary}"
-                       FontSize="{OnIdiom Default=22, Desktop=26}"
-                       FontAttributes="Bold"
-                       VerticalOptions="Center"
+                       Style="{StaticResource PageTitle}"
+                       FontSize="{OnIdiom Default=24, Desktop=28}"
                        SemanticProperties.HeadingLevel="Level1" />
             </HorizontalStackLayout>
 
@@ -67,7 +59,11 @@
             <Border Style="{StaticResource SectionCard}">
                 <VerticalStackLayout Spacing="10">
 
-                    <Label Text="Add from your audios" Style="{StaticResource SectionTitle}" />
+                    <!-- Shared serif section heading (sized down to fit inside the card) -->
+                    <Label Text="Add from your audios"
+                           Style="{StaticResource SectionHeading}"
+                           FontSize="{OnIdiom Default=17, Desktop=19}"
+                           SemanticProperties.HeadingLevel="Level2" />
 
                     <!-- Empty state -->
                     <VerticalStackLayout Spacing="8"
@@ -78,7 +74,8 @@
                                WidthRequest="40"
                                HeightRequest="40"
                                Opacity="0.35"
-                               HorizontalOptions="Center" />
+                               HorizontalOptions="Center"
+                               SemanticProperties.Description="No audios yet" />
                         <Label Text="You haven't uploaded any audios yet. Upload one below."
                                Style="{StaticResource MutedText}"
                                HorizontalTextAlignment="Center" />
@@ -116,7 +113,10 @@
                     IsVisible="{Binding ShowUploadForm}">
                 <VerticalStackLayout Spacing="12">
 
-                    <Label Text="Upload a new audio" Style="{StaticResource SectionTitle}" />
+                    <Label Text="Upload a new audio"
+                           Style="{StaticResource SectionHeading}"
+                           FontSize="{OnIdiom Default=17, Desktop=19}"
+                           SemanticProperties.HeadingLevel="Level2" />
 
                     <VerticalStackLayout Spacing="6">
                         <Label Text="Audio Name" Style="{StaticResource FieldLabel}" />
