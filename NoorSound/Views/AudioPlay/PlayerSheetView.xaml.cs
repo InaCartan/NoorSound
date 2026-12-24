@@ -136,19 +136,4 @@ public partial class PlayerSheetView : ContentView
 
         return element as Page;
     }
-
-    // ------- Slider -------
-
-    private void OnDragStarted(object? sender, EventArgs e)
-    {
-        _vm?.BeginSeek();
-    }
-
-    private async void OnDragCompleted(object? sender, EventArgs e)
-    {
-        if (_vm is not null)
-        {
-            await _vm.EndSeekAsync(ProgressSlider.Value);
-        }
-    }
 }

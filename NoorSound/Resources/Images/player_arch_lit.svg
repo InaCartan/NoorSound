@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BismiIllah Ar-Rahmaan Ar-Raheem -->
+<!-- NoorSound: warm lamp light for player_arch.svg. It fades in while the audio is playing. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="428" viewBox="0 0 360 428">
+  <defs>
+    <radialGradient id="lamp" cx="180" cy="40" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#DDA23A" stop-opacity="0.44"/>
+      <stop offset="0.35" stop-color="#D49A37" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#D4AF37" stop-opacity="0.03"/>
+    </radialGradient>
+  </defs>
+  <path d="M1.5,174 C1.5,84 100,44 180,2 C260,44 358.5,84 358.5,174 V404 A22,22 0 0 1 336.5,426 H23.5 A22,22 0 0 1 1.5,404 Z" fill="url(#lamp)" stroke="#E8C766" stroke-opacity="0.6" stroke-width="1.4"/>
+</svg>

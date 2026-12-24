@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns:viewmodel="clr-namespace:NoorSound.ViewModels.AudioPlay"
+             xmlns:views="clr-namespace:NoorSound.Views.AudioPlay"
              x:Class="NoorSound.Views.AudioPlay.PlayerSheetView"
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -17,61 +18,28 @@
     <!-- The sliding part. TranslationY="3000" keeps it below the screen until the code moves it. -->
     <Grid x:Name="Sheet"
           TranslationY="3000"
-          RowDefinitions="Auto,Auto,*,Auto,Auto,Auto"
-          RowSpacing="16"
-          Padding="{OnPlatform Default='24,0,24,24', Android='24,0,24,48'}"
+          RowDefinitions="44,*"
+          RowSpacing="0"
+          Padding="{OnPlatform Default='0,0,0,24', Android='0,0,0,48'}"
           Background="{StaticResource PlayerBrush}">
 
-        <!-- Top row: handle in the middle, close button on the right -->
-        <Grid Grid.Row="0" HeightRequest="44">
+        <!-- Top row: handle in the middle (phones only, it is for swiping), close button on the right -->
+        <Grid Grid.Row="0" Margin="24,0">
             <BoxView WidthRequest="40" HeightRequest="4" CornerRadius="2" Color="{StaticResource TextFaint}"
-             HorizontalOptions="Center" VerticalOptions="Center" />
+                     Opacity="{OnIdiom Default=1, Desktop=0}"
+                     HorizontalOptions="Center" VerticalOptions="Center" />
 
-            <ImageButton Source="ic_close_light.png"
-                 Command="{Binding CollapsePlayerCommand}"
-                 WidthRequest="44" HeightRequest="44" Padding="10"
-                 BackgroundColor="Transparent"
-                 HorizontalOptions="End" VerticalOptions="Center"
-                 SemanticProperties.Description="Close player" />
+            <!-- A down arrow instead of an X: the player slides away, but the audio keeps playing -->
+            <ImageButton Source="ic_chevron_down_light.png"
+                         Command="{Binding CollapsePlayerCommand}"
+                         WidthRequest="44" HeightRequest="44" Padding="10"
+                         BackgroundColor="Transparent"
+                         HorizontalOptions="End" VerticalOptions="Center"
+                         SemanticProperties.Description="Close player"
+                         SemanticProperties.Hint="The audio keeps playing" />
         </Grid>
 
-        <Label Grid.Row="1" Text="بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
-               Style="{StaticResource ArabicText}" FontSize="24" />
-
-        <Border Grid.Row="2" StrokeThickness="1" Stroke="{StaticResource BorderGold}" BackgroundColor="{StaticResource BgSurface}">
-            <Border.StrokeShape>
-                <RoundRectangle CornerRadius="24" />
-            </Border.StrokeShape>
-            <!-- Logo placeholder shows through when the audio has no image -->
-            <Grid>
-                <Image Source="noor_logo.png" Aspect="AspectFit" Opacity="0.35"
-                       WidthRequest="120" HeightRequest="120"
-                       HorizontalOptions="Center" VerticalOptions="Center" />
-                <Image Source="{Binding CurrentAudio.ImageUrl}" Aspect="AspectFill" />
-            </Grid>
-        </Border>
-
-        <VerticalStackLayout Grid.Row="3" Spacing="2">
-            <Label Text="{Binding CurrentAudio.AudioName}" TextColor="{StaticResource TextPrimary}" FontSize="26"
-                   FontFamily="SerifSemibold" LineBreakMode="TailTruncation" MaxLines="2" />
-            <Label Text="{Binding CurrentAudio.Admin.Name}" TextColor="{StaticResource TextMuted}" FontSize="15" />
-        </VerticalStackLayout>
-
-        <VerticalStackLayout Grid.Row="4" Spacing="0">
-            <Slider x:Name="ProgressSlider" Minimum="0" Maximum="1"
-                    Value="{Binding Progress, Mode=OneWay}"
-                    MinimumTrackColor="{StaticResource Gold}" MaximumTrackColor="{StaticResource TrackBg}" ThumbColor="{StaticResource Gold}"
-                    DragStarted="OnDragStarted" DragCompleted="OnDragCompleted" />
-            <Grid ColumnDefinitions="*,*">
-                <Label Grid.Column="0" Text="{Binding PositionText}" TextColor="{StaticResource TextMuted}" FontSize="12" />
-                <Label Grid.Column="1" Text="{Binding DurationText}" TextColor="{StaticResource TextMuted}" FontSize="12"
-                       HorizontalOptions="End" />
-            </Grid>
-        </VerticalStackLayout>
-
-        <ImageButton Grid.Row="5" Source="{Binding PlayPauseDarkIcon}"
-                     Command="{Binding TogglePlayPauseCommand}"
-                     Style="{StaticResource GoldPlayButton}"
-                     SemanticProperties.Description="Play or pause" />
+        <!-- Cover, title, slider and play button: shared with AudioPlayerPage -->
+        <views:NowPlayingView Grid.Row="1" />
     </Grid>
 </ContentView>
