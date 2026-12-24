@@ -80,20 +80,23 @@
     <Grid RowDefinitions="Auto,Auto,*" Padding="20,24,20,0" RowSpacing="18">
 
         <!-- Page title -->
-        <Label Grid.Row="0" Text="Search" Style="{StaticResource SearchPageTitle}" />
+        <Label Grid.Row="0" Text="Search" Style="{StaticResource SearchPageTitle}"
+               SemanticProperties.HeadingLevel="Level1" />
 
         <!-- Search box -->
         <Border Grid.Row="1"
                 BackgroundColor="{StaticResource BgSurface}"
                 Stroke="{StaticResource BorderGold}"
                 StrokeThickness="1"
-                Padding="14,4"
+                Padding="14,3,4,3"
                 HeightRequest="50">
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="25" />
             </Border.StrokeShape>
             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                <!-- Decorative icon: hidden from screen readers -->
                 <Image Source="tab_search.png"
+                       AutomationProperties.IsInAccessibleTree="False"
                        WidthRequest="20" HeightRequest="20"
                        Opacity="0.6"
                        VerticalOptions="Center" />
@@ -109,12 +112,14 @@
                         FontSize="14"
                         TextColor="{StaticResource TextMuted}"
                         BackgroundColor="Transparent"
-                        Padding="6,0"
-                        MinimumWidthRequest="32"
+                        Padding="0"
+                        WidthRequest="44"
+                        HeightRequest="44"
                         VerticalOptions="Center"
                         IsVisible="{Binding HasQuery}"
                         Command="{Binding ClearSearchCommand}"
-                        SemanticProperties.Description="Clear search" />
+                        SemanticProperties.Description="Clear search"
+                        SemanticProperties.Hint="Removes the search text" />
             </Grid>
         </Border>
 
@@ -125,7 +130,9 @@
                              HorizontalOptions="Center"
                              Spacing="14"
                              Margin="0,0,0,80">
+            <!-- Decorative illustration: hidden from screen readers -->
             <Border WidthRequest="120" HeightRequest="120"
+                    AutomationProperties.IsInAccessibleTree="False"
                     StrokeThickness="1"
                     Stroke="{StaticResource BorderGold}"
                     HorizontalOptions="Center">
@@ -148,11 +155,11 @@
                 </Grid>
             </Border>
             <Label Text="Find something to listen to"
-                   TextColor="{StaticResource TextPrimary}"
-                   FontSize="18" FontAttributes="Bold"
+                   Style="{StaticResource SectionHeading}"
+                   SemanticProperties.HeadingLevel="Level2"
                    HorizontalTextAlignment="Center" />
             <Label Text="Search by title, reciter or playlist"
-                   TextColor="{StaticResource TextMuted}"
+                   Style="{StaticResource MutedText}"
                    FontSize="14"
                    HorizontalTextAlignment="Center" />
         </VerticalStackLayout>
@@ -165,11 +172,11 @@
                              Spacing="8"
                              Margin="0,0,0,80">
             <Label Text="No results"
-                   TextColor="{StaticResource TextPrimary}"
-                   FontSize="18" FontAttributes="Bold"
+                   Style="{StaticResource SectionHeading}"
+                   SemanticProperties.HeadingLevel="Level2"
                    HorizontalTextAlignment="Center" />
             <Label Text="Try another title, reciter or playlist name"
-                   TextColor="{StaticResource TextMuted}"
+                   Style="{StaticResource MutedText}"
                    FontSize="14"
                    HorizontalTextAlignment="Center" />
         </VerticalStackLayout>
@@ -183,12 +190,14 @@
                 <!-- Audios -->
                 <Label Text="AUDIOS"
                        Style="{StaticResource SearchSectionTitle}"
+                       SemanticProperties.HeadingLevel="Level2"
                        IsVisible="{Binding HasAudioResults}" />
                 <VerticalStackLayout BindableLayout.ItemsSource="{Binding Audios}" Spacing="2">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="audio:Audio">
                             <Border Style="{StaticResource SearchRow}"
-                                    SemanticProperties.Description="{Binding AudioName}">
+                                    SemanticProperties.Description="{Binding AudioName}"
+                                    SemanticProperties.Hint="Plays this audio">
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:SearchViewModel}}, Path=PlayAudioCommand}"
@@ -222,13 +231,15 @@
                 <!-- Playlists -->
                 <Label Text="PLAYLISTS"
                        Style="{StaticResource SearchSectionTitle}"
+                       SemanticProperties.HeadingLevel="Level2"
                        Margin="0,14,0,2"
                        IsVisible="{Binding HasPlaylistResults}" />
                 <VerticalStackLayout BindableLayout.ItemsSource="{Binding Playlists}" Spacing="2">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="playlist:Playlist">
                             <Border Style="{StaticResource SearchRow}"
-                                    SemanticProperties.Description="{Binding PlaylistName}">
+                                    SemanticProperties.Description="{Binding PlaylistName}"
+                                    SemanticProperties.Hint="Opens this playlist">
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:SearchViewModel}}, Path=OpenPlaylistCommand}"
