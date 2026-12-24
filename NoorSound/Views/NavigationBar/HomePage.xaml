@@ -25,7 +25,10 @@
         <ResourceDictionary>
 
             <!-- Text styles -->
-            <Style x:Key="ShelfTitle" TargetType="Label" BasedOn="{StaticResource SectionHeading}" />
+            <!-- Shelf titles are announced as headings so screen reader users can jump between sections -->
+            <Style x:Key="ShelfTitle" TargetType="Label" BasedOn="{StaticResource SectionHeading}">
+                <Setter Property="SemanticProperties.HeadingLevel" Value="Level2" />
+            </Style>
 
             <Style x:Key="CardTitle" TargetType="Label">
                 <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
@@ -55,6 +58,8 @@
                 <Setter Property="Opacity" Value="0.35" />
                 <Setter Property="HorizontalOptions" Value="Center" />
                 <Setter Property="VerticalOptions" Value="Center" />
+                <!-- Decorative only: screen readers skip it -->
+                <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
             </Style>
 
             <!-- Hover feedback for tappable cards (mouse on Windows / Mac) -->
@@ -178,7 +183,9 @@
                             Stroke="{StaticResource BorderGold}"
                             Background="{StaticResource FeaturedBrush}"
                             Style="{StaticResource TappableCard}"
-                            IsVisible="{Binding FeaturedAudio, Converter={StaticResource IsNotNull}}">
+                            IsVisible="{Binding FeaturedAudio, Converter={StaticResource IsNotNull}}"
+                            SemanticProperties.Description="{Binding FeaturedAudio.AudioName, StringFormat='Featured: {0}'}"
+                            SemanticProperties.Hint="Opens the player">
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="14" />
@@ -197,7 +204,8 @@
                                Aspect="AspectFill"
                                Opacity="0.08"
                                Margin="-14"
-                               InputTransparent="True" />
+                               InputTransparent="True"
+                               AutomationProperties.IsInAccessibleTree="False" />
 
                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
 
@@ -252,7 +260,7 @@
                                         <RoundRectangle CornerRadius="18" />
                                     </Border.StrokeShape>
                                     <Label Text="▶  Play"
-                                           TextColor="{StaticResource BgBase}"
+                                           TextColor="{StaticResource GoldOnGold}"
                                            FontSize="14"
                                            FontAttributes="Bold" />
                                 </Border>
@@ -287,7 +295,9 @@
                                         Padding="0"
                                         StrokeThickness="0"
                                         Style="{StaticResource TappableCard}"
-                                        BackgroundColor="{StaticResource BgSurface}">
+                                        BackgroundColor="{StaticResource BgSurface}"
+                                        SemanticProperties.Description="{Binding AudioName}"
+                                        SemanticProperties.Hint="Opens the player">
 
                                     <Border.StrokeShape>
                                         <RoundRectangle CornerRadius="8" />
@@ -359,7 +369,9 @@
                                 <DataTemplate x:DataType="audio:Audio">
                                     <VerticalStackLayout WidthRequest="{StaticResource CardSize}"
                                                          Spacing="2"
-                                                         Style="{StaticResource TappableCard}">
+                                                         Style="{StaticResource TappableCard}"
+                                                         SemanticProperties.Description="{Binding AudioName}"
+                                                         SemanticProperties.Hint="Opens the player">
 
                                         <VerticalStackLayout.GestureRecognizers>
                                             <TapGestureRecognizer
@@ -424,7 +436,9 @@
                                 <DataTemplate x:DataType="playlist:Playlist">
                                     <VerticalStackLayout WidthRequest="{StaticResource CardSize}"
                                                          Spacing="2"
-                                                         Style="{StaticResource TappableCard}">
+                                                         Style="{StaticResource TappableCard}"
+                                                         SemanticProperties.Description="{Binding PlaylistName}"
+                                                         SemanticProperties.Hint="Opens the playlist">
 
                                         <VerticalStackLayout.GestureRecognizers>
                                             <TapGestureRecognizer
@@ -448,7 +462,8 @@
                                             <Image Source="pattern_girih.png"
                                                    Aspect="AspectFill"
                                                    Opacity="0.08"
-                                                   InputTransparent="True" />
+                                                   InputTransparent="True"
+                                                   AutomationProperties.IsInAccessibleTree="False" />
 
                                             <Grid HorizontalOptions="Center" VerticalOptions="Center" Scale="{StaticResource StarScale}">
                                                 <Ellipse WidthRequest="104" HeightRequest="104"
