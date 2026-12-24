@@ -13,7 +13,7 @@
     <!-- The audio itself is played by PlayerService (its MediaElement lives on HomePage),
          so this page only shows the state and has the controls. -->
     <ScrollView>
-        <VerticalStackLayout Padding="24,8,24,24" Spacing="20">
+        <VerticalStackLayout Padding="{OnPlatform Default='24,8,24,24', Android='24,8,24,48'}" Spacing="20">
 
             <Label Text="بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
                    Style="{StaticResource ArabicText}" />
