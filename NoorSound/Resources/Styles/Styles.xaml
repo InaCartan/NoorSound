@@ -335,6 +335,15 @@
         <Setter Property="HorizontalTextAlignment" Value="Center" />
     </Style>
 
+    <!-- Big serif title in the hero at the top of Home -->
+    <Style x:Key="HeroTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="SerifSemibold" />
+        <Setter Property="FontSize" Value="30" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+        <Setter Property="LineBreakMode" Value="TailTruncation" />
+        <Setter Property="MaxLines" Value="3" />
+    </Style>
+
     <!-- ============================================================
          Named styles: surfaces and inputs
          ============================================================ -->
@@ -390,6 +399,29 @@
         <Setter Property="HeightRequest" Value="50" />
         <Setter Property="Shadow">
             <Shadow Brush="{StaticResource GoldBrush}" Opacity="0.45" Radius="24" Offset="0,6" />
+        </Setter>
+    </Style>
+
+    <!-- PrimaryButton that is as wide as its text, and dips a little when pressed -->
+    <Style x:Key="HeroButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+        <Setter Property="HorizontalOptions" Value="Start" />
+        <Setter Property="Padding" Value="24,0" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="Scale" Value="0.96" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="PointerOver">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource GoldSoft}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
         </Setter>
     </Style>
 
