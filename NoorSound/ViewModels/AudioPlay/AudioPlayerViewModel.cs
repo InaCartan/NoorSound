@@ -30,6 +30,10 @@ namespace NoorSound.ViewModels.AudioPlay
         [NotifyPropertyChangedFor(nameof(PlayPauseDarkIcon))]
         public partial bool IsPlaying { get; set; }
 
+        // Display only: true from the tap until the audio is opened and its length is known
+        [ObservableProperty]
+        public partial bool IsLoading { get; set; }
+
         // True while the full player is slid up
         [ObservableProperty]
         public partial bool IsPlayerExpanded { get; set; }
@@ -198,6 +202,9 @@ namespace NoorSound.ViewModels.AudioPlay
 
             PositionText = Format(position);
             DurationText = Format(duration);
+
+            // PlayerService counts "opening" as playing, but there is no length or position yet
+            IsLoading = IsPlaying && duration <= TimeSpan.Zero && position <= TimeSpan.Zero;
 
             if (!_isSeeking)
             {

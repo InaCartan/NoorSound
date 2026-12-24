@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<!-- BismiIllah Ar-Rahmaan Ar-Raheem -->
+
+<!-- The inside of the full player: arch with the cover, title, slider and play button.
+     Used by BOTH PlayerSheetView (the player that slides up) and AudioPlayerPage.
+
+     Phone (tall):   arch on top, title and controls below, everything centred.
+     Desktop (wide): arch on the left, title and controls on the right.
+     The code-behind chooses the layout and sizes the arch to the space that is free. -->
+<ContentView x:Class="NoorSound.Views.AudioPlay.NowPlayingView"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:NoorSound.ViewModels.AudioPlay"
+             x:DataType="viewmodel:AudioPlayerViewModel"
+             SizeChanged="OnViewSizeChanged"
+             Loaded="OnLoaded"
+             Unloaded="OnUnloaded">
+
+    <Grid x:Name="Root"
+          RowDefinitions="*,Auto"
+          RowSpacing="16"
+          ColumnSpacing="24"
+          MaximumWidthRequest="1120">
+
+        <!-- ===== The arch with the cover ===== -->
+        <Grid x:Name="Stage" SizeChanged="OnStageSizeChanged">
+
+            <!-- Star pattern around the arch, fading out to the sides -->
+            <Image x:Name="Pattern"
+                   Source="player_girih.png"
+                   Aspect="AspectFill"
+                   Opacity="0.55"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   InputTransparent="True"
+                   AutomationProperties.IsInAccessibleTree="False" />
+
+            <Grid x:Name="Arch"
+                  HorizontalOptions="Center"
+                  VerticalOptions="Center">
+
+                <Image Source="player_arch.png"
+                       Aspect="Fill"
+                       AutomationProperties.IsInAccessibleTree="False" />
+
+                <!-- Warm lamp light: fades in while the audio plays (see ShowPlayingState) -->
+                <Image x:Name="ArchLight"
+                       Source="player_arch_lit.png"
+                       Aspect="Fill"
+                       Opacity="0"
+                       AutomationProperties.IsInAccessibleTree="False" />
+
+                <!-- Off-white instead of gold, so gold is left for the play button and the progress -->
+                <Label x:Name="Bismillah"
+                       Text="بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+                       Style="{StaticResource ArabicText}"
+                       TextColor="{StaticResource TextPrimary}"
+                       VerticalOptions="Start"
+                       VerticalTextAlignment="Center"
+                       SemanticProperties.Description="Bismillah ir-Rahman ir-Raheem" />
+
+                <!-- The cover is always square, so it is never stretched or cut into a strip -->
+                <Border x:Name="Cover"
+                        HorizontalOptions="Center"
+                        VerticalOptions="End"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource BorderGold}"
+                        StrokeShape="RoundRectangle 16"
+                        Background="{StaticResource CoverBrush}">
+                    <Grid>
+                        <!-- Shown when the audio has no image: star pattern + logo -->
+                        <Image Source="pattern_girih.png"
+                               Aspect="AspectFill"
+                               Opacity="0.14"
+                               AutomationProperties.IsInAccessibleTree="False" />
+                        <Image x:Name="CoverLogo"
+                               Source="noor_logo.png"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               AutomationProperties.IsInAccessibleTree="False" />
+
+                        <Image Source="{Binding CurrentAudio.ImageUrl}"
+                               Aspect="AspectFill"
+                               SemanticProperties.Description="{Binding CurrentAudio.AudioName, StringFormat='Cover art for {0}'}" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- ===== Title, slider and play button ===== -->
+        <VerticalStackLayout x:Name="Details"
+                             Grid.Row="1"
+                             Spacing="4"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center">
+
+            <Label x:Name="TitleLabel"
+                   Text="{Binding CurrentAudio.AudioName}"
+                   Style="{StaticResource PlayerTitle}"
+                   HorizontalTextAlignment="Center"
+                   SemanticProperties.HeadingLevel="Level1" />
+
+            <Label x:Name="UploaderLabel"
+                   Text="{Binding CurrentAudio.Admin.Name}"
+                   TextColor="{StaticResource TextMuted}"
+                   FontSize="15"
+                   LineBreakMode="TailTruncation"
+                   MaxLines="1"
+                   HorizontalTextAlignment="Center"
+                   SemanticProperties.Description="{Binding CurrentAudio.Admin.Name, StringFormat='Uploaded by {0}'}" />
+
+            <Slider x:Name="ProgressSlider"
+                    Margin="0,8,0,0"
+                    MinimumHeightRequest="44"
+                    Minimum="0"
+                    Maximum="1"
+                    Value="{Binding Progress, Mode=OneWay}"
+                    MinimumTrackColor="{StaticResource Gold}"
+                    MaximumTrackColor="{StaticResource TrackBg}"
+                    ThumbColor="{StaticResource Gold}"
+                    DragStarted="OnDragStarted"
+                    DragCompleted="OnDragCompleted"
+                    SemanticProperties.Description="Playback position"
+                    SemanticProperties.Hint="Drag to seek through the audio" />
+
+            <!-- Time so far | play button | total time -->
+            <Grid ColumnDefinitions="*,Auto,*" HeightRequest="92">
+
+                <Label Grid.Column="0"
+                       Text="{Binding PositionText}"
+                       Style="{StaticResource MutedText}" />
+
+                <!-- Turning ring around the button while the audio is being opened -->
+                <ActivityIndicator Grid.Column="1"
+                                   WidthRequest="92"
+                                   HeightRequest="92"
+                                   Color="{StaticResource GoldSoft}"
+                                   IsRunning="{Binding IsLoading}"
+                                   IsVisible="{Binding IsLoading}"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   SemanticProperties.Description="Loading audio" />
+
+                <ImageButton Grid.Column="1"
+                             Source="{Binding PlayPauseDarkIcon}"
+                             Command="{Binding TogglePlayPauseCommand}"
+                             Style="{StaticResource GoldPlayButton}"
+                             Margin="10"
+                             VerticalOptions="Center"
+                             SemanticProperties.Description="Play">
+                    <!-- Screen readers say what the button will do right now -->
+                    <ImageButton.Triggers>
+                        <DataTrigger TargetType="ImageButton"
+                                     Binding="{Binding IsPlaying}"
+                                     Value="True">
+                            <Setter Property="SemanticProperties.Description" Value="Pause" />
+                        </DataTrigger>
+                    </ImageButton.Triggers>
+                </ImageButton>
+
+                <!-- "Loading…" stands here until the total time is known -->
+                <Label Grid.Column="2"
+                       Text="Loading…"
+                       Style="{StaticResource MutedText}"
+                       HorizontalOptions="End"
+                       IsVisible="{Binding IsLoading}" />
+
+                <Label Grid.Column="2"
+                       Text="{Binding DurationText}"
+                       Style="{StaticResource MutedText}"
+                       HorizontalOptions="End">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label"
+                                     Binding="{Binding IsLoading}"
+                                     Value="True">
+                            <Setter Property="IsVisible" Value="False" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+            </Grid>
+        </VerticalStackLayout>
+    </Grid>
+</ContentView>

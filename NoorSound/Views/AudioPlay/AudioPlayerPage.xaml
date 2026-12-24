@@ -4,6 +4,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              
 
+             xmlns:views="clr-namespace:NoorSound.Views.AudioPlay"
              xmlns:viewmodel="clr-namespace:NoorSound.ViewModels.AudioPlay"
              x:DataType="viewmodel:AudioPlayerViewModel"
 
@@ -12,94 +13,6 @@
 
     <!-- The audio itself is played by PlayerService (its MediaElement lives on HomePage),
          so this page only shows the state and has the controls. -->
-    <ScrollView>
-        <VerticalStackLayout Padding="{OnPlatform Default='24,8,24,24', Android='24,8,24,48'}" Spacing="20">
-
-            <Label Text="بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
-                   Style="{StaticResource ArabicText}"
-                   SemanticProperties.Description="Bismillah ir-Rahman ir-Raheem" />
-
-            <!-- Cover -->
-            <Border HeightRequest="320"
-                    StrokeThickness="1"
-                    Stroke="{StaticResource BorderGold}"
-                    BackgroundColor="{StaticResource BgSurface}">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="24" />
-                </Border.StrokeShape>
-                <!-- Logo placeholder shows through when the audio has no image -->
-                <Grid>
-                    <Image Source="noor_logo.png"
-                           Aspect="AspectFit"
-                           Opacity="0.35"
-                           AutomationProperties.IsInAccessibleTree="False"
-                           WidthRequest="120"
-                           HeightRequest="120"
-                           HorizontalOptions="Center"
-                           VerticalOptions="Center" />
-                    <Image Source="{Binding CurrentAudio.ImageUrl}"
-                           Aspect="AspectFill"
-                           SemanticProperties.Description="{Binding CurrentAudio.AudioName, StringFormat='Cover art for {0}'}" />
-                </Grid>
-            </Border>
-
-            <!-- Title + uploader -->
-            <VerticalStackLayout Spacing="2">
-                <Label Text="{Binding CurrentAudio.AudioName}"
-                       TextColor="{StaticResource TextPrimary}"
-                       FontFamily="SerifSemibold"
-                       FontSize="26"
-                       LineBreakMode="TailTruncation"
-                       MaxLines="2"
-                       SemanticProperties.HeadingLevel="Level1" />
-                <Label Text="{Binding CurrentAudio.Admin.Name}"
-                       TextColor="{StaticResource TextMuted}"
-                       FontSize="15"
-                       SemanticProperties.Description="{Binding CurrentAudio.Admin.Name, StringFormat='Uploaded by {0}'}" />
-            </VerticalStackLayout>
-
-            <!-- Progress -->
-            <VerticalStackLayout Spacing="0">
-                <Slider x:Name="ProgressSlider"
-                        Minimum="0"
-                        Maximum="1"
-                        Value="{Binding Progress, Mode=OneWay}"
-                        MinimumTrackColor="{StaticResource Gold}"
-                        MaximumTrackColor="{StaticResource TrackBg}"
-                        ThumbColor="{StaticResource Gold}"
-                        DragStarted="OnDragStarted"
-                        DragCompleted="OnDragCompleted"
-                        SemanticProperties.Description="Playback position"
-                        SemanticProperties.Hint="Drag to seek through the audio" />
-
-                <Grid ColumnDefinitions="*,*">
-                    <Label Grid.Column="0"
-                           Text="{Binding PositionText}"
-                           TextColor="{StaticResource TextMuted}"
-                           FontSize="12" />
-                    <Label Grid.Column="1"
-                           Text="{Binding DurationText}"
-                           TextColor="{StaticResource TextMuted}"
-                           FontSize="12"
-                           HorizontalOptions="End" />
-                </Grid>
-            </VerticalStackLayout>
-
-            <!-- Play / pause -->
-            <ImageButton Source="{Binding PlayPauseDarkIcon}"
-                         Command="{Binding TogglePlayPauseCommand}"
-                         Style="{StaticResource GoldPlayButton}"
-                         SemanticProperties.Description="Play">
-                <!-- Screen readers say what the button will do right now -->
-                <ImageButton.Triggers>
-                    <DataTrigger TargetType="ImageButton"
-                                 Binding="{Binding IsPlaying}"
-                                 Value="True">
-                        <Setter Property="SemanticProperties.Description" Value="Pause" />
-                    </DataTrigger>
-                </ImageButton.Triggers>
-            </ImageButton>
-
-        </VerticalStackLayout>
-    </ScrollView>
+    <!-- The whole layout is shared with the slide-up player (PlayerSheetView), so both always look the same. -->
+    <views:NowPlayingView Padding="{OnPlatform Default='0,8,0,24', Android='0,8,0,48'}" />
 </ContentPage>

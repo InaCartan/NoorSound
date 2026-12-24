@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BismiIllah Ar-Rahmaan Ar-Raheem -->
+<!-- NoorSound: the arched niche (mihrab shape) that holds the cover in the full player.
+     player_arch_lit.svg is the same shape with warm light, shown while the audio is playing. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="428" viewBox="0 0 360 428">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="428" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E1B15"/>
+      <stop offset="0.6" stop-color="#131318"/>
+      <stop offset="1" stop-color="#111116"/>
+    </linearGradient>
+  </defs>
+  <path d="M1.5,174 C1.5,84 100,44 180,2 C260,44 358.5,84 358.5,174 V404 A22,22 0 0 1 336.5,426 H23.5 A22,22 0 0 1 1.5,404 Z" fill="url(#night)" stroke="#D4AF37" stroke-opacity="0.32" stroke-width="1.2"/>
+  <path d="M10.5,176 C10.5,92 103,53 180,12.5 C257,53 349.5,92 349.5,176 V403 A14,14 0 0 1 335.5,417 H24.5 A14,14 0 0 1 10.5,403 Z" fill="none" stroke="#D4AF37" stroke-opacity="0.12" stroke-width="1"/>
+</svg>

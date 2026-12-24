@@ -317,6 +317,15 @@
         <Setter Property="TextColor" Value="{StaticResource Danger}" />
     </Style>
 
+    <!-- Title of the audio in the full player (NowPlayingView makes it bigger on wide screens) -->
+    <Style x:Key="PlayerTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="SerifSemibold" />
+        <Setter Property="FontSize" Value="26" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+        <Setter Property="LineBreakMode" Value="TailTruncation" />
+        <Setter Property="MaxLines" Value="2" />
+    </Style>
+
     <!-- Arabic text such as the Bismillah -->
     <Style x:Key="ArabicText" TargetType="Label">
         <Setter Property="FontFamily" Value="AmiriRegular" />
@@ -422,13 +431,31 @@
     <!-- Round gold play / pause button with a soft glow underneath -->
     <Style x:Key="GoldPlayButton" TargetType="ImageButton">
         <Setter Property="BackgroundColor" Value="{StaticResource Gold}" />
-        <Setter Property="WidthRequest" Value="68" />
-        <Setter Property="HeightRequest" Value="68" />
-        <Setter Property="CornerRadius" Value="34" />
-        <Setter Property="Padding" Value="18" />
+        <Setter Property="WidthRequest" Value="72" />
+        <Setter Property="HeightRequest" Value="72" />
+        <Setter Property="CornerRadius" Value="36" />
+        <Setter Property="Padding" Value="20" />
         <Setter Property="HorizontalOptions" Value="Center" />
         <Setter Property="Shadow">
             <Shadow Brush="{StaticResource GoldBrush}" Opacity="0.45" Radius="24" Offset="0,6" />
+        </Setter>
+        <!-- Press feedback: the button dips a little; with a mouse it lights up on hover -->
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="Scale" Value="0.94" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="PointerOver">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource GoldSoft}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
         </Setter>
     </Style>
 
