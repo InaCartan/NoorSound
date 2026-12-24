@@ -48,7 +48,15 @@ namespace NoorSound
 
             builder.Services.AddSingleton(provider =>
             {
-                return new Supabase.Client(url, key);
+                var options = new Supabase.SupabaseOptions
+                {
+                    // Auto login: remember the session between app starts (see SessionStore.cs)
+                    SessionHandler = new SessionStore(),
+                    // Refresh the login token automatically, so the user stays logged in
+                    AutoRefreshToken = true
+                };
+
+                return new Supabase.Client(url, key, options);
             });
 
 

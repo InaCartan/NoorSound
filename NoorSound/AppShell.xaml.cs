@@ -40,7 +40,9 @@ namespace NoorSound
             }
             else
             {
-                FlyoutBehavior = FlyoutBehavior.Flyout;
+                // Disabled (not Flyout): the app uses the bottom tabs, no side menu.
+                // Same as after a normal login, so auto login looks identical.
+                FlyoutBehavior = FlyoutBehavior.Disabled;
                 await GoToAsync(AppRoutes.Home);
             }
             
