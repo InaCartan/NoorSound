@@ -36,8 +36,7 @@
                 <Setter Property="MaxLines" Value="1" />
             </Style>
 
-            <Style x:Key="LibEmptyText" TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
+            <Style x:Key="LibEmptyText" TargetType="Label" BasedOn="{StaticResource MutedText}">
                 <Setter Property="FontSize" Value="14" />
                 <Setter Property="VerticalOptions" Value="Center" />
             </Style>
@@ -95,32 +94,27 @@
                     Text="Library"
                     SemanticProperties.HeadingLevel="Level1" />
 
+                <!-- Shared button styles, sized down to a compact 44px pill for the header
+                     (44px is the minimum comfortable touch target) -->
                 <Button
                     Grid.Column="1"
-                    BackgroundColor="{StaticResource Gold}"
+                    Style="{StaticResource PrimaryButton}"
                     Command="{Binding NavToAddAudioPageCommand}"
-                    CornerRadius="20"
-                    FontAttributes="Bold"
+                    CornerRadius="22"
                     FontSize="14"
-                    HeightRequest="40"
+                    HeightRequest="44"
                     Padding="16,0"
+                    VerticalOptions="Center"
                     Text="+ Audio"
-                    TextColor="{StaticResource BgBase}"
                     SemanticProperties.Description="Add a new audio" />
 
                 <Button
                     Grid.Column="2"
-                    BackgroundColor="Transparent"
-                    BorderColor="{StaticResource Gold}"
-                    BorderWidth="1.5"
+                    Style="{StaticResource SecondaryButton}"
                     Command="{Binding NavToAddPlaylistPageCommand}"
-                    CornerRadius="20"
-                    FontAttributes="Bold"
-                    FontSize="14"
-                    HeightRequest="40"
                     Padding="16,0"
+                    VerticalOptions="Center"
                     Text="+ Playlist"
-                    TextColor="{StaticResource Gold}"
                     SemanticProperties.Description="Create a new playlist" />
             </Grid>
 
