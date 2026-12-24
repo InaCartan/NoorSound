@@ -42,11 +42,10 @@
                          CornerRadius="2"
                          Color="{StaticResource Gold}"
                          VerticalOptions="Center" />
+                <!-- Shared serif gold page title, same as Library / Home -->
                 <Label Text="New audio"
-                       TextColor="{StaticResource TextPrimary}"
-                       FontSize="{OnIdiom Default=22, Desktop=26}"
-                       FontAttributes="Bold"
-                       VerticalOptions="Center"
+                       Style="{StaticResource PageTitle}"
+                       FontSize="{OnIdiom Default=24, Desktop=28}"
                        SemanticProperties.HeadingLevel="Level1" />
             </HorizontalStackLayout>
 
@@ -107,13 +106,13 @@
                     <Label Text="Audio File" Style="{StaticResource FieldLabel}" />
 
                     <Label Text="No file selected yet"
-                           FontSize="13"
-                           TextColor="{StaticResource TextMuted}"
+                           Style="{StaticResource MutedText}"
                            IsVisible="{Binding NewAudioUrl, Converter={StaticResource StringIsEmptyConverter}}" />
                     <Label Text="{Binding NewAudioUrl}"
                            FontSize="12"
                            TextColor="{StaticResource Gold}"
                            LineBreakMode="TailTruncation"
+                           SemanticProperties.Description="Selected audio file"
                            IsVisible="{Binding NewAudioUrl, Converter={StaticResource StringToBoolConverter}}" />
 
                     <Button Text="Pick Audio File"
@@ -126,13 +125,15 @@
             <!-- Submit -->
             <Button Text="Add Audio"
                     Style="{StaticResource PrimaryButton}"
+                    SemanticProperties.Hint="Uploads the audio with its name and cover"
                     Command="{Binding AddAudioCommand}"
                     Margin="0,8,0,0" />
 
             <ActivityIndicator IsRunning="{Binding IsBusy}"
                                IsVisible="{Binding IsBusy}"
                                Color="{StaticResource Gold}"
-                               HorizontalOptions="Center" />
+                               HorizontalOptions="Center"
+                               SemanticProperties.Description="Uploading audio" />
 
         </VerticalStackLayout>
     </ScrollView>
