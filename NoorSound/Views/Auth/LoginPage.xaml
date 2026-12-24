@@ -78,6 +78,7 @@
 
                     <Label
                         Text="{Binding EmailError}"
+                    IsVisible="{Binding EmailError, Converter={StaticResource StringToBoolConverter}}"
                         Style="{StaticResource ErrorText}"/>
 
             </VerticalStackLayout>
@@ -101,6 +102,7 @@
 
                 <Label
                     Text="{Binding PasswordError}"
+                    IsVisible="{Binding PasswordError, Converter={StaticResource StringToBoolConverter}}"
                     Style="{StaticResource ErrorText}"/>
 
             </VerticalStackLayout>

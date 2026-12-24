@@ -19,7 +19,7 @@
           TranslationY="3000"
           RowDefinitions="Auto,Auto,*,Auto,Auto,Auto"
           RowSpacing="16"
-          Padding="24,0,24,24"
+          Padding="{OnPlatform Default='24,0,24,24', Android='24,0,24,48'}"
           Background="{StaticResource PlayerBrush}">
 
         <!-- Top row: handle in the middle, close button on the right -->
