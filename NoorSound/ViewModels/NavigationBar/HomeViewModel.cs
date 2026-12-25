@@ -120,7 +120,7 @@ namespace NoorSound.ViewModels.NavigationBar
 
 
 
-        // In Shaa Allah ta'ala, this func navigates to AudioPlayerPage
+        // In Shaa Allah ta'ala, these func navigates their pages
         [RelayCommand]
         private async Task NavAudioPlayerPage(Audio? audio)
         {
@@ -129,18 +129,17 @@ namespace NoorSound.ViewModels.NavigationBar
             await _player.PlayAndExpandAsync(audio);
         }
 
-        // In Shaa Allah ta'ala, this func navigates to the Library tab ("See all" links)
         [RelayCommand]
         private async Task NavLibrary()
         {
-            await _navigationService.GoToAsync(AppRoutes.Library);
+            await _navigationService.GoToAsync(AppRoutes.Library); //maybe not needed?
         }
 
-        // In Shaa Allah ta'ala, this func navigates to ProfilePage
+        
         [RelayCommand]
         private async Task NavProfilePage()
         {
-            await _navigationService.GoToAsync(AppRoutes.Profile);
+            await _navigationService.GoToAsync(AppRoutes.Profile); //maybe not needed?
         }
     }
 }
