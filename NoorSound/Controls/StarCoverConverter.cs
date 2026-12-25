@@ -19,6 +19,7 @@ public class StarCoverConverter : IValueConverter
         {
             Audio audio => audio.Id,
             Playlist playlist => playlist.Id,
+            long number => number,   // only the Id is known (PlaylistPage)
             _ => 0   // nothing loaded yet: the gold 8-point star
         };
 

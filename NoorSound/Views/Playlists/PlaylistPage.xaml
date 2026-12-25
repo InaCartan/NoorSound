@@ -2,158 +2,233 @@
 
 <!-- BismiIllah Ar-Rahmaan Ar-Raheem -->
 
+<!-- Title is empty on purpose: the big name on the page is the title.
+     PlaylistPage.xaml.cs puts the name in the top bar when the big one has scrolled away. -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
 
              xmlns:viewmodel="clr-namespace:NoorSound.ViewModels.Playlists"
              x:DataType="viewmodel:PlaylistViewModel"
              xmlns:audio="clr-namespace:NoorSound.Models.Audio"
-             xmlns:playlist="clr-namespace:NoorSound.Models.Playlist"
+             xmlns:controls="clr-namespace:NoorSound.Controls"
+             xmlns:views="clr-namespace:NoorSound.Views.Playlists"
 
              x:Class="NoorSound.Views.Playlists.PlaylistPage"
-             Title="{Binding PlaylistName}"
-             BackgroundColor="{StaticResource BgBase}">
+             Title=""
+             BackgroundColor="{StaticResource BgBase}"
+             ControlTemplate="{StaticResource PageWithMiniPlayer}">
 
     <ContentPage.Resources>
         <ResourceDictionary>
 
+            <!-- Responsive size: desktop (Windows / Mac) gets bigger covers -->
+            <OnIdiom x:Key="CoverSize" x:TypeArguments="x:Double" Default="56" Desktop="64" />
 
-            <!-- Font sizes: a little bigger on desktop -->
-            <OnIdiom x:Key="RowTitleSize" x:TypeArguments="x:Double" Default="15" Desktop="17" />
-            <OnIdiom x:Key="RowSubtitleSize" x:TypeArguments="x:Double" Default="12" Desktop="13" />
-
-            <!-- Text styles -->
+            <!-- Text styles. The font and size come from BilingualLabel (it knows Arabic) -->
             <Style x:Key="RowTitle" TargetType="Label">
                 <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
-                <Setter Property="FontSize" Value="{StaticResource RowTitleSize}" />
-                <Setter Property="FontAttributes" Value="Bold" />
                 <Setter Property="LineBreakMode" Value="TailTruncation" />
                 <Setter Property="MaxLines" Value="2" />
             </Style>
 
             <Style x:Key="RowSubtitle" TargetType="Label">
                 <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
-                <Setter Property="FontSize" Value="{StaticResource RowSubtitleSize}" />
                 <Setter Property="LineBreakMode" Value="TailTruncation" />
                 <Setter Property="MaxLines" Value="1" />
             </Style>
 
-            <!-- Shown behind cover images; visible only when an audio has no image -->
-            <Style x:Key="CoverPlaceholder" TargetType="Image">
-                <Setter Property="Source" Value="noor_logo.png" />
-                <Setter Property="Aspect" Value="AspectFit" />
-                <Setter Property="Opacity" Value="0.35" />
-                <Setter Property="HorizontalOptions" Value="Center" />
-                <Setter Property="VerticalOptions" Value="Center" />
+            <!-- Fills a cover frame; decorative, so screen readers skip it (they read the title) -->
+            <Style x:Key="CoverImage" TargetType="Image">
+                <Setter Property="Aspect" Value="AspectFill" />
+                <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
             </Style>
 
-            <!-- Responsive sizes: phones keep the compact size, desktop (Windows / Mac) gets bigger covers -->
-            <OnIdiom x:Key="CoverSize" x:TypeArguments="x:Double" Default="60" Desktop="76" />
-            <OnIdiom x:Key="PlaceholderSize" x:TypeArguments="x:Double" Default="30" Desktop="38" />
-            <OnIdiom x:Key="PageMargin" x:TypeArguments="Thickness" Default="16,12" Desktop="32,20" />
+            <!-- Grey block shown while the page loads -->
+            <Style x:Key="LoadingBlock" TargetType="BoxView">
+                <Setter Property="Color" Value="{StaticResource BgElevated}" />
+                <Setter Property="CornerRadius" Value="7" />
+                <Setter Property="HeightRequest" Value="14" />
+                <Setter Property="HorizontalOptions" Value="Start" />
+                <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
+            </Style>
+
+            <!-- Grey block in the place of a cover -->
+            <Style x:Key="LoadingCover" TargetType="BoxView" BasedOn="{StaticResource LoadingBlock}">
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="WidthRequest" Value="{StaticResource CoverSize}" />
+                <Setter Property="HeightRequest" Value="{StaticResource CoverSize}" />
+            </Style>
+
+            <controls:StarCoverConverter x:Key="StarCover" />
+            <controls:IsSameAudioConverter x:Key="IsSameAudio" />
 
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <CollectionView Margin="{StaticResource PageMargin}"
-                    ItemsSource="{Binding Audios}">
+    <!-- Phone: one column, the star scrolls away together with the list.
+         Wide:  the star stays on the left while the list scrolls on the right.
+         PlaylistPage.xaml.cs (OnPageSizeChanged) chooses the layout. -->
+    <Grid x:Name="PageRoot" SizeChanged="OnPageSizeChanged">
 
-        <CollectionView.ItemsLayout>
-            <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
-        </CollectionView.ItemsLayout>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="SideColumn" Width="0" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
 
-        <!-- Header: playlist name with a gold accent bar -->
-        <CollectionView.Header>
-            <HorizontalStackLayout Spacing="10" Padding="0,4,0,14">
-                <BoxView WidthRequest="4"
-                         HeightRequest="24"
-                         CornerRadius="2"
-                         Color="{StaticResource Gold}"
-                         VerticalOptions="Center" />
-                <!-- Shared serif gold page title, same as Library / Home -->
-                <Label Text="{Binding PlaylistName}"
-                       Style="{StaticResource PageTitle}"
-                       FontSize="{OnIdiom Default=24, Desktop=28}"
-                       LineBreakMode="TailTruncation"
-                       SemanticProperties.HeadingLevel="Level1" />
-            </HorizontalStackLayout>
-        </CollectionView.Header>
+        <!-- ===== Wide only: star and name on the left =====
+             In a ScrollView, so a long name can still be read in a low window. -->
+        <ScrollView x:Name="SideHeroScroll"
+                    Grid.Column="0"
+                    VerticalScrollBarVisibility="Never"
+                    IsVisible="False">
+            <views:PlaylistHeroView x:Name="SideHero" />
+        </ScrollView>
 
-        <!-- Empty state: logo + friendly message instead of a plain grey line -->
-        <CollectionView.EmptyView>
-            <VerticalStackLayout Spacing="12"
-                                 Padding="24,48"
-                                 HorizontalOptions="Center"
-                                 VerticalOptions="Center">
-                <Border WidthRequest="72"
-                        HeightRequest="72"
-                        HorizontalOptions="Center"
-                        StrokeThickness="1"
-                        Stroke="{StaticResource BorderGoldStrong}"
-                        BackgroundColor="{StaticResource BgSurface}"
-                        SemanticProperties.Description="Empty playlist">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="36" />
-                    </Border.StrokeShape>
-                    <Image Style="{StaticResource CoverPlaceholder}"
-                           WidthRequest="40"
-                           HeightRequest="40" />
-                </Border>
-                <Label Text="This playlist has no audios yet."
-                       Style="{StaticResource SectionHeading}"
-                       FontSize="18"
-                       HorizontalTextAlignment="Center"
-                       SemanticProperties.HeadingLevel="Level2" />
-                <Label Text="Audios you add to this playlist will show up here."
-                       Style="{StaticResource MutedText}"
-                       HorizontalTextAlignment="Center" />
-            </VerticalStackLayout>
-        </CollectionView.EmptyView>
+        <CollectionView x:Name="AudioList"
+                        Grid.Column="1"
+                        ItemsSource="{Binding Audios}"
+                        Scrolled="OnListScrolled">
 
-        <CollectionView.ItemTemplate>
-            <DataTemplate x:DataType="audio:Audio">
-                <Border
-                    Padding="10"
-                    BackgroundColor="{StaticResource BgSurface}"
-                    Stroke="{StaticResource BorderSubtle}"
-                    StrokeThickness="1"
-                    SemanticProperties.Description="{Binding AudioName}">
+            <!-- ===== Above the list ===== -->
+            <CollectionView.Header>
+                <VerticalStackLayout x:Name="ListTop" Padding="0,0,0,16">
 
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="12" />
-                    </Border.StrokeShape>
+                    <!-- Phone only: star and name -->
+                    <views:PlaylistHeroView x:Name="TopHero" />
 
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <!-- Loading: grey blocks where the list will be -->
+                    <VerticalStackLayout x:Name="LoadingRows"
+                                         Spacing="16"
+                                         Margin="0,24,0,0"
+                                         IsVisible="{Binding IsLoading}"
+                                         SemanticProperties.Description="Loading audios">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <BoxView Style="{StaticResource LoadingCover}" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                                <BoxView Style="{StaticResource LoadingBlock}" WidthRequest="208" />
+                                <BoxView Style="{StaticResource LoadingBlock}" WidthRequest="88" HeightRequest="10" CornerRadius="5" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <BoxView Style="{StaticResource LoadingCover}" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                                <BoxView Style="{StaticResource LoadingBlock}" WidthRequest="152" />
+                                <BoxView Style="{StaticResource LoadingBlock}" WidthRequest="88" HeightRequest="10" CornerRadius="5" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <BoxView Style="{StaticResource LoadingCover}" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                                <BoxView Style="{StaticResource LoadingBlock}" WidthRequest="184" />
+                                <BoxView Style="{StaticResource LoadingBlock}" WidthRequest="88" HeightRequest="10" CornerRadius="5" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
 
-                        <!-- Cover: logo placeholder sits behind the image, so it shows when there is no image -->
+                    <!-- Empty or failed: only one of these two is visible at a time.
+                         They are here and not in CollectionView.EmptyView, because EmptyView
+                         would also show while the audios are still loading. -->
+                    <Grid x:Name="Message" Margin="0,24,0,0">
+                        <VerticalStackLayout IsVisible="{Binding ShowEmpty}">
+                            <Label Text="No audios here yet"
+                                   Style="{StaticResource SectionHeading}"
+                                   HorizontalTextAlignment="Center"
+                                   SemanticProperties.HeadingLevel="Level2" />
+                            <Label Text="Audios added to this playlist will show up here."
+                                   TextColor="{StaticResource TextMuted}"
+                                   FontSize="15"
+                                   HorizontalTextAlignment="Center"
+                                   Margin="0,8,0,0" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout IsVisible="{Binding ShowError}">
+                            <Label Text="Couldn't load this playlist"
+                                   Style="{StaticResource SectionHeading}"
+                                   HorizontalTextAlignment="Center"
+                                   SemanticProperties.HeadingLevel="Level2" />
+                            <Label Text="Check your internet connection, then try again."
+                                   TextColor="{StaticResource TextMuted}"
+                                   FontSize="15"
+                                   HorizontalTextAlignment="Center"
+                                   Margin="0,8,0,24" />
+                            <!-- The space below keeps the glow of the button from being cut off -->
+                            <Button Text="Try again"
+                                    Style="{StaticResource HeroButton}"
+                                    HorizontalOptions="Center"
+                                    Margin="0,0,0,32"
+                                    Command="{Binding LoadPlaylistAudiosCommand}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </CollectionView.Header>
+
+            <!-- A bit of air under the last audio -->
+            <CollectionView.Footer>
+                <Grid HeightRequest="16" />
+            </CollectionView.Footer>
+
+            <!-- ===== One audio ===== -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="audio:Audio">
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="12"
+                          Padding="0,8"
+                          SemanticProperties.Description="{Binding AudioName}">
+
+                        <!-- Cover (the star shows when there is no image) -->
                         <Border Grid.Column="0"
                                 WidthRequest="{StaticResource CoverSize}"
                                 HeightRequest="{StaticResource CoverSize}"
+                                VerticalOptions="Center"
                                 StrokeThickness="0"
-                                BackgroundColor="{StaticResource BgInset}">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="8" />
-                            </Border.StrokeShape>
+                                StrokeShape="RoundRectangle 8"
+                                BackgroundColor="{StaticResource BgSurface}">
                             <Grid>
-                                <Image Style="{StaticResource CoverPlaceholder}"
-                                       WidthRequest="{StaticResource PlaceholderSize}"
-                                       HeightRequest="{StaticResource PlaceholderSize}" />
-                                <Image Aspect="AspectFill"
-                                       Source="{Binding ImageUrl}" />
+                                <Image Source="{Binding ., Converter={StaticResource StarCover}}" Style="{StaticResource CoverImage}" />
+                                <Image Source="{Binding ImageUrl}" Style="{StaticResource CoverImage}" />
                             </Grid>
                         </Border>
 
-                        <VerticalStackLayout Grid.Column="1"
-                                             Spacing="2"
-                                             VerticalOptions="Center">
-                            <Label Text="{Binding AudioName}"
-                                   Style="{StaticResource RowTitle}" />
-                            <Label Text="{Binding Admin.Name}"
-                                   Style="{StaticResource RowSubtitle}" />
+                        <!-- Gold bars: only on the audio that is in the player right now -->
+                        <Image x:Name="PlayingIcon"
+                               Grid.Column="2"
+                               Source="ic_playing_gold.png"
+                               WidthRequest="24"
+                               HeightRequest="24"
+                               VerticalOptions="Center"
+                               SemanticProperties.Description="In the player now">
+                            <Image.IsVisible>
+                                <MultiBinding Converter="{StaticResource IsSameAudio}" FallbackValue="False">
+                                    <Binding Path="." />
+                                    <Binding Source="{RelativeSource AncestorType={x:Type viewmodel:PlaylistViewModel}}"
+                                             Path="Player.CurrentAudio" />
+                                </MultiBinding>
+                            </Image.IsVisible>
+                        </Image>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <controls:BilingualLabel Text="{Binding AudioName}"
+                                                     TextSize="15"
+                                                     LatinFont="OpenSansSemibold"
+                                                     ArabicFont="AmiriBold"
+                                                     Style="{StaticResource RowTitle}">
+                                <!-- The title turns gold together with the bars -->
+                                <controls:BilingualLabel.Triggers>
+                                    <DataTrigger TargetType="controls:BilingualLabel"
+                                                 Binding="{Binding Source={x:Reference PlayingIcon}, Path=IsVisible}"
+                                                 Value="True">
+                                        <Setter Property="TextColor" Value="{StaticResource Gold}" />
+                                    </DataTrigger>
+                                </controls:BilingualLabel.Triggers>
+                            </controls:BilingualLabel>
+
+                            <controls:BilingualLabel Text="{Binding Admin.Name}"
+                                                     TextSize="13"
+                                                     Style="{StaticResource RowSubtitle}" />
                         </VerticalStackLayout>
                     </Grid>
-                </Border>
-            </DataTemplate>
-        </CollectionView.ItemTemplate>
-    </CollectionView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
 </ContentPage>

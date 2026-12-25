@@ -31,6 +31,15 @@ public class BilingualLabel : Label
         set { _arabicFont = value; ApplyFont(); }
     }
 
+    // True: the text stands in the middle (for titles under a centred cover)
+    private bool _isCentered;
+
+    public bool IsCentered
+    {
+        get => _isCentered;
+        set { _isCentered = value; ApplyFont(); }
+    }
+
     // MAUI calls this every time a property changes. Only a new text matters here.
     protected override void OnPropertyChanged(string? propertyName = null)
     {
@@ -51,7 +60,8 @@ public class BilingualLabel : Label
         FlowDirection = isArabic ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 
         // In right-to-left text "End" is the left side, so an Arabic title stays next to its cover
-        HorizontalTextAlignment = isArabic ? TextAlignment.End : TextAlignment.Start;
+        HorizontalTextAlignment = _isCentered ? TextAlignment.Center
+            : isArabic ? TextAlignment.End : TextAlignment.Start;
     }
 
     // Looks at the first letter: U+0600 to U+06FF is the Arabic block of Unicode

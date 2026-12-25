@@ -87,6 +87,13 @@
         <GradientStop Color="#000E0E12" Offset="0.6" />
     </LinearGradientBrush>
 
+    <!-- Playlist page: the star cover glows in the dark. This round fade hides the square edges of the image.
+         Use it on a square view only, a circle doesn't fit in other shapes. -->
+    <RadialGradientBrush x:Key="StarGlowFade" Center="0.5,0.5" Radius="0.5">
+        <GradientStop Color="#000E0E12" Offset="0.62" />
+        <GradientStop Color="#0E0E12" Offset="1.0" />
+    </RadialGradientBrush>
+
     <!-- Full player background: lamp-lit gold at the top fading into midnight -->
     <LinearGradientBrush x:Key="PlayerBrush" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#2A2312" Offset="0.0" />

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<!-- BismiIllah Ar-Rahmaan Ar-Raheem -->
+
+<!-- The top of PlaylistPage: the star cover of the playlist, its name and the number of audios.
+     PlaylistPage uses it twice: above the list on phones, and left of the list on wide screens. -->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:NoorSound.Controls"
+             xmlns:viewmodel="clr-namespace:NoorSound.ViewModels.Playlists"
+             x:Class="NoorSound.Views.Playlists.PlaylistHeroView"
+             x:DataType="viewmodel:PlaylistViewModel"
+             Loaded="OnLoaded">
+
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <controls:StarCoverConverter x:Key="StarCover" />
+        </ResourceDictionary>
+    </ContentView.Resources>
+
+    <VerticalStackLayout>
+
+        <!-- The same star as on the Home page. The fade on top hides the square edges of the image,
+             so the star seems to glow in the dark. Decorative, so screen readers skip it. -->
+        <Grid x:Name="Star"
+              WidthRequest="240"
+              HeightRequest="240"
+              HorizontalOptions="Center">
+            <Image Source="{Binding PlaylistId, Converter={StaticResource StarCover}}"
+                   Aspect="AspectFill"
+                   AutomationProperties.IsInAccessibleTree="False" />
+            <Grid Background="{StaticResource StarGlowFade}" InputTransparent="True" />
+        </Grid>
+
+        <controls:BilingualLabel x:Name="NameLabel"
+                                 Text="{Binding PlaylistName}"
+                                 TextSize="30"
+                                 LatinFont="SerifSemibold"
+                                 ArabicFont="AmiriBold"
+                                 IsCentered="True"
+                                 Style="{StaticResource HeroTitle}"
+                                 SemanticProperties.HeadingLevel="Level1" />
+
+        <!-- "8 audios", or a grey block while loading. Hidden when the playlist is empty -->
+        <Label Text="{Binding CountText}"
+               TextColor="{StaticResource TextMuted}"
+               FontSize="15"
+               HorizontalOptions="Center"
+               Margin="0,8,0,0">
+            <Label.Triggers>
+                <DataTrigger TargetType="Label" Binding="{Binding CountText}" Value="">
+                    <Setter Property="IsVisible" Value="False" />
+                </DataTrigger>
+            </Label.Triggers>
+        </Label>
+
+        <BoxView Color="{StaticResource BgElevated}"
+                 CornerRadius="7"
+                 WidthRequest="72"
+                 HeightRequest="14"
+                 HorizontalOptions="Center"
+                 Margin="0,12,0,0"
+                 IsVisible="{Binding IsLoading}"
+                 AutomationProperties.IsInAccessibleTree="False" />
+    </VerticalStackLayout>
+</ContentView>

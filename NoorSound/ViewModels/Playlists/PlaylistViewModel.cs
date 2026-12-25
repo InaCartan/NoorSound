@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using NoorSound.Models.Audio;
 using NoorSound.Services.Interfaces;
+using NoorSound.ViewModels.AudioPlay;
 using System.Collections.ObjectModel;
 
 namespace NoorSound.ViewModels.Playlists
@@ -23,21 +24,52 @@ namespace NoorSound.ViewModels.Playlists
         [ObservableProperty]
         public partial long PlaylistId { get; set; }
 
+        // ------- What the page shows (display only) -------
+
+        // True while the very first load is running, so the page shows grey placeholders
+        [ObservableProperty]
+        public partial bool IsLoading { get; set; }
+
+        // True when loading worked, but the playlist has no audios
+        [ObservableProperty]
+        public partial bool ShowEmpty { get; set; }
+
+        // True when loading failed and there is nothing on screen to fall back to
+        [ObservableProperty]
+        public partial bool ShowError { get; set; }
+
+        // "8 audios" under the title. Empty while there is nothing to count
+        [ObservableProperty]
+        public partial string CountText { get; set; } = string.Empty;
+
+        // The page uses this to mark the audio that is in the player
+        public AudioPlayerViewModel Player { get; }
+
         public PlaylistViewModel(
             IDataService dataService,
             IAuthService authService,
             IDialogService dialogService,
-            INavigationService navigationService)
+            INavigationService navigationService,
+            AudioPlayerViewModel player)
         {
             _dataService = dataService;
             _authService = authService;
             _dialogService = dialogService;
             _navigationService = navigationService;
+            Player = player;
         }
 
         [RelayCommand]
         public async Task LoadPlaylistAudios()
         {
+            // Placeholders only when the page is still bare; otherwise the old content stays visible
+            if (Audios.Count == 0)
+            {
+                ShowEmpty = false;
+                ShowError = false;
+                IsLoading = true;
+            }
+
             try
             {
                 // Fetch first, so a failed load doesn't wipe the list
@@ -48,10 +80,34 @@ namespace NoorSound.ViewModels.Playlists
                 {
                     Audios.Add(audio);
                 }
+
+                CountText = Audios.Count switch
+                {
+                    0 => string.Empty,
+                    1 => "1 audio",
+                    _ => $"{Audios.Count} audios"
+                };
+
+                ShowError = false;
+                ShowEmpty = Audios.Count == 0;
             }
             catch
             {
-                await _dialogService.ShowAlert("Error", "Something didn't work, try again");
+                // Nothing on screen yet: the page itself explains it, with a "Try again" button.
+                // Otherwise keep the old content and tell the user in an alert.
+                if (Audios.Count == 0)
+                {
+                    ShowEmpty = false;
+                    ShowError = true;
+                }
+                else
+                {
+                    await _dialogService.ShowAlert("Error", "Something didn't work, try again");
+                }
+            }
+            finally
+            {
+                IsLoading = false;
             }
         }
 
