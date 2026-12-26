@@ -3,107 +3,239 @@
 <!-- BismiIllah Ar-Rahmaan Ar-Raheem -->
 
 <!-- The mini player. It is placed at the bottom of every tab page by the ControlTemplate in App.xaml,
-     so it sits right above the tab bar. It hides itself when nothing is playing. -->
+     so it sits right above the tab bar. It hides itself when nothing is playing.
+
+     Phone (narrow): cover in a small arch, title, play button with the progress as a gold ring.
+     Desktop (wide): the same, plus a slider with the times and a button that opens the full player.
+     The code-behind chooses the layout and lights the "lamp" while the audio plays (like the full player). -->
 <ContentView xmlns:viewmodel="clr-namespace:NoorSound.ViewModels.AudioPlay"
+             xmlns:controls="clr-namespace:NoorSound.Controls"
              x:Class="NoorSound.Views.AudioPlay.MiniPlayerView"
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:DataType="viewmodel:AudioPlayerViewModel"
-             IsVisible="{Binding HasAudio}">
+             SizeChanged="OnViewSizeChanged"
+             Loaded="OnLoaded"
+             Unloaded="OnUnloaded">
 
-    <Border Margin="8,4,8,8"
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <!-- Gives an audio without an image one of the 4 star covers (same one as on Home) -->
+            <controls:StarCoverConverter x:Key="StarCover" />
+
+            <!-- Fills the arch; decorative, so screen readers skip it (they read the title) -->
+            <Style x:Key="MiniCoverImage" TargetType="Image">
+                <Setter Property="Aspect" Value="AspectFill" />
+                <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
+            </Style>
+
+            <!-- "8:12" and "24:05" next to the slider. Fixed width, so the slider doesn't jump -->
+            <Style x:Key="MiniTime" TargetType="Label" BasedOn="{StaticResource MutedText}">
+                <Setter Property="WidthRequest" Value="56" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+        </ResourceDictionary>
+    </ContentView.Resources>
+
+    <Border x:Name="Bar"
+            IsVisible="{Binding HasAudio}"
+            Margin="12,8"
             Padding="0"
-            HeightRequest="56"
+            HeightRequest="72"
+            MaximumWidthRequest="1120"
             BackgroundColor="{StaticResource BgElevated}"
-            Stroke="{StaticResource BorderGold}"
-            StrokeThickness="1"
-            SemanticProperties.Description="{Binding CurrentAudio.AudioName, StringFormat='Now playing: {0}'}"
-            SemanticProperties.Hint="Opens the full player">
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 16">
 
-        <Border.StrokeShape>
-            <RoundRectangle CornerRadius="16" />
-        </Border.StrokeShape>
+        <Grid>
+            <!-- Warm lamp light behind the cover: fades in while the audio plays (see ShowPlayingState) -->
+            <Grid x:Name="Lamp"
+                  Background="{StaticResource MiniPlayerLamp}"
+                  Opacity="0"
+                  InputTransparent="True" />
 
-        <!-- Tap anywhere on the mini player to open the full player -->
-        <Border.GestureRecognizers>
-            <TapGestureRecognizer Command="{Binding OpenPlayerCommand}" />
-            <SwipeGestureRecognizer Direction="Up" Command="{Binding OpenPlayerCommand}" />
-        </Border.GestureRecognizers>
+            <Grid ColumnDefinitions="*,Auto,Auto" Padding="12,0">
 
-        <Grid RowDefinitions="*,2">
+                <!-- ===== Cover and title =====
+                     Tap here (or swipe up) to open the full player.
+                     The gestures are not on the whole bar, so using the slider never opens the player. -->
+                <Grid x:Name="OpenArea"
+                      Grid.Column="0"
+                      ColumnDefinitions="48,*"
+                      ColumnSpacing="12"
+                      BackgroundColor="Transparent"
+                      SemanticProperties.Description="{Binding CurrentAudio.AudioName, StringFormat='Now playing: {0}'}"
+                      SemanticProperties.Hint="Opens the full player">
 
-            <Grid Grid.Row="0"
-                  ColumnDefinitions="Auto,*,Auto"
-                  ColumnSpacing="10"
-                  Padding="8,0,4,0">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnOpenTapped" Command="{Binding OpenPlayerCommand}" />
+                        <SwipeGestureRecognizer Direction="Up" Command="{Binding OpenPlayerCommand}" />
+                    </Grid.GestureRecognizers>
 
-                <!-- Cover (decorative: hidden from screen readers, the title is read instead) -->
-                <Border Grid.Column="0"
-                        AutomationProperties.IsInAccessibleTree="False"
-                        WidthRequest="40"
-                        HeightRequest="40"
-                        StrokeThickness="0"
-                        BackgroundColor="{StaticResource BgSurface}"
-                        VerticalOptions="Center">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="8" />
-                    </Border.StrokeShape>
-                    <!-- Logo placeholder shows through when the audio has no image -->
-                    <Grid>
-                        <Image Source="noor_logo.png"
-                               Aspect="AspectFit"
-                               Opacity="0.35"
-                               WidthRequest="24"
-                               HeightRequest="24"
-                               HorizontalOptions="Center"
-                               VerticalOptions="Center" />
-                        <Image Source="{Binding CurrentAudio.ImageUrl}" Aspect="AspectFill" />
+                    <!-- The cover stands in a small arch, the same shape as in the full player -->
+                    <Grid Grid.Column="0"
+                          WidthRequest="48"
+                          HeightRequest="56"
+                          VerticalOptions="Center">
+
+                        <Grid>
+                            <!-- Cuts the cover into the arch shape (the numbers are for 48 x 56) -->
+                            <Grid.Clip>
+                                <PathGeometry Figures="M1,24 C1,14 14,8 24,1 C34,8 47,14 47,24 L47,50 Q47,55 42,55 L6,55 Q1,55 1,50 Z" />
+                            </Grid.Clip>
+
+                            <!-- The star cover sits behind the image, so it shows when there is no image -->
+                            <Image Source="{Binding CurrentAudio, Converter={StaticResource StarCover}}"
+                                   Style="{StaticResource MiniCoverImage}" />
+                            <Image Source="{Binding CurrentAudio.ImageUrl}"
+                                   Style="{StaticResource MiniCoverImage}" />
+                        </Grid>
+
+                        <!-- Gold line around the arch: bright while playing, dim when paused -->
+                        <Path x:Name="ArchLine"
+                              Data="M1,24 C1,14 14,8 24,1 C34,8 47,14 47,24 L47,50 Q47,55 42,55 L6,55 Q1,55 1,50 Z"
+                              Stroke="{StaticResource GoldBrush}"
+                              StrokeThickness="1.5"
+                              Opacity="0.35"
+                              InputTransparent="True" />
                     </Grid>
-                </Border>
 
-                <!-- Title + uploader -->
-                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                    <Label Text="{Binding CurrentAudio.AudioName}"
-                           TextColor="{StaticResource TextPrimary}"
-                           FontSize="13"
-                           FontAttributes="Bold"
-                           LineBreakMode="TailTruncation"
-                           MaxLines="1" />
-                    <Label Text="{Binding CurrentAudio.Admin.Name}"
-                           TextColor="{StaticResource TextMuted}"
-                           FontSize="12"
-                           LineBreakMode="TailTruncation"
-                           MaxLines="1" />
-                </VerticalStackLayout>
+                    <!-- Title + uploader. BilingualLabel switches to the Amiri font for Arabic names -->
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                        <controls:BilingualLabel Text="{Binding CurrentAudio.AudioName}"
+                                                 TextSize="15"
+                                                 LatinFont="OpenSansSemibold"
+                                                 ArabicFont="AmiriBold"
+                                                 TextColor="{StaticResource TextPrimary}"
+                                                 LineBreakMode="TailTruncation"
+                                                 MaxLines="1" />
 
-                <!-- Play / pause -->
-                <ImageButton Grid.Column="2"
-                             Source="{Binding PlayPauseLightIcon}"
-                             Command="{Binding TogglePlayPauseCommand}"
-                             WidthRequest="44"
-                             HeightRequest="44"
-                             Padding="10"
-                             BackgroundColor="Transparent"
-                             VerticalOptions="Center"
-                             SemanticProperties.Description="Play">
-                    <!-- Screen readers say what the button will do right now -->
-                    <ImageButton.Triggers>
-                        <DataTrigger TargetType="ImageButton"
-                                     Binding="{Binding IsPlaying}"
-                                     Value="True">
-                            <Setter Property="SemanticProperties.Description" Value="Pause" />
-                        </DataTrigger>
-                    </ImageButton.Triggers>
-                </ImageButton>
+                        <controls:BilingualLabel Text="{Binding CurrentAudio.Admin.Name}"
+                                                 TextSize="13"
+                                                 TextColor="{StaticResource TextMuted}"
+                                                 LineBreakMode="TailTruncation"
+                                                 MaxLines="1">
+                            <controls:BilingualLabel.Triggers>
+                                <DataTrigger TargetType="controls:BilingualLabel"
+                                             Binding="{Binding IsLoading}"
+                                             Value="True">
+                                    <Setter Property="IsVisible" Value="False" />
+                                </DataTrigger>
+                            </controls:BilingualLabel.Triggers>
+                        </controls:BilingualLabel>
+
+                        <!-- Stands in for the uploader until the audio is opened -->
+                        <Label Text="Loading…"
+                               Style="{StaticResource MutedText}"
+                               IsVisible="{Binding IsLoading}" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- ===== Play / pause, with the progress as a ring around it ===== -->
+                <Grid Grid.Column="1"
+                      WidthRequest="48"
+                      HeightRequest="48"
+                      Margin="12,0,0,0"
+                      VerticalOptions="Center">
+
+                    <controls:ProgressRing x:Name="Ring"
+                                           Progress="{Binding Progress}"
+                                           RingColor="{StaticResource GoldDeep}"
+                                           TrackColor="{StaticResource TrackRaised}"
+                                           InputTransparent="True"
+                                           AutomationProperties.IsInAccessibleTree="False">
+                        <!-- Bright gold only while playing, darker gold when paused -->
+                        <controls:ProgressRing.Triggers>
+                            <DataTrigger TargetType="controls:ProgressRing"
+                                         Binding="{Binding IsPlaying}"
+                                         Value="True">
+                                <Setter Property="RingColor" Value="{StaticResource Gold}" />
+                            </DataTrigger>
+                        </controls:ProgressRing.Triggers>
+                    </controls:ProgressRing>
+
+                    <!-- Turning ring while the audio is being opened -->
+                    <ActivityIndicator Color="{StaticResource GoldSoft}"
+                                       WidthRequest="48"
+                                       HeightRequest="48"
+                                       IsRunning="{Binding IsLoading}"
+                                       IsVisible="{Binding IsLoading}"
+                                       InputTransparent="True"
+                                       SemanticProperties.Description="Loading audio" />
+
+                    <ImageButton Source="{Binding PlayPauseLightIcon}"
+                                 Command="{Binding TogglePlayPauseCommand}"
+                                 WidthRequest="48"
+                                 HeightRequest="48"
+                                 Padding="13"
+                                 CornerRadius="24"
+                                 BackgroundColor="Transparent"
+                                 SemanticProperties.Description="Play"
+                                 SemanticProperties.Hint="{Binding PositionText, StringFormat='Position {0}'}">
+                        <!-- Screen readers say what the button will do right now -->
+                        <ImageButton.Triggers>
+                            <DataTrigger TargetType="ImageButton"
+                                         Binding="{Binding IsPlaying}"
+                                         Value="True">
+                                <Setter Property="SemanticProperties.Description" Value="Pause" />
+                            </DataTrigger>
+                        </ImageButton.Triggers>
+                    </ImageButton>
+                </Grid>
+
+                <!-- ===== Only on wide screens: time | slider | total time | open the player =====
+                     The code-behind shows it and sets its width. -->
+                <Grid x:Name="WideControls"
+                      Grid.Column="2"
+                      ColumnDefinitions="Auto,*,Auto,Auto"
+                      ColumnSpacing="8"
+                      Margin="8,0,0,0"
+                      IsVisible="False">
+
+                    <Label Grid.Column="0"
+                           Text="{Binding PositionText}"
+                           Style="{StaticResource MiniTime}" />
+
+                    <Slider x:Name="ProgressSlider"
+                            Grid.Column="1"
+                            Minimum="0"
+                            Maximum="1"
+                            MinimumHeightRequest="44"
+                            VerticalOptions="Center"
+                            Value="{Binding Progress, Mode=OneWay}"
+                            MinimumTrackColor="{StaticResource Gold}"
+                            MaximumTrackColor="{StaticResource TrackRaised}"
+                            ThumbColor="{StaticResource Gold}"
+                            DragStarted="OnDragStarted"
+                            DragCompleted="OnDragCompleted"
+                            SemanticProperties.Description="Playback position"
+                            SemanticProperties.Hint="Drag to seek through the audio" />
+
+                    <!-- See-through (not hidden) while loading, so the slider keeps its size -->
+                    <Label Grid.Column="2"
+                           Text="{Binding DurationText}"
+                           Style="{StaticResource MiniTime}">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding IsLoading}"
+                                         Value="True">
+                                <Setter Property="Opacity" Value="0" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+
+                    <ImageButton Grid.Column="3"
+                                 Source="ic_chevron_up_light.png"
+                                 Command="{Binding OpenPlayerCommand}"
+                                 WidthRequest="44"
+                                 HeightRequest="44"
+                                 Padding="10"
+                                 BackgroundColor="Transparent"
+                                 VerticalOptions="Center"
+                                 SemanticProperties.Description="Open the full player" />
+                </Grid>
             </Grid>
-
-            <!-- Thin progress line at the bottom -->
-            <ProgressBar Grid.Row="1"
-                         SemanticProperties.Description="Playback progress"
-                         Progress="{Binding Progress}"
-                         ProgressColor="{StaticResource Gold}"
-                         BackgroundColor="{StaticResource TrackBg}"
-                         HeightRequest="2" />
         </Grid>
     </Border>
 </ContentView>
