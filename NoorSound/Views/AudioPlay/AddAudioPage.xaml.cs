@@ -9,4 +9,10 @@ public partial class AddAudioPage : ContentPage
 		InitializeComponent();
 		BindingContext = vm;
 	}
+
+    protected override async void OnDisappearing()
+    {
+        base.OnDisappearing();
+        await ((AddAudioViewModel)BindingContext).DiscardUnsavedFilesAsync();
+    }
 }

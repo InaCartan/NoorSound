@@ -1,7 +1,8 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
-using NoorSound.Services;
+﻿using NoorSound.Services;
 using NoorSound.Services.Interfaces;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+
 
 
 namespace NoorSound.ViewModels.Auth
@@ -79,6 +80,8 @@ namespace NoorSound.ViewModels.Auth
 
             try
             {
+
+                // TODO: A new SignUp method has been replaced, check DM-Aid project or supabase docs.
                 await _authService.SignUp(Email, Password, AdminName);
 
                 //await _navigationService.GoToAsync("//HomePage");

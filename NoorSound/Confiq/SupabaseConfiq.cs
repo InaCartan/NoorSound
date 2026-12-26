@@ -1,6 +1,4 @@
-﻿using static System.Net.WebRequestMethods;
-
-namespace NoorSound.Confiq
+﻿namespace NoorSound.Confiq
 {
     public static class SupabaseConfiq
     {
