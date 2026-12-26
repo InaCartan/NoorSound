@@ -7,7 +7,7 @@ namespace NoorSound.Services
 {
     public static class AppRoutes
     {
-        // This is registered separately in AppShell.xaml.cs (note -> .cs)
+        // This is registered separately in AppShell.xaml.cs 
         public const string AddAudio = nameof(AddAudioPage);
         public const string AudioPlayer = nameof(AudioPlayerPage);
         public const string AddPlaylist = nameof(AddPlaylistPage);

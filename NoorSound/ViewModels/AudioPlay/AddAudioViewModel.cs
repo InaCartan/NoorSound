@@ -33,6 +33,8 @@ namespace NoorSound.ViewModels.AudioPlay
 
         private const long MaxAudioBytes = 50L * 1024 * 1024; // 50 MB
         private const long MaxImageBytes = 5L * 1024 * 1024; // 5 MB
+        private bool _saved;   // true after the audio is saved in the database
+        private bool _left;    // true after the user leaves the page
 
         public AddAudioViewModel(
             IDataService dataService, 
@@ -47,7 +49,7 @@ namespace NoorSound.ViewModels.AudioPlay
         }
 
 
-
+        // show if the file is too large.
         private static bool IsTooLarge(FileResult file, long maxBytes)
         {
             // The picker gives a real file path, so the size can be read without loading the file.
@@ -57,6 +59,29 @@ namespace NoorSound.ViewModels.AudioPlay
 
             // size unknown, then In Shaa Allah ta'ala the supabase bucket will handle the size limit.
             return false;
+        }
+
+
+        // Deletes a file from storage and never throws
+        private async Task TryDeleteAsync(string bucket, string path)
+        {
+            if (string.IsNullOrWhiteSpace(path)) return;
+            try { await _dataService.DeleteFileFromStorage(bucket, path); }
+            catch { }
+        }
+
+        // Called when the user leaves the page
+        public async Task DiscardUnsavedFilesAsync()
+        {
+            _left = true;
+            if (_saved) return;
+
+            var audioPath = NewAudioPath;
+            var imagePath = NewImagePath;
+            NewAudioPath = NewAudioUrl = NewImagePath = NewImageUrl = string.Empty;
+
+            await TryDeleteAsync("audio-files", audioPath);
+            await TryDeleteAsync("images", imagePath);
         }
 
 
@@ -82,27 +107,28 @@ namespace NoorSound.ViewModels.AudioPlay
 
                 if (result != null)
                 {
-
                     if (IsTooLarge(result, MaxAudioBytes))
                     {
                         await _dialogService.ShowAlert("Too large", "Choose an audio file under 50 MB.");
                         return;
                     }
 
-                    // In Shaa Allah, IsBusy = true, UI shows loading icon - IsBusy = false, loading icon dissaperes.
-                    // In Shaa Allah, the variable is used in a XAML file
                     IsBusy = true;
-
-                    // ** (almost) Auto generated comment **
-                    // In Shaa Allah, this will open the selected audio file as a stream,
-                    // that can be uploaded to Supabase using the UploadFile method
-                    using var stream = await result.OpenReadAsync(); 
+                    using var stream = await result.OpenReadAsync();
 
                     var uploadedAudio = await _dataService.UploadFile(stream, result.FileName, "audio-files");
 
+                    if (_left)   // the user left the page while the file was uploading
+                    {
+                        await TryDeleteAsync("audio-files", uploadedAudio.Path);
+                        return;
+                    }
+
+                    var oldPath = NewAudioPath;          // the audio picked earlier, if any
                     NewAudioPath = uploadedAudio.Path;
                     NewAudioUrl = uploadedAudio.PublicUrl;
 
+                    await TryDeleteAsync("audio-files", oldPath);   // it was replaced, so remove it
                 }
             }
             catch
@@ -134,20 +160,28 @@ namespace NoorSound.ViewModels.AudioPlay
 
                 if (result != null)
                 {
-
                     if (IsTooLarge(result, MaxImageBytes))
                     {
-                        await _dialogService.ShowAlert("Too large", "Choose an image file under 5 MB.");
+                        await _dialogService.ShowAlert("Too large", "Choose an image under 5 MB.");
                         return;
                     }
 
                     IsBusy = true;
-
                     using var stream = await result.OpenReadAsync();
 
                     var uploadedImage = await _dataService.UploadFile(stream, result.FileName, "images");
+
+                    if (_left)
+                    {
+                        await TryDeleteAsync("images", uploadedImage.Path);
+                        return;
+                    }
+
+                    var oldPath = NewImagePath;
                     NewImagePath = uploadedImage.Path;
                     NewImageUrl = uploadedImage.PublicUrl;
+
+                    await TryDeleteAsync("images", oldPath);
                 }
             }    
             catch
@@ -186,7 +220,7 @@ namespace NoorSound.ViewModels.AudioPlay
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(NewAudioName) || string.IsNullOrWhiteSpace(NewAudioUrl))
+            if (string.IsNullOrWhiteSpace(NewAudioName) || string.IsNullOrWhiteSpace(NewAudioUrl) || string.IsNullOrWhiteSpace(NewImageUrl))
             {
                 await _dialogService.ShowAlert("Something missing..", "Did you upload both an image and audio file?");
                 return;
@@ -211,21 +245,17 @@ namespace NoorSound.ViewModels.AudioPlay
                 };
 
                 await _dataService.AddAudio(audio);
+                _saved = true;
 
             }
             catch
             {
-                // Image and Audio files may be uploaded to Supabase storage, while nothing has been added to audio table in database.
-                // In Shaa Allah ta'ala, thus these two types of files (Image & Audio) needs to be deleted from Supabase storage.
-                if (!string.IsNullOrWhiteSpace(NewAudioPath))
-                {
-                    await _dataService.DeleteFileFromStorage("audio-files", NewAudioPath);
-                }
+                await TryDeleteAsync("audio-files", NewAudioPath);   
+                await TryDeleteAsync("images", NewImagePath);
 
-                if (!string.IsNullOrWhiteSpace(NewImagePath))
-                {
-                    await _dataService.DeleteFileFromStorage("images", NewImagePath);
-                }
+                
+                NewAudioPath = NewAudioUrl = NewImagePath = NewImageUrl = string.Empty;
+
 
                 await _dialogService.ShowAlert("Error", "Something didn't work, try again");
                 return;
